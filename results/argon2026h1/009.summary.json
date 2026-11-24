@@ -1,0 +1,456 @@
+{
+  "zips": [
+    "009.zip"
+  ],
+  "go_version": "go1.26.10",
+  "config": {
+    "archive": "https://storage.googleapis.com/archives.certificate.transparency.goog/ct.googleapis.com/logs/us1/argon2026h1",
+    "ctgo": "true",
+    "detail": "disagreements",
+    "go": "go1.26.10",
+    "max-tiles": "0",
+    "og-log-roots": "https://ct.googleapis.com/logs/us1/argon2026h2/ct/v1/get-roots",
+    "require-server-auth": "true",
+    "sample-fraction": "0.01",
+    "sample-per-class": "0",
+    "shortcut": "true",
+    "summary-format": "9",
+    "tesseract-roots": "https://plumbersarms2025h2.prod.certificate.transparency.goog/ct/v1/get-roots"
+  },
+  "entries": 16777216,
+  "diagnosed": 16777216,
+  "skipped": 0,
+  "all_ok": 16453906,
+  "buckets": {
+    "ctgo/og_log_roots=ok lax509/og_log_roots=fail_path_mismatch:ok_with_other_chain lax509/tesseract_roots=fail_path_mismatch:fail_without_root+ok_with_other_chain unlax509/og_log_roots=fail_path_mismatch:ok_with_other_chain unlax509/tesseract_roots=fail_path_mismatch:fail_without_root+ok_with_other_chain": {
+      "count": 6,
+      "distinct_chains": 3,
+      "chains": [
+        {
+          "count": 4,
+          "intermediates": [
+            {
+              "sha256": "e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab",
+              "crtsh": "https://crt.sh/?sha256=e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab"
+            },
+            {
+              "sha256": "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69",
+              "crtsh": "https://crt.sh/?sha256=2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69"
+            },
+            {
+              "sha256": "c84e1378b974a991acdcdd733421e3061e6fa21a0491c8902bafde3855e0063e",
+              "crtsh": "https://crt.sh/?sha256=c84e1378b974a991acdcdd733421e3061e6fa21a0491c8902bafde3855e0063e"
+            }
+          ],
+          "root": {
+            "sha256": "b41b2fbfb93eeab3e0fa6b284adb932cdb3766ed4bc7d14837a8f2d9ae874a23",
+            "crtsh": "https://crt.sh/?sha256=b41b2fbfb93eeab3e0fa6b284adb932cdb3766ed4bc7d14837a8f2d9ae874a23"
+          },
+          "example": {
+            "i": 157704445,
+            "leaf": "ee8f434bbd993421a28c19de311e77bf4efdba14e02bc847e63722a27270930f",
+            "chain": [
+              "e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab",
+              "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69",
+              "c84e1378b974a991acdcdd733421e3061e6fa21a0491c8902bafde3855e0063e",
+              "b41b2fbfb93eeab3e0fa6b284adb932cdb3766ed4bc7d14837a8f2d9ae874a23"
+            ],
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "ee8f434bbd993421a28c19de311e77bf4efdba14e02bc847e63722a27270930f",
+                  "e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab",
+                  "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69"
+                ]
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "ee8f434bbd993421a28c19de311e77bf4efdba14e02bc847e63722a27270930f",
+                  "e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab",
+                  "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69"
+                ]
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "ee8f434bbd993421a28c19de311e77bf4efdba14e02bc847e63722a27270930f",
+                  "e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab",
+                  "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69"
+                ]
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "ee8f434bbd993421a28c19de311e77bf4efdba14e02bc847e63722a27270930f",
+                  "e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab",
+                  "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69"
+                ]
+              }
+            },
+            "root": {
+              "sha256": "b41b2fbfb93eeab3e0fa6b284adb932cdb3766ed4bc7d14837a8f2d9ae874a23",
+              "subject": "CN=GlobalSign Root CA,OU=Root CA,O=GlobalSign nv-sa,C=BE",
+              "self_signed": true,
+              "in_og_log_get_roots": false,
+              "in_tesseract": false,
+              "same_subject_key_in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=ee8f434bbd993421a28c19de311e77bf4efdba14e02bc847e63722a27270930f"
+        },
+        {
+          "count": 1,
+          "intermediates": [
+            {
+              "sha256": "bb320985266f61c5d182724f15cec428a698ed71262b4e097cb11aed8a41aae6",
+              "crtsh": "https://crt.sh/?sha256=bb320985266f61c5d182724f15cec428a698ed71262b4e097cb11aed8a41aae6"
+            },
+            {
+              "sha256": "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75",
+              "crtsh": "https://crt.sh/?sha256=371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+            },
+            {
+              "sha256": "a4bcda32d49cdf05f0cdd085e73c3a2e67880bd48579fed4df5940df76a076d7",
+              "crtsh": "https://crt.sh/?sha256=a4bcda32d49cdf05f0cdd085e73c3a2e67880bd48579fed4df5940df76a076d7"
+            }
+          ],
+          "root": {
+            "sha256": "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161",
+            "crtsh": "https://crt.sh/?sha256=4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161"
+          },
+          "example": {
+            "i": 159662147,
+            "leaf": "76339c7efa3ab4443072ae16d1aef7fd2bfe9512e3497ee948bf4a2f675cb7f5",
+            "chain": [
+              "bb320985266f61c5d182724f15cec428a698ed71262b4e097cb11aed8a41aae6",
+              "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75",
+              "a4bcda32d49cdf05f0cdd085e73c3a2e67880bd48579fed4df5940df76a076d7",
+              "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161"
+            ],
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "76339c7efa3ab4443072ae16d1aef7fd2bfe9512e3497ee948bf4a2f675cb7f5",
+                  "bb320985266f61c5d182724f15cec428a698ed71262b4e097cb11aed8a41aae6",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "76339c7efa3ab4443072ae16d1aef7fd2bfe9512e3497ee948bf4a2f675cb7f5",
+                  "bb320985266f61c5d182724f15cec428a698ed71262b4e097cb11aed8a41aae6",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "76339c7efa3ab4443072ae16d1aef7fd2bfe9512e3497ee948bf4a2f675cb7f5",
+                  "bb320985266f61c5d182724f15cec428a698ed71262b4e097cb11aed8a41aae6",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "76339c7efa3ab4443072ae16d1aef7fd2bfe9512e3497ee948bf4a2f675cb7f5",
+                  "bb320985266f61c5d182724f15cec428a698ed71262b4e097cb11aed8a41aae6",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              }
+            },
+            "root": {
+              "sha256": "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161",
+              "subject": "CN=DigiCert Global Root CA,OU=www.digicert.com,O=DigiCert Inc,C=US",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=76339c7efa3ab4443072ae16d1aef7fd2bfe9512e3497ee948bf4a2f675cb7f5"
+        },
+        {
+          "count": 1,
+          "intermediates": [
+            {
+              "sha256": "69ecdbc3147f581dfdcb522d9defb260b26784ad4955c74e6a52522ccc4c4408",
+              "crtsh": "https://crt.sh/?sha256=69ecdbc3147f581dfdcb522d9defb260b26784ad4955c74e6a52522ccc4c4408"
+            },
+            {
+              "sha256": "5a2fc03f0c83b090bbfa40604b0988446c7636183df9846e17101a447fb8efd6",
+              "crtsh": "https://crt.sh/?sha256=5a2fc03f0c83b090bbfa40604b0988446c7636183df9846e17101a447fb8efd6"
+            },
+            {
+              "sha256": "00482341b104a0de6e0f1d508db84cb514f7494fe04982133a5c750136c55dc8",
+              "crtsh": "https://crt.sh/?sha256=00482341b104a0de6e0f1d508db84cb514f7494fe04982133a5c750136c55dc8"
+            }
+          ],
+          "root": {
+            "sha256": "cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b",
+            "crtsh": "https://crt.sh/?sha256=cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b"
+          },
+          "example": {
+            "i": 161216080,
+            "leaf": "2e66e913e081b617f403d1b9edff3d97b6a46ed874bad6f08368116b8fecfba5",
+            "chain": [
+              "69ecdbc3147f581dfdcb522d9defb260b26784ad4955c74e6a52522ccc4c4408",
+              "5a2fc03f0c83b090bbfa40604b0988446c7636183df9846e17101a447fb8efd6",
+              "00482341b104a0de6e0f1d508db84cb514f7494fe04982133a5c750136c55dc8",
+              "cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b"
+            ],
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "2e66e913e081b617f403d1b9edff3d97b6a46ed874bad6f08368116b8fecfba5",
+                  "69ecdbc3147f581dfdcb522d9defb260b26784ad4955c74e6a52522ccc4c4408",
+                  "5a2fc03f0c83b090bbfa40604b0988446c7636183df9846e17101a447fb8efd6"
+                ]
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "2e66e913e081b617f403d1b9edff3d97b6a46ed874bad6f08368116b8fecfba5",
+                  "69ecdbc3147f581dfdcb522d9defb260b26784ad4955c74e6a52522ccc4c4408",
+                  "5a2fc03f0c83b090bbfa40604b0988446c7636183df9846e17101a447fb8efd6"
+                ]
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "2e66e913e081b617f403d1b9edff3d97b6a46ed874bad6f08368116b8fecfba5",
+                  "69ecdbc3147f581dfdcb522d9defb260b26784ad4955c74e6a52522ccc4c4408",
+                  "5a2fc03f0c83b090bbfa40604b0988446c7636183df9846e17101a447fb8efd6"
+                ]
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "2e66e913e081b617f403d1b9edff3d97b6a46ed874bad6f08368116b8fecfba5",
+                  "69ecdbc3147f581dfdcb522d9defb260b26784ad4955c74e6a52522ccc4c4408",
+                  "5a2fc03f0c83b090bbfa40604b0988446c7636183df9846e17101a447fb8efd6"
+                ]
+              }
+            },
+            "root": {
+              "sha256": "cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b",
+              "subject": "CN=GlobalSign,OU=GlobalSign Root CA - R3,O=GlobalSign",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=2e66e913e081b617f403d1b9edff3d97b6a46ed874bad6f08368116b8fecfba5"
+        }
+      ]
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=fail_path_mismatch:ok_without_root unlax509/og_log_roots=fail_chain_invalid:ok_with_other_chain unlax509/tesseract_roots=fail_chain_invalid:fail_without_root+ok_with_other_chain": {
+      "count": 1,
+      "errors": {
+        "unlax509/og_log_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"FNMT-RCM\")": 1,
+        "unlax509/tesseract_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"FNMT-RCM\")": 1
+      },
+      "distinct_chains": 1,
+      "chains": [
+        {
+          "count": 1,
+          "intermediates": [
+            {
+              "sha256": "db0da16032f1643a2496fde742e2bbe81daca58cd7612061420e154ce1bce2bd",
+              "crtsh": "https://crt.sh/?sha256=db0da16032f1643a2496fde742e2bbe81daca58cd7612061420e154ce1bce2bd"
+            }
+          ],
+          "root": {
+            "sha256": "4d9ebb28825c9643ab15d54e5f9614f13cb3e95de3cf4eac971301f320f9226e",
+            "crtsh": "https://crt.sh/?sha256=4d9ebb28825c9643ab15d54e5f9614f13cb3e95de3cf4eac971301f320f9226e"
+          },
+          "example": {
+            "i": 161282205,
+            "leaf": "81689fe2e043d04f6b235d1cb4d5cd822fde872fe4f3ad2767c36ef7199eb0b4",
+            "chain": [
+              "db0da16032f1643a2496fde742e2bbe81daca58cd7612061420e154ce1bce2bd",
+              "4d9ebb28825c9643ab15d54e5f9614f13cb3e95de3cf4eac971301f320f9226e"
+            ],
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok_without_root",
+                "anchor": "ebc5570c29018c4d67b1aa127baf12f703b4611ebc17b7dab5573894179b93fa",
+                "with_root": "fail_path_mismatch"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"FNMT-RCM\")",
+                "alt": [
+                  "81689fe2e043d04f6b235d1cb4d5cd822fde872fe4f3ad2767c36ef7199eb0b4",
+                  "f038421f07f20d63a20d3691e5a178ab8459ebe570c1647b7690554ef23876ab",
+                  "4d9ebb28825c9643ab15d54e5f9614f13cb3e95de3cf4eac971301f320f9226e"
+                ]
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"FNMT-RCM\")",
+                "alt": [
+                  "81689fe2e043d04f6b235d1cb4d5cd822fde872fe4f3ad2767c36ef7199eb0b4",
+                  "f038421f07f20d63a20d3691e5a178ab8459ebe570c1647b7690554ef23876ab",
+                  "ebc5570c29018c4d67b1aa127baf12f703b4611ebc17b7dab5573894179b93fa"
+                ]
+              }
+            },
+            "root": {
+              "sha256": "4d9ebb28825c9643ab15d54e5f9614f13cb3e95de3cf4eac971301f320f9226e",
+              "subject": "OU=AC RAIZ FNMT-RCM,O=FNMT-RCM,C=ES",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": false,
+              "same_subject_key_in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=81689fe2e043d04f6b235d1cb4d5cd822fde872fe4f3ad2767c36ef7199eb0b4"
+        }
+      ]
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=fail_path_mismatch:ok_without_root unlax509/og_log_roots=ok unlax509/tesseract_roots=fail_path_mismatch:ok_without_root": {
+      "count": 111
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=fail_root_not_trusted:fail_without_root+fail_with_other_chain unlax509/og_log_roots=ok unlax509/tesseract_roots=fail_root_not_trusted:fail_without_root+fail_with_other_chain": {
+      "count": 31
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=fail_root_not_trusted:fail_without_root+ok_with_other_chain unlax509/og_log_roots=ok unlax509/tesseract_roots=fail_root_not_trusted:fail_without_root+ok_with_other_chain": {
+      "count": 322741
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=ok unlax509/og_log_roots=fail_chain_invalid:fail_with_other_chain unlax509/tesseract_roots=fail_chain_invalid:fail_without_root+fail_with_other_chain": {
+      "count": 420,
+      "errors": {
+        "unlax509/og_log_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Intermediate 1\")": 53,
+        "unlax509/og_log_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Monitor Root\")": 367,
+        "unlax509/tesseract_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Intermediate 1\")": 53,
+        "unlax509/tesseract_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Monitor Root\")": 367
+      },
+      "distinct_chains": 2,
+      "chains": [
+        {
+          "count": 367,
+          "intermediates": [
+            {
+              "sha256": "adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925",
+              "crtsh": "https://crt.sh/?sha256=adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925"
+            }
+          ],
+          "root": {
+            "sha256": "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134",
+            "crtsh": "https://crt.sh/?sha256=86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134"
+          },
+          "example": {
+            "i": 151039493,
+            "leaf": "cf145a7d9abda5f84a873a162aa48571d9fdfcd83eef2fbc455410bbe3d77170",
+            "chain": [
+              "adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925",
+              "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134"
+            ],
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Monitor Root\")"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Monitor Root\")"
+              }
+            },
+            "root": {
+              "sha256": "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134",
+              "subject": "CN=Merge Delay Monitor Root,OU=Certificate Transparency,O=Google UK Ltd.,ST=London,C=GB",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=cf145a7d9abda5f84a873a162aa48571d9fdfcd83eef2fbc455410bbe3d77170"
+        },
+        {
+          "count": 53,
+          "unlisted_pre_issuers": true,
+          "intermediates": [
+            {
+              "sha256": "adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925",
+              "crtsh": "https://crt.sh/?sha256=adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925"
+            }
+          ],
+          "root": {
+            "sha256": "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134",
+            "crtsh": "https://crt.sh/?sha256=86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134"
+          },
+          "example": {
+            "i": 151371681,
+            "precert": true,
+            "leaf": "c6611825306f7b3cd9a45e0b1c3ba109befee8436617b017f87cb80c3543feb8",
+            "chain": [
+              "d915bcdeb6313a9b3d70574db3b86c66cc4b4c5a22264df0c7a0b04668d23e5e",
+              "adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925",
+              "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134"
+            ],
+            "pre_issuer": true,
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Intermediate 1\")"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Intermediate 1\")"
+              }
+            },
+            "root": {
+              "sha256": "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134",
+              "subject": "CN=Merge Delay Monitor Root,OU=Certificate Transparency,O=Google UK Ltd.,ST=London,C=GB",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=c6611825306f7b3cd9a45e0b1c3ba109befee8436617b017f87cb80c3543feb8"
+        }
+      ]
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=ok unlax509/og_log_roots=ok unlax509/tesseract_roots=ok": {
+      "count": 16453906
+    }
+  }
+}

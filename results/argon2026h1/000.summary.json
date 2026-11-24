@@ -1,0 +1,210 @@
+{
+  "zips": [
+    "000.zip"
+  ],
+  "go_version": "go1.26.10",
+  "config": {
+    "archive": "https://storage.googleapis.com/archives.certificate.transparency.goog/ct.googleapis.com/logs/us1/argon2026h1",
+    "ctgo": "true",
+    "detail": "disagreements",
+    "go": "go1.26.10",
+    "max-tiles": "0",
+    "og-log-roots": "https://ct.googleapis.com/logs/us1/argon2026h2/ct/v1/get-roots",
+    "require-server-auth": "true",
+    "sample-fraction": "0.01",
+    "sample-per-class": "0",
+    "shortcut": "true",
+    "summary-format": "9",
+    "tesseract-roots": "https://plumbersarms2025h2.prod.certificate.transparency.goog/ct/v1/get-roots"
+  },
+  "entries": 16777216,
+  "diagnosed": 16777216,
+  "skipped": 0,
+  "all_ok": 16760196,
+  "buckets": {
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=fail_path_mismatch:ok_without_root unlax509/og_log_roots=ok unlax509/tesseract_roots=fail_path_mismatch:ok_without_root": {
+      "count": 1
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=fail_root_not_trusted:fail_without_root+fail_with_other_chain unlax509/og_log_roots=fail_chain_invalid:fail_with_other_chain unlax509/tesseract_roots=fail_chain_invalid:fail_without_root+fail_with_other_chain": {
+      "count": 21,
+      "errors": {
+        "lax509/tesseract_roots: x509: certificate signed by unknown authority": 21,
+        "unlax509/og_log_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Cisco Manufacturing CA\")": 21,
+        "unlax509/tesseract_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Cisco Manufacturing CA\")": 21
+      },
+      "distinct_chains": 1,
+      "chains": [
+        {
+          "count": 21,
+          "intermediates": [
+            {
+              "sha256": "c74d4b4a14519dd065191d96845e8d4ec851436bc559c4a45e24ca5c7c01fcd3",
+              "crtsh": "https://crt.sh/?sha256=c74d4b4a14519dd065191d96845e8d4ec851436bc559c4a45e24ca5c7c01fcd3"
+            }
+          ],
+          "root": {
+            "sha256": "8327bc8c9d69947b3de3c27511537267f59c21b9fa7b613fafbccd53b7024000",
+            "crtsh": "https://crt.sh/?sha256=8327bc8c9d69947b3de3c27511537267f59c21b9fa7b613fafbccd53b7024000"
+          },
+          "example": {
+            "i": 4797,
+            "leaf": "18d61cad0a40fa103ce5396ca5f06f95decedc45045c86e4783b83d89153caee",
+            "chain": [
+              "c74d4b4a14519dd065191d96845e8d4ec851436bc559c4a45e24ca5c7c01fcd3",
+              "8327bc8c9d69947b3de3c27511537267f59c21b9fa7b613fafbccd53b7024000"
+            ],
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_root_not_trusted",
+                "err": "x509: certificate signed by unknown authority"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Cisco Manufacturing CA\")"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Cisco Manufacturing CA\")"
+              }
+            },
+            "root": {
+              "sha256": "8327bc8c9d69947b3de3c27511537267f59c21b9fa7b613fafbccd53b7024000",
+              "subject": "CN=Cisco Root CA 2048,O=Cisco Systems",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": false
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=18d61cad0a40fa103ce5396ca5f06f95decedc45045c86e4783b83d89153caee"
+        }
+      ]
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=fail_root_not_trusted:fail_without_root+fail_with_other_chain unlax509/og_log_roots=ok unlax509/tesseract_roots=fail_root_not_trusted:fail_without_root+fail_with_other_chain": {
+      "count": 319
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=fail_root_not_trusted:fail_without_root+ok_with_other_chain unlax509/og_log_roots=ok unlax509/tesseract_roots=fail_root_not_trusted:fail_without_root+ok_with_other_chain": {
+      "count": 151
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=ok unlax509/og_log_roots=fail_chain_invalid:fail_with_other_chain unlax509/tesseract_roots=fail_chain_invalid:fail_without_root+fail_with_other_chain": {
+      "count": 16528,
+      "errors": {
+        "unlax509/og_log_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Intermediate 1\")": 2799,
+        "unlax509/og_log_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Monitor Root\")": 13729,
+        "unlax509/tesseract_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Intermediate 1\")": 2799,
+        "unlax509/tesseract_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Monitor Root\")": 13729
+      },
+      "distinct_chains": 2,
+      "chains": [
+        {
+          "count": 13729,
+          "intermediates": [
+            {
+              "sha256": "adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925",
+              "crtsh": "https://crt.sh/?sha256=adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925"
+            }
+          ],
+          "root": {
+            "sha256": "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134",
+            "crtsh": "https://crt.sh/?sha256=86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134"
+          },
+          "example": {
+            "i": 0,
+            "leaf": "2b3dab3205a9e9d9c9dbbccaa1b7388bf7b8d0c05dd027688f9a483274a2a9b5",
+            "chain": [
+              "adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925",
+              "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134"
+            ],
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Monitor Root\")"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Monitor Root\")"
+              }
+            },
+            "root": {
+              "sha256": "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134",
+              "subject": "CN=Merge Delay Monitor Root,OU=Certificate Transparency,O=Google UK Ltd.,ST=London,C=GB",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=2b3dab3205a9e9d9c9dbbccaa1b7388bf7b8d0c05dd027688f9a483274a2a9b5"
+        },
+        {
+          "count": 2799,
+          "unlisted_pre_issuers": true,
+          "intermediates": [
+            {
+              "sha256": "adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925",
+              "crtsh": "https://crt.sh/?sha256=adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925"
+            }
+          ],
+          "root": {
+            "sha256": "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134",
+            "crtsh": "https://crt.sh/?sha256=86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134"
+          },
+          "example": {
+            "i": 1,
+            "precert": true,
+            "leaf": "b3d32bc237a7fc0d953a8c34d0f7e99b95a20a8d3e65dc97c57f62b25aa68c18",
+            "chain": [
+              "369ebceb73cc865854ac3ddf327309ef1c3c7bbb45529f75d7429ac526dab6a5",
+              "adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925",
+              "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134"
+            ],
+            "pre_issuer": true,
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Intermediate 1\")"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Intermediate 1\")"
+              }
+            },
+            "root": {
+              "sha256": "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134",
+              "subject": "CN=Merge Delay Monitor Root,OU=Certificate Transparency,O=Google UK Ltd.,ST=London,C=GB",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=b3d32bc237a7fc0d953a8c34d0f7e99b95a20a8d3e65dc97c57f62b25aa68c18"
+        }
+      ]
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=ok unlax509/og_log_roots=ok unlax509/tesseract_roots=ok": {
+      "count": 16760196
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "archive": "https://archive.org/download/ct_sectigo_tiger2026h1",
+  "ctgo": "true",
+  "detail": "disagreements",
+  "go": "go1.26.10",
+  "max-tiles": "0",
+  "og-log-roots": "https://tiger2026h1.ct.sectigo.com/ct/v1/get-roots",
+  "require-server-auth": "true",
+  "sample-fraction": "0.01",
+  "sample-per-class": "0",
+  "shortcut": "true",
+  "summary-format": "9",
+  "tesseract-roots": "https://plumbersarms2025h2.prod.certificate.transparency.goog/ct/v1/get-roots"
+}

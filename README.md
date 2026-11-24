@@ -9,6 +9,48 @@ with two sets of trusted roots, and explains every rejection.
 
 This is a one-off analysis tool. It is not product code.
 
+## Results
+
+`results/` holds the output of the replay of three logs, every entry of each:
+
+| Log | Operator | Entries | Accepted by every validator, with both root sets |
+|---|---|---|---|
+| [`argon2026h1`](results/argon2026h1/summary.txt) | Google | 2,807,501,296 | 92.2642% |
+| [`xenon2025h2`](results/xenon2025h2/summary.txt) | Google | 2,623,434,829 | 89.6918% |
+| [`tiger2026h1`](results/tiger2026h1/summary.txt) | Sectigo | 2,002,576,673 | 99.6918% |
+
+Start with `summary.txt`: it counts the entries by combination of outcomes.
+`summary.json` has the errors, the issuer chains and an example for the
+combinations on which the validators disagree, and the `NNN.jsonl.gz` files
+have one record per such entry. [Outcomes](#outcomes) explains the names, and
+[Output](#output) the files.
+
+How they were made, in November 2026:
+
+- With go1.26.10, `-shortcut`, and the defaults for everything else: `run.json`
+  has the settings of each replay.
+- The Google logs come from the archives in
+  `archives.certificate.transparency.goog`, and `tiger2026h1` from the Internet
+  Archive, where it is split in two: `ct_sectigo_tiger2026h1` up to zip 086,
+  and `ct_sectigo_tiger2026h1_ext1` from zip 087. Its `run.json` only names
+  the first.
+- `xenon2025h2` was started with `scripts/start.sh`, and `tiger2026h1` with
+  the commands of `scripts/start-tiger.sh`. `argon2026h1` came before these
+  scripts: one process of 384 workers replayed its first 47 zips, then six
+  processes of 64 workers, started by hand the way `start.sh` does, the
+  other 121.
+- `og_log_roots`: the archived Google logs no longer serve `get-roots`, so
+  their roots are the ones of the next shards, `argon2026h2` and
+  `xenon2026h2`. `tiger2026h1` still served its own. The self-signed issuers
+  of each archive are added to them.
+- `tesseract_roots`: the 226 roots that the TesseraCT log `plumbersarms2025h2`
+  served, the same for the three logs.
+- They were written with format 8 of this tool, then converted: see
+  [Output written with format 8](#output-written-with-format-8), and the limit
+  it mentions.
+
+There is no written analysis of them here yet.
+
 ## What it checks
 
 For every entry of the archive, the chain is the leaf followed by the issuers
