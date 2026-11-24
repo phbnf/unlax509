@@ -30,7 +30,8 @@ import (
 	"github.com/phbnf/unlax509/internal/relax"
 )
 
-// Reasons a validator gives for an entry, for one root set.
+// Reasons a validator gives for an entry, for one root set: ok, or why the
+// chain the log recorded is rejected.
 const (
 	// reasonOK: the chain verifies along the path the log recorded.
 	reasonOK = "ok"
@@ -39,41 +40,42 @@ const (
 	// for the same root, typically a re-issued one.
 	reasonOKWithoutRoot = "ok_without_root"
 	// reasonParseError: crypto/x509 cannot parse the leaf or an intermediate.
-	reasonParseError = "parse_error"
+	reasonParseError = "fail_parse_error"
 	// reasonRootUnloadable: crypto/x509 cannot parse the recorded root, so
 	// TesseraCT could not load it as a trusted root.
-	reasonRootUnloadable = "root_unloadable"
+	reasonRootUnloadable = "fail_root_unloadable"
 	// reasonChainInvalid: the chain does not verify, even with the roots of
 	// the source log.
-	reasonChainInvalid = "chain_invalid"
+	reasonChainInvalid = "fail_chain_invalid"
 	// reasonSigCheckLimit: path building gave up after too many signature
 	// checks.
-	reasonSigCheckLimit = "sig_check_limit"
-	// reasonNotSamePath: the certificates verify, but not in the order the
-	// log recorded them, which RFC 6962 requires.
-	reasonNotSamePath = "not_same_path"
+	reasonSigCheckLimit = "fail_sig_check_limit"
+	// reasonPathMismatch: the certificate verifies, but along a path that is
+	// not the chain the log recorded. TesseraCT only accepts the submitted
+	// chain, as RFC 6962 requires.
+	reasonPathMismatch = "fail_path_mismatch"
 	// reasonRootNotTrusted: the chain is valid, but its root is not in the
 	// root set.
-	reasonRootNotTrusted = "root_not_trusted"
+	reasonRootNotTrusted = "fail_root_not_trusted"
 	// reasonIssuerMissing: the archive does not hold an issuer the entry
 	// references. This is a problem with the archive, not with the chain.
-	reasonIssuerMissing = "issuer_missing"
+	reasonIssuerMissing = "fail_issuer_missing"
 	// reasonUnexpected: an outcome the diagnosis does not account for.
-	reasonUnexpected = "unexpected"
+	reasonUnexpected = "fail_unexpected"
 )
 
 // Root sets.
 const (
-	// setArgon trusts the roots of the source log: the ones it lists, and the
+	// setOGLog trusts the roots of the source log: the ones it lists, and the
 	// ones found in its archive.
-	setArgon = "argon_roots"
+	setOGLog = "og_log_roots"
 	// setTesseract trusts the roots of a TesseraCT log.
 	setTesseract = "tesseract_roots"
 )
 
 // keyCTGo names the result of the certificate-transparency-go reference,
 // which only runs with the roots of the source log.
-const keyCTGo = "ctgo/" + setArgon
+const keyCTGo = "ctgo/" + setOGLog
 
 // cert is a certificate of the archive, parsed with crypto/x509 as TesseraCT
 // does.
@@ -255,19 +257,43 @@ type result struct {
 	AltErr string `json:"alt_err,omitempty"`
 }
 
-// label names the outcome in summaries. An outcome that is accepted without
-// the root starts with the reason it is rejected with it, such as
-// not_same_path+ok_without_root. An outcome for which another path exists
-// ends with +ok_with_other_chain.
-func (r result) label() string {
-	l := r.Reason
-	if r.Reason == reasonOKWithoutRoot && r.WithRoot != "" {
-		l = r.WithRoot + "+" + r.Reason
+// outcome names what a validator makes of an entry with one root set, in
+// summaries. key is the "<validator>/<root set>" of the result, and hasIssuers
+// tells whether the log recorded any issuer for the entry.
+//
+// It is "ok" if the recorded chain is accepted. Otherwise it starts with the
+// reason the recorded chain is rejected, followed by what was tried next, in
+// order, and whether that worked:
+//
+//	fail_path_mismatch:ok_without_root
+//	fail_path_mismatch:fail_without_root+ok_with_other_chain
+//	fail_root_not_trusted:fail_without_root+fail_with_other_chain
+//
+// Only what was tried is listed. Leaving the last certificate out is only
+// tried with the tesseract_roots set, see diagnoseEngine, and there is none
+// to leave out if the log recorded no issuer. ctgo is only given the recorded
+// chain. Nothing is tried if a certificate does not parse or is missing.
+func outcome(key string, r result, hasIssuers bool) string {
+	switch {
+	case r.Reason == reasonOK:
+		return reasonOK
+	case r.Reason == reasonOKWithoutRoot:
+		return strings.TrimPrefix(r.WithRoot+":"+reasonOKWithoutRoot, ":")
+	case key == keyCTGo, r.Reason == reasonParseError, r.Reason == reasonIssuerMissing:
+		return r.Reason
+	}
+	var next []string
+	// A root that cannot be loaded is no better left out: the chain can only
+	// be accepted through another root.
+	if strings.HasSuffix(key, "/"+setTesseract) && hasIssuers && r.Reason != reasonRootUnloadable {
+		next = append(next, "fail_without_root")
 	}
 	if len(r.Alt) > 0 {
-		l += "+ok_with_other_chain"
+		next = append(next, "ok_with_other_chain")
+	} else {
+		next = append(next, "fail_with_other_chain")
 	}
-	return l
+	return r.Reason + ":" + strings.Join(next, "+")
 }
 
 // lastInfo describes the last certificate the log recorded for an entry:
@@ -277,9 +303,9 @@ type lastInfo struct {
 	Subject string `json:"subject,omitempty"`
 	// SelfSigned is false when the recorded chain stops at an intermediate.
 	SelfSigned bool `json:"self_signed"`
-	// InArgonGetRoots tells whether the certificate is in the get-roots
+	// InOGLogGetRoots tells whether the certificate is in the get-roots
 	// snapshot of the source log.
-	InArgonGetRoots bool `json:"in_argon_get_roots"`
+	InOGLogGetRoots bool `json:"in_og_log_get_roots"`
 	InTesseract     bool `json:"in_tesseract"`
 	// SameSubjectKeyInTesseract is set when the certificate is not in the
 	// tesseract set, but another one with its subject and public key is.
@@ -303,7 +329,7 @@ type record struct {
 	// the chain that this entry fails, such as policyNoServerAuth.
 	Policy []string `json:"policy,omitempty"`
 	// Results is keyed by "<validator>/<root set>", such as
-	// "unlax509/tesseract_roots". ctgo only runs with the argon roots.
+	// "unlax509/tesseract_roots". ctgo only runs with the og_log_roots set.
 	Results map[string]result `json:"results"`
 	// Root describes the last recorded certificate, or the leaf if the log
 	// recorded no issuer.
@@ -313,19 +339,19 @@ type record struct {
 // analyzer diagnoses entries.
 type analyzer struct {
 	engines []engine
-	// argonListed holds the get-roots snapshot of the source log.
-	argonListed [][]byte
-	// argon holds every root the source log is known to have trusted: the
+	// ogLogListed holds the get-roots snapshot of the source log.
+	ogLogListed [][]byte
+	// ogLog holds every root the source log is known to have trusted: the
 	// get-roots snapshot, and the self-signed issuers of the archive. It is
-	// set by setArgonRoots.
-	argon *rootSet
+	// set by setOGLogRoots.
+	ogLog *rootSet
 	// tesseract holds the roots of the TesseraCT log.
 	tesseract *rootSet
 	// useCTGo turns the certificate-transparency-go reference on. ctgo is
-	// set by setArgonRoots.
+	// set by setOGLogRoots.
 	useCTGo bool
 	ctgo    *ctgoValidator
-	// shortcut reuses the argon result of an engine for the tesseract set
+	// shortcut reuses the og_log_roots result of an engine for the tesseract set
 	// when the path ends at a tesseract root, instead of verifying again.
 	shortcut bool
 	// notAfterStart and notAfterLimit are the temporal interval of the log.
@@ -351,15 +377,15 @@ func selfSigned(c *x509.Certificate) bool {
 	return errors.As(err, &insecure) || errors.Is(err, x509.ErrUnsupportedAlgorithm)
 }
 
-// setArgonRoots makes the argon root set: the get-roots snapshot of the
+// setOGLogRoots makes the og_log_roots set: the get-roots snapshot of the
 // source log, and the self-signed issuers of its archive. The latter are the
 // roots the log used, whether or not it still lists them.
 //
 // It returns the number of roots that only the archive provided.
-func (a *analyzer) setArgonRoots(issuers *issuerSet) int {
+func (a *analyzer) setOGLogRoots(issuers *issuerSet) int {
 	a.listed = map[[sha256.Size]byte]bool{}
-	ders := make([][]byte, 0, len(a.argonListed))
-	for _, der := range a.argonListed {
+	ders := make([][]byte, 0, len(a.ogLogListed))
+	for _, der := range a.ogLogListed {
 		a.listed[sha256.Sum256(der)] = true
 		ders = append(ders, der)
 	}
@@ -370,7 +396,7 @@ func (a *analyzer) setArgonRoots(issuers *issuerSet) int {
 			fromArchive++
 		}
 	}
-	a.argon = newRootSet(setArgon, ders, a.engines)
+	a.ogLog = newRootSet(setOGLog, ders, a.engines)
 	a.ctgo = nil
 	if a.useCTGo {
 		a.ctgo = newCTGoValidator(ders)
@@ -401,7 +427,7 @@ func (a *analyzer) diagnose(e *entry, leaf *cert, issuers *issuerSet) *record {
 				rec.Results[keyCTGo] = r
 			}
 			for _, eng := range a.engines {
-				rec.Results[eng.name()+"/"+setArgon] = r
+				rec.Results[eng.name()+"/"+setOGLog] = r
 				rec.Results[eng.name()+"/"+setTesseract] = r
 			}
 			return rec
@@ -417,15 +443,15 @@ func (a *analyzer) diagnose(e *entry, leaf *cert, issuers *issuerSet) *record {
 		rec.Results[keyCTGo] = a.ctgo.validate(raw)
 	}
 	for _, eng := range a.engines {
-		argon, tesseract := a.diagnoseEngine(eng, submitted, issuers)
-		rec.Results[eng.name()+"/"+setArgon] = argon
+		ogLog, tesseract := a.diagnoseEngine(eng, submitted, issuers)
+		rec.Results[eng.name()+"/"+setOGLog] = ogLog
 		rec.Results[eng.name()+"/"+setTesseract] = tesseract
 	}
 	return rec
 }
 
 func (a *analyzer) lastInfo(last *cert) *lastInfo {
-	info := &lastInfo{SHA256: hex.EncodeToString(last.fp[:]), InArgonGetRoots: a.listed[last.fp]}
+	info := &lastInfo{SHA256: hex.EncodeToString(last.fp[:]), InOGLogGetRoots: a.listed[last.fp]}
 	_, info.InTesseract = a.tesseract.byFP[last.fp]
 	if last.err == nil {
 		info.Subject = last.x.Subject.String()
@@ -499,10 +525,10 @@ func (a *analyzer) policy(e *entry, leaf *cert) []string {
 }
 
 // diagnoseEngine tells whether an engine accepts the submitted chain, leaf
-// first, with the argon and with the tesseract root sets, and why not.
-func (a *analyzer) diagnoseEngine(eng engine, submitted []*cert, issuers *issuerSet) (argon, tesseract result) {
+// first, with the og_log_roots and with the tesseract_roots sets, and why not.
+func (a *analyzer) diagnoseEngine(eng engine, submitted []*cert, issuers *issuerSet) (ogLog, tesseract result) {
 	leaf, last := submitted[0], submitted[len(submitted)-1]
-	argonPool, tesseractPool := a.argon.pools[eng.name()], a.tesseract.pools[eng.name()]
+	ogLogPool, tesseractPool := a.ogLog.pools[eng.name()], a.tesseract.pools[eng.name()]
 
 	// TesseraCT parses every submitted certificate before anything else.
 	if leaf.err != nil {
@@ -519,23 +545,23 @@ func (a *analyzer) diagnoseEngine(eng engine, submitted []*cert, issuers *issuer
 		}
 		// TesseraCT cannot load this root: whatever the root set, the chain
 		// can only be accepted through another root.
-		argon = result{Reason: reasonRootUnloadable, Err: last.err.Error()}
-		tesseract = argon
-		a.findAlt(eng, leaf, issuers, &argon, argonPool)
+		ogLog = result{Reason: reasonRootUnloadable, Err: last.err.Error()}
+		tesseract = ogLog
+		a.findAlt(eng, leaf, issuers, &ogLog, ogLogPool)
 		a.findAlt(eng, leaf, issuers, &tesseract, tesseractPool)
-		return argon, tesseract
+		return ogLog, tesseract
 	}
 
 	// Try 1: the recorded chain, with the roots of the source log.
 	intermediates := eng.newPool(submitted[1:])
-	chains, err := eng.verify(leaf, intermediates, argonPool)
-	argon, path := classify(submitted, chains, err)
+	chains, err := eng.verify(leaf, intermediates, ogLogPool)
+	ogLog, path := classify(submitted, chains, err)
 	anchor := last.fp
-	if argon.Reason == reasonOK {
+	if ogLog.Reason == reasonOK {
 		anchor = sha256.Sum256(path[len(path)-1].Raw)
-		argon.Anchor = anchorIfNot(last, anchor)
+		ogLog.Anchor = anchorIfNot(last, anchor)
 	} else {
-		a.findAlt(eng, leaf, issuers, &argon, argonPool)
+		a.findAlt(eng, leaf, issuers, &ogLog, ogLogPool)
 	}
 
 	// The root the path ends at is trusted if TesseraCT lists it and can load
@@ -543,11 +569,11 @@ func (a *analyzer) diagnoseEngine(eng engine, submitted []*cert, issuers *issuer
 	listed, isListed := a.tesseract.byFP[anchor]
 	anchorTrusted := isListed && listed.err == nil
 	_, leafIsRoot := a.tesseract.byFP[leaf.fp]
-	if a.shortcut && argon.Reason == reasonOK && anchorTrusted && !leafIsRoot {
+	if a.shortcut && ogLog.Reason == reasonOK && anchorTrusted && !leafIsRoot {
 		// The path found above ends at a TesseraCT root, so it is expected
 		// to be found again. Verify treats a leaf that is itself a trusted
 		// root differently, hence leafIsRoot.
-		return argon, result{Reason: reasonOK, Anchor: argon.Anchor}
+		return ogLog, result{Reason: reasonOK, Anchor: ogLog.Anchor}
 	}
 
 	// Try 2: the recorded chain, with the TesseraCT roots.
@@ -555,7 +581,7 @@ func (a *analyzer) diagnoseEngine(eng engine, submitted []*cert, issuers *issuer
 	tesseract, path = classify(submitted, chains, err)
 	if tesseract.Reason == reasonOK {
 		tesseract.Anchor = anchorIfNot(last, sha256.Sum256(path[len(path)-1].Raw))
-		return argon, tesseract
+		return ogLog, tesseract
 	}
 	if len(submitted) > 1 {
 		// Try 3: without its last certificate. RFC 6962 lets submitters
@@ -563,7 +589,7 @@ func (a *analyzer) diagnoseEngine(eng engine, submitted []*cert, issuers *issuer
 		withoutLast := submitted[:len(submitted)-1]
 		chains, err := eng.verify(leaf, eng.newPool(withoutLast[1:]), tesseractPool)
 		if r, path := classify(withoutLast, chains, err); r.Reason == reasonOK {
-			return argon, result{
+			return ogLog, result{
 				Reason:   reasonOKWithoutRoot,
 				WithRoot: tesseract.Reason,
 				Err:      tesseract.Err,
@@ -572,18 +598,18 @@ func (a *analyzer) diagnoseEngine(eng engine, submitted []*cert, issuers *issuer
 		}
 	}
 	switch {
-	case argon.Reason != reasonOK:
+	case ogLog.Reason != reasonOK:
 		// The chain is the problem, whatever the roots.
-		tesseract = result{Reason: argon.Reason, Err: argon.Err}
+		tesseract = result{Reason: ogLog.Reason, Err: ogLog.Err}
 	case !anchorTrusted:
 		tesseract = result{Reason: reasonRootNotTrusted, Err: tesseract.Err}
-	case tesseract.Reason == reasonNotSamePath:
+	case tesseract.Reason == reasonPathMismatch:
 		// The leaf is itself a TesseraCT root: Verify returns it alone.
 	default:
 		tesseract = result{Reason: reasonUnexpected, Err: strings.TrimSuffix(tesseract.Reason+": "+tesseract.Err, ": ")}
 	}
 	a.findAlt(eng, leaf, issuers, &tesseract, tesseractPool)
-	return argon, tesseract
+	return ogLog, tesseract
 }
 
 // anchorIfNot returns the hex fingerprint of anchor, unless it is last.
@@ -611,7 +637,7 @@ func classify(submitted []*cert, chains [][]*x509.Certificate, err error) (resul
 			return result{Reason: reasonOK}, chain
 		}
 	}
-	return result{Reason: reasonNotSamePath}, nil
+	return result{Reason: reasonPathMismatch}, nil
 }
 
 // chainsEquivalent mirrors TesseraCT's: the verified chain must be the

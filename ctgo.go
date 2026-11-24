@@ -56,7 +56,7 @@ func (v *ctgoValidator) validate(raw [][]byte) result {
 	case err == nil:
 		return result{Reason: reasonOK}
 	case errors.Is(err, ctfe.ErrNoRFCCompliantPathFound):
-		return result{Reason: reasonNotSamePath}
+		return result{Reason: reasonPathMismatch}
 	}
 	// ValidateChain returns parsing and verification errors alike.
 	for i, der := range raw {

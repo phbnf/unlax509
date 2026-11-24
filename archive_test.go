@@ -361,8 +361,8 @@ func TestRun(t *testing.T) {
 		}
 	}
 	rootsDir := t.TempDir()
-	argonRoots, tesseractRoots := filepath.Join(rootsDir, "argon.json"), filepath.Join(rootsDir, "tesseract.json")
-	if err := os.WriteFile(argonRoots, getRootsJSON(t, trusted.der, untrusted.der), 0o644); err != nil {
+	ogLogRoots, tesseractRoots := filepath.Join(rootsDir, "og-log.json"), filepath.Join(rootsDir, "tesseract.json")
+	if err := os.WriteFile(ogLogRoots, getRootsJSON(t, trusted.der, untrusted.der), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.WriteFile(tesseractRoots, getRootsJSON(t, trusted.der), 0o644); err != nil {
@@ -374,7 +374,7 @@ func TestRun(t *testing.T) {
 		zips:           "all",
 		out:            out,
 		workers:        3,
-		argonRoots:     argonRoots,
+		ogLogRoots:     ogLogRoots,
 		tesseractRoots: tesseractRoots,
 		ctgo:           true,
 		serverAuth:     true,
@@ -395,8 +395,8 @@ func TestRun(t *testing.T) {
 	if total.Entries != 6 || total.Diagnosed != 6 || total.Skipped != 0 || total.AllOK != 4 {
 		t.Errorf("entries, diagnosed, skipped, all OK = %d, %d, %d, %d, want 6, 6, 0, 4", total.Entries, total.Diagnosed, total.Skipped, total.AllOK)
 	}
-	allOKName := "ctgo/argon_roots=ok lax509/argon_roots=ok lax509/tesseract_roots=ok unlax509/argon_roots=ok unlax509/tesseract_roots=ok"
-	notTrustedName := "ctgo/argon_roots=ok lax509/argon_roots=ok lax509/tesseract_roots=root_not_trusted unlax509/argon_roots=ok unlax509/tesseract_roots=root_not_trusted"
+	allOKName := "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=ok unlax509/og_log_roots=ok unlax509/tesseract_roots=ok"
+	notTrustedName := "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=fail_root_not_trusted:fail_without_root+fail_with_other_chain unlax509/og_log_roots=ok unlax509/tesseract_roots=fail_root_not_trusted:fail_without_root+fail_with_other_chain"
 	if len(total.Buckets) != 2 {
 		t.Errorf("buckets = %v, want 2", total.Buckets)
 	}
@@ -436,7 +436,7 @@ func TestRun(t *testing.T) {
 	gotIndexes := map[int64]bool{}
 	for _, r := range records {
 		gotIndexes[r.Index] = true
-		if r.Root == nil || r.Root.InTesseract || !r.Root.InArgonGetRoots || r.Root.Subject != "CN=Untrusted Root" {
+		if r.Root == nil || r.Root.InTesseract || !r.Root.InOGLogGetRoots || r.Root.Subject != "CN=Untrusted Root" {
 			t.Errorf("record %d root = %+v, want the untrusted root", r.Index, r.Root)
 		}
 	}
@@ -484,7 +484,7 @@ func TestRunChecksGoVersion(t *testing.T) {
 
 func TestSummaryMerge(t *testing.T) {
 	rec := func(index int64, chain string, reason string) *record {
-		return &record{Index: index, Leaf: "leaf", Chain: []string{chain}, Results: map[string]result{"unlax509/argon_roots": {Reason: reason, Err: "boom"}}}
+		return &record{Index: index, Leaf: "leaf", Chain: []string{chain}, Results: map[string]result{"unlax509/og_log_roots": {Reason: reason, Err: "boom"}}}
 	}
 	a, b := newSummary(), newSummary()
 	a.Zips, b.Zips = []string{"001.zip"}, []string{"000.zip"}
@@ -516,11 +516,11 @@ func TestSummaryMerge(t *testing.T) {
 	if total.Diagnosed != 5 || total.AllOK != 1 {
 		t.Errorf("diagnosed, all OK = %d, %d, want 5, 1", total.Diagnosed, total.AllOK)
 	}
-	if ok := total.Buckets["unlax509/argon_roots=ok"]; ok == nil || ok.Count != 1 || len(ok.Chains) != 0 {
+	if ok := total.Buckets["unlax509/og_log_roots=ok"]; ok == nil || ok.Count != 1 || len(ok.Chains) != 0 {
 		t.Errorf("bucket of the accepted entries = %+v, want 1 entry and no chain", ok)
 	}
-	bk := total.Buckets["unlax509/argon_roots=chain_invalid"]
-	if bk == nil || bk.Count != 4 || bk.Errors["unlax509/argon_roots: boom"] != 4 || len(bk.Chains) != 2 {
+	bk := total.Buckets["unlax509/og_log_roots=fail_chain_invalid:fail_with_other_chain"]
+	if bk == nil || bk.Count != 4 || bk.Errors["unlax509/og_log_roots: boom"] != 4 || len(bk.Chains) != 2 {
 		t.Fatalf("bucket = %+v, want 4 entries, 4 errors, 2 chains", bk)
 	}
 	// Most frequent chain first, with its lowest index as the example.
@@ -538,22 +538,54 @@ func TestSummaryMerge(t *testing.T) {
 
 func TestRecordNamesOutcomes(t *testing.T) {
 	r := &record{
+		Chain:  []string{"intermediate", "root"},
 		Policy: []string{policyNotAfterTooLate, policyNoServerAuth},
 		Results: map[string]result{
-			"ctgo/argon_roots":         {Reason: reasonOK},
-			"lax509/tesseract_roots":   {Reason: reasonOKWithoutRoot, WithRoot: reasonNotSamePath},
-			"unlax509/argon_roots":     {Reason: reasonChainInvalid, Err: "boom"},
+			"ctgo/og_log_roots":        {Reason: reasonOK},
+			"lax509/tesseract_roots":   {Reason: reasonOKWithoutRoot, WithRoot: reasonPathMismatch},
+			"unlax509/og_log_roots":    {Reason: reasonChainInvalid, Err: "boom"},
 			"unlax509/tesseract_roots": {Reason: reasonRootNotTrusted, Err: "unknown authority", Alt: []string{"leaf", "root"}},
 		},
 	}
 
-	wantName := "ctgo/argon_roots=ok lax509/tesseract_roots=not_same_path+ok_without_root unlax509/argon_roots=chain_invalid unlax509/tesseract_roots=root_not_trusted+ok_with_other_chain policy=notafter_too_late+no_server_auth"
+	wantName := "ctgo/og_log_roots=ok lax509/tesseract_roots=fail_path_mismatch:ok_without_root unlax509/og_log_roots=fail_chain_invalid:fail_with_other_chain unlax509/tesseract_roots=fail_root_not_trusted:fail_without_root+ok_with_other_chain policy=notafter_too_late+no_server_auth"
 	if got := r.name(); got != wantName {
 		t.Errorf("name() = %q, want %q", got, wantName)
 	}
-	wantErrors := []string{"unlax509/argon_roots: boom", "unlax509/tesseract_roots: unknown authority"}
+	wantErrors := []string{"unlax509/og_log_roots: boom", "unlax509/tesseract_roots: unknown authority"}
 	if got := r.errors(); !reflect.DeepEqual(got, wantErrors) {
 		t.Errorf("errors() = %q, want %q", got, wantErrors)
+	}
+}
+
+func TestOutcome(t *testing.T) {
+	alt := []string{"leaf", "root"}
+	for _, tc := range []struct {
+		desc      string
+		key       string
+		r         result
+		noIssuers bool
+		want      string
+	}{
+		{desc: "accepted", key: "lax509/tesseract_roots", r: result{Reason: reasonOK}, want: "ok"},
+		{desc: "accepted without the root", key: "lax509/tesseract_roots", r: result{Reason: reasonOKWithoutRoot, WithRoot: reasonPathMismatch}, want: "fail_path_mismatch:ok_without_root"},
+		{desc: "another chain", key: "lax509/tesseract_roots", r: result{Reason: reasonRootNotTrusted, Alt: alt}, want: "fail_root_not_trusted:fail_without_root+ok_with_other_chain"},
+		{desc: "nothing works", key: "unlax509/tesseract_roots", r: result{Reason: reasonChainInvalid}, want: "fail_chain_invalid:fail_without_root+fail_with_other_chain"},
+		{desc: "search for another chain gave up", key: "unlax509/tesseract_roots", r: result{Reason: reasonChainInvalid, AltErr: reasonSigCheckLimit}, want: "fail_chain_invalid:fail_without_root+fail_with_other_chain"},
+		{desc: "og_log_roots: the root is never left out", key: "unlax509/og_log_roots", r: result{Reason: reasonPathMismatch, Alt: alt}, want: "fail_path_mismatch:ok_with_other_chain"},
+		{desc: "og_log_roots: nothing works", key: "unlax509/og_log_roots", r: result{Reason: reasonChainInvalid}, want: "fail_chain_invalid:fail_with_other_chain"},
+		{desc: "no issuer: no root to leave out", key: "lax509/tesseract_roots", r: result{Reason: reasonRootNotTrusted}, noIssuers: true, want: "fail_root_not_trusted:fail_with_other_chain"},
+		{desc: "unloadable root: not tried without it", key: "lax509/tesseract_roots", r: result{Reason: reasonRootUnloadable, Alt: alt}, want: "fail_root_unloadable:ok_with_other_chain"},
+		{desc: "parse error: nothing is tried", key: "lax509/tesseract_roots", r: result{Reason: reasonParseError}, want: "fail_parse_error"},
+		{desc: "missing issuer: nothing is tried", key: "unlax509/og_log_roots", r: result{Reason: reasonIssuerMissing}, want: "fail_issuer_missing"},
+		{desc: "ctgo: one attempt", key: keyCTGo, r: result{Reason: reasonPathMismatch}, want: "fail_path_mismatch"},
+		{desc: "ctgo: accepted", key: keyCTGo, r: result{Reason: reasonOK}, want: "ok"},
+	} {
+		t.Run(tc.desc, func(t *testing.T) {
+			if got := outcome(tc.key, tc.r, !tc.noIssuers); got != tc.want {
+				t.Errorf("outcome(%q, %+v, %t) = %q, want %q", tc.key, tc.r, !tc.noIssuers, got, tc.want)
+			}
+		})
 	}
 }
 
@@ -564,7 +596,7 @@ func TestSummaryGroupsMergeDelayMonitorPreIssuers(t *testing.T) {
 			Leaf:      fmt.Sprintf("leaf-%d", index),
 			Chain:     chain,
 			PreIssuer: preIssuer,
-			Results:   map[string]result{"unlax509/argon_roots": {Reason: reasonChainInvalid}},
+			Results:   map[string]result{"unlax509/og_log_roots": {Reason: reasonChainInvalid}},
 			Root:      &lastInfo{SelfSigned: true},
 		}
 	}
@@ -593,7 +625,7 @@ func TestSummaryGroupsMergeDelayMonitorPreIssuers(t *testing.T) {
 	}
 	total.finalize()
 
-	b := total.Buckets["unlax509/argon_roots=chain_invalid"]
+	b := total.Buckets["unlax509/og_log_roots=fail_chain_invalid:fail_with_other_chain"]
 	if b == nil || b.Count != 12 || len(b.Chains) != 4 {
 		t.Fatalf("bucket = %+v, want 12 entries and 4 chains", b)
 	}
@@ -655,8 +687,8 @@ func TestRunDetailsDisagreements(t *testing.T) {
 		}),
 	})
 	rootsDir := t.TempDir()
-	argonRoots, tesseractRoots := filepath.Join(rootsDir, "argon.json"), filepath.Join(rootsDir, "tesseract.json")
-	if err := os.WriteFile(argonRoots, getRootsJSON(t, trusted.der, untrusted.der), 0o644); err != nil {
+	ogLogRoots, tesseractRoots := filepath.Join(rootsDir, "og-log.json"), filepath.Join(rootsDir, "tesseract.json")
+	if err := os.WriteFile(ogLogRoots, getRootsJSON(t, trusted.der, untrusted.der), 0o644); err != nil {
 		t.Fatal(err)
 	}
 	if err := os.WriteFile(tesseractRoots, getRootsJSON(t, trusted.der), 0o644); err != nil {
@@ -668,7 +700,7 @@ func TestRunDetailsDisagreements(t *testing.T) {
 		zips:           "0",
 		out:            out,
 		workers:        2,
-		argonRoots:     argonRoots,
+		ogLogRoots:     ogLogRoots,
 		tesseractRoots: tesseractRoots,
 		ctgo:           true,
 		serverAuth:     true,
@@ -688,14 +720,14 @@ func TestRunDetailsDisagreements(t *testing.T) {
 	}
 	// Entries on which the validators agree are only counted.
 	for _, name := range []string{
-		"ctgo/argon_roots=ok lax509/argon_roots=ok lax509/tesseract_roots=ok unlax509/argon_roots=ok unlax509/tesseract_roots=ok",
-		"ctgo/argon_roots=ok lax509/argon_roots=ok lax509/tesseract_roots=root_not_trusted unlax509/argon_roots=ok unlax509/tesseract_roots=root_not_trusted",
+		"ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=ok unlax509/og_log_roots=ok unlax509/tesseract_roots=ok",
+		"ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=fail_root_not_trusted:fail_without_root+fail_with_other_chain unlax509/og_log_roots=ok unlax509/tesseract_roots=fail_root_not_trusted:fail_without_root+fail_with_other_chain",
 	} {
 		if b := total.Buckets[name]; b == nil || b.Count != 1 || b.DistinctChains != 0 || len(b.Chains) != 0 || len(b.Errors) != 0 {
 			t.Errorf("bucket %q = %+v, want 1 entry and no detail", name, b)
 		}
 	}
-	disagreement := "ctgo/argon_roots=ok lax509/argon_roots=ok lax509/tesseract_roots=ok unlax509/argon_roots=chain_invalid unlax509/tesseract_roots=chain_invalid"
+	disagreement := "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=ok unlax509/og_log_roots=fail_chain_invalid:fail_with_other_chain unlax509/tesseract_roots=fail_chain_invalid:fail_without_root+fail_with_other_chain"
 	if b := total.Buckets[disagreement]; b == nil || b.Count != 1 || b.DistinctChains != 1 || len(b.Chains) != 1 || len(b.Errors) != 2 {
 		t.Errorf("bucket %q = %+v, want 1 entry, 1 chain and 2 errors", disagreement, b)
 	}
@@ -710,12 +742,12 @@ func TestRecordDetailed(t *testing.T) {
 	notTrusted := result{Reason: reasonRootNotTrusted}
 	invalid := result{Reason: reasonChainInvalid}
 	parseError := result{Reason: reasonParseError}
-	results := func(ctgo, laxArgon, laxTesseract, unlaxArgon, unlaxTesseract result) map[string]result {
+	results := func(ctgo, laxOGLog, laxTesseract, unlaxOGLog, unlaxTesseract result) map[string]result {
 		return map[string]result{
-			"ctgo/argon_roots":         ctgo,
-			"lax509/argon_roots":       laxArgon,
+			"ctgo/og_log_roots":        ctgo,
+			"lax509/og_log_roots":      laxOGLog,
 			"lax509/tesseract_roots":   laxTesseract,
-			"unlax509/argon_roots":     unlaxArgon,
+			"unlax509/og_log_roots":    unlaxOGLog,
 			"unlax509/tesseract_roots": unlaxTesseract,
 		}
 	}
@@ -762,9 +794,9 @@ func TestRecordDetailed(t *testing.T) {
 		{
 			name: "rejected with the roots of the source log, without certificate-transparency-go",
 			r: &record{Results: map[string]result{
-				"lax509/argon_roots":       parseError,
+				"lax509/og_log_roots":      parseError,
 				"lax509/tesseract_roots":   parseError,
-				"unlax509/argon_roots":     parseError,
+				"unlax509/og_log_roots":    parseError,
 				"unlax509/tesseract_roots": parseError,
 			}},
 			want:    true,
@@ -806,7 +838,7 @@ func TestRunKeepsTotalUpToDate(t *testing.T) {
 		zips:           "0,1", // 001.zip does not exist.
 		out:            out,
 		workers:        1,
-		argonRoots:     roots,
+		ogLogRoots:     roots,
 		tesseractRoots: roots,
 		ctgo:           true,
 		serverAuth:     true,

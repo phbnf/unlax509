@@ -51,7 +51,7 @@ type config struct {
 	zips           string
 	out            string
 	workers        int
-	argonRoots     string
+	ogLogRoots     string
 	tesseractRoots string
 	ctgo           bool
 	shortcut       bool
@@ -63,14 +63,20 @@ type config struct {
 	expectGo       string
 	cpuProfile     string
 	detail         string
+	convertV8      string
 }
+
+// summaryFormat is the version of the output: the names of the root sets and
+// of the outcomes, and the layout of summaries and records. Bump it when they
+// change, so that formats are not mixed in an output directory.
+const summaryFormat = "9"
 
 // settings returns the options that change the results. A run can only be
 // resumed in an output directory produced with the same ones.
 func (c *config) settings() map[string]string {
 	return map[string]string{
 		"archive":             c.archive,
-		"argon-roots":         c.argonRoots,
+		"og-log-roots":        c.ogLogRoots,
 		"tesseract-roots":     c.tesseractRoots,
 		"ctgo":                strconv.FormatBool(c.ctgo),
 		"shortcut":            strconv.FormatBool(c.shortcut),
@@ -80,8 +86,7 @@ func (c *config) settings() map[string]string {
 		"sample-fraction":     strconv.FormatFloat(c.sampleFraction, 'g', -1, 64),
 		"max-tiles":           strconv.Itoa(c.maxTiles),
 		"go":                  runtime.Version(),
-		// Bump when summaries change, so that formats are not mixed.
-		"summary-format": "8",
+		"summary-format":      summaryFormat,
 	}
 }
 
@@ -91,7 +96,7 @@ func main() {
 	flag.StringVar(&cfg.zips, "zips", "", `zips to process: "all", or numbers and inclusive ranges such as "0,84,160-167"`)
 	flag.StringVar(&cfg.out, "out", "", "output directory. Zips it already holds a summary for are skipped")
 	flag.IntVar(&cfg.workers, "workers", runtime.NumCPU(), "number of entries verified in parallel")
-	flag.StringVar(&cfg.argonRoots, "argon-roots", "https://ct.googleapis.com/logs/us1/argon2026h2/ct/v1/get-roots", "get-roots response of the source log: a URL or a file. The argon_roots set is made of these roots and of the self-signed issuers of the archive")
+	flag.StringVar(&cfg.ogLogRoots, "og-log-roots", "https://ct.googleapis.com/logs/us1/argon2026h2/ct/v1/get-roots", "get-roots response of the source log: a URL or a file. The og_log_roots set is made of these roots and of the self-signed issuers of the archive")
 	flag.StringVar(&cfg.tesseractRoots, "tesseract-roots", "https://plumbersarms2025h2.prod.certificate.transparency.goog/ct/v1/get-roots", "get-roots response of the TesseraCT log whose roots make the tesseract set: a URL or a file")
 	flag.BoolVar(&cfg.ctgo, "ctgo", true, "also validate with certificate-transparency-go, as a reference")
 	flag.BoolVar(&cfg.shortcut, "shortcut", false, "do not verify again with the tesseract roots when the chain is valid and its root is one of them: assume it is accepted. Faster, but an assumption")
@@ -103,8 +108,19 @@ func main() {
 	flag.StringVar(&cfg.expectGo, "expect-go", "go1.26.10", "Go version to run with: crypto/x509 is what is being tested, so it has to be the one TesseraCT ships. Empty accepts any")
 	flag.StringVar(&cfg.cpuProfile, "cpuprofile", "", "write a CPU profile to this file")
 	flag.StringVar(&cfg.detail, "detail", detailDisagreements, `entries to write a record for, and to list the issuer chains of: "disagreements", the ones on which the validators disagree or that fail a leaf check, or "all", every one that is not accepted everywhere. Other entries are only counted`)
+	flag.StringVar(&cfg.convertV8, "convert-format8", "", "instead of replaying a log, convert this output directory, written with format 8 of this tool, to the current format, into -out. See README.md")
 	flag.Parse()
 
+	if cfg.convertV8 != "" {
+		if cfg.out == "" || flag.NArg() != 0 {
+			flag.Usage()
+			os.Exit(2)
+		}
+		if err := convertV8(cfg.convertV8, cfg.out); err != nil {
+			log.Fatal(err)
+		}
+		return
+	}
 	if cfg.zips == "" || cfg.out == "" || flag.NArg() != 0 {
 		flag.Usage()
 		os.Exit(2)
@@ -151,7 +167,7 @@ func run(ctx context.Context, cfg *config) error {
 	}
 
 	engines := []engine{laxEngine{}, unlaxEngine{}}
-	argon, err := loadRoots(ctx, cfg.argonRoots, filepath.Join(cfg.out, "roots-argon.json"))
+	ogLog, err := loadRoots(ctx, cfg.ogLogRoots, filepath.Join(cfg.out, "roots-og-log.json"))
 	if err != nil {
 		return err
 	}
@@ -161,7 +177,7 @@ func run(ctx context.Context, cfg *config) error {
 	}
 	a := &analyzer{
 		engines:           engines,
-		argonListed:       argon,
+		ogLogListed:       ogLog,
 		tesseract:         newRootSet(setTesseract, tesseract, engines),
 		useCTGo:           cfg.ctgo,
 		shortcut:          cfg.shortcut,
@@ -190,12 +206,12 @@ func run(ctx context.Context, cfg *config) error {
 			return err
 		}
 		// Keep the total up to date: the run can be stopped at any time.
-		if _, err := writeTotal(cfg); err != nil {
+		if _, err := writeTotal(cfg.out, cfg.settings()); err != nil {
 			return err
 		}
 	}
 
-	total, err := writeTotal(cfg)
+	total, err := writeTotal(cfg.out, cfg.settings())
 	if err != nil {
 		return err
 	}
@@ -205,14 +221,15 @@ func run(ctx context.Context, cfg *config) error {
 
 // writeTotal adds up the summaries of every zip the output directory holds,
 // not only the ones of this invocation, into summary.json and summary.txt.
-func writeTotal(cfg *config) (*summary, error) {
-	paths, err := filepath.Glob(filepath.Join(cfg.out, "[0-9][0-9][0-9].summary.json"))
+// settings are the ones of the run.
+func writeTotal(out string, settings map[string]string) (*summary, error) {
+	paths, err := filepath.Glob(filepath.Join(out, "[0-9][0-9][0-9].summary.json"))
 	if err != nil {
 		return nil, err
 	}
 	total := newSummary()
-	total.GoVersion = runtime.Version()
-	total.Config = cfg.settings()
+	total.GoVersion = settings["go"]
+	total.Config = settings
 	for _, p := range paths {
 		s, err := readSummary(p)
 		if err != nil {
@@ -220,12 +237,12 @@ func writeTotal(cfg *config) (*summary, error) {
 		}
 		total.merge(s)
 	}
-	if err := total.write(filepath.Join(cfg.out, "summary.json")); err != nil {
+	if err := total.write(filepath.Join(out, "summary.json")); err != nil {
 		return nil, err
 	}
 	var text bytes.Buffer
 	total.print(&text)
-	if err := writeFileAtomic(filepath.Join(cfg.out, "summary.txt"), text.Bytes()); err != nil {
+	if err := writeFileAtomic(filepath.Join(out, "summary.txt"), text.Bytes()); err != nil {
 		return nil, err
 	}
 	return total, nil
@@ -334,13 +351,13 @@ func (a *analyzer) processZip(ctx context.Context, cfg *config, name string) (*s
 	if err != nil {
 		return nil, err
 	}
-	fromArchive := a.setArgonRoots(issuers)
+	fromArchive := a.setOGLogRoots(issuers)
 	tiles := z.dataTiles()
 	if cfg.maxTiles > 0 && len(tiles) > cfg.maxTiles {
 		tiles = tiles[:cfg.maxTiles]
 	}
 	log.Printf("%s: %s, %d issuers (crypto/x509 cannot parse %d), %d data tiles", name, meta.Description, len(issuers.byFP), issuers.unparsable, len(tiles))
-	log.Printf("%s: %s: %d, of which %d are not in get-roots but self-signed issuers of the archive, and crypto/x509 cannot parse %d", name, a.argon.name, len(a.argon.byFP), fromArchive, a.argon.unparsable)
+	log.Printf("%s: %s: %d, of which %d are not in get-roots but self-signed issuers of the archive, and crypto/x509 cannot parse %d", name, a.ogLog.name, len(a.ogLog.byFP), fromArchive, a.ogLog.unparsable)
 
 	records, err := newRecordWriter(filepath.Join(cfg.out, strings.TrimSuffix(name, ".zip")+".jsonl.gz"))
 	if err != nil {

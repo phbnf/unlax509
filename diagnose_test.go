@@ -146,7 +146,7 @@ func newTestAnalyzer(tesseractRoots [][]byte, shortcut bool) *analyzer {
 
 // diagnoseChain diagnoses an entry whose recorded chain is chain, in an
 // archive that also holds the others issuers. The source log lists no root:
-// the argon set is made of the self-signed issuers of the archive.
+// the og_log_roots set is made of the self-signed issuers of the archive.
 func diagnoseChain(a *analyzer, leaf []byte, precert bool, chain [][]byte, others ...[]byte) *record {
 	e := &entry{index: 42, precert: precert, leaf: leaf}
 	var issuers []*cert
@@ -158,7 +158,7 @@ func diagnoseChain(a *analyzer, leaf []byte, precert bool, chain [][]byte, other
 		issuers = append(issuers, parseIssuer(der))
 	}
 	archive := newIssuerSet(issuers, a.engines)
-	a.setArgonRoots(archive)
+	a.setOGLogRoots(archive)
 	return a.diagnose(e, parseLeaf(leaf), archive)
 }
 
@@ -170,12 +170,12 @@ func reasonsOf(r *record) map[string]string {
 	return out
 }
 
-func allReasons(ctgo, laxArgon, laxTesseract, unlaxArgon, unlaxTesseract string) map[string]string {
+func allReasons(ctgo, laxOGLog, laxTesseract, unlaxOGLog, unlaxTesseract string) map[string]string {
 	return map[string]string{
-		"ctgo/argon_roots":         ctgo,
-		"lax509/argon_roots":       laxArgon,
+		"ctgo/og_log_roots":        ctgo,
+		"lax509/og_log_roots":      laxOGLog,
 		"lax509/tesseract_roots":   laxTesseract,
-		"unlax509/argon_roots":     unlaxArgon,
+		"unlax509/og_log_roots":    unlaxOGLog,
 		"unlax509/tesseract_roots": unlaxTesseract,
 	}
 }
@@ -274,7 +274,7 @@ func TestDiagnose(t *testing.T) {
 			leaf:         trustedCrossCert.der,
 			chain:        ders(trusted),
 			want:         allReasons(reasonOK, reasonOK, reasonOKWithoutRoot, reasonOK, reasonOKWithoutRoot),
-			wantWithRoot: reasonNotSamePath,
+			wantWithRoot: reasonPathMismatch,
 			wantPolicy:   []string{policyNoServerAuth},
 		},
 		{
@@ -285,7 +285,7 @@ func TestDiagnose(t *testing.T) {
 			others: ders(trusted),
 			want:   allOK,
 			check: func(t *testing.T, r *record) {
-				for _, k := range []string{"lax509/argon_roots", "lax509/tesseract_roots", "unlax509/argon_roots", "unlax509/tesseract_roots"} {
+				for _, k := range []string{"lax509/og_log_roots", "lax509/tesseract_roots", "unlax509/og_log_roots", "unlax509/tesseract_roots"} {
 					if got, want := r.Results[k].Anchor, fpOf(trusted.der); got != want {
 						t.Errorf("%s anchor = %q, want the trusted root %q", k, got, want)
 					}
@@ -318,8 +318,8 @@ func TestDiagnose(t *testing.T) {
 			others: ders(trusted),
 			want:   allOK,
 			check: func(t *testing.T, r *record) {
-				if got, want := r.Results["unlax509/argon_roots"].Anchor, fpOf(trusted.der); got != want {
-					t.Errorf("unlax509/argon_roots anchor = %q, want the trusted root %q", got, want)
+				if got, want := r.Results["unlax509/og_log_roots"].Anchor, fpOf(trusted.der); got != want {
+					t.Errorf("unlax509/og_log_roots anchor = %q, want the trusted root %q", got, want)
 				}
 			},
 		},
@@ -365,7 +365,7 @@ func TestDiagnose(t *testing.T) {
 			chain: ders(rsaCA, trusted),
 			want:  allReasons(reasonOK, reasonOK, reasonOK, reasonChainInvalid, reasonChainInvalid),
 			check: func(t *testing.T, r *record) {
-				for _, k := range []string{"unlax509/argon_roots", "unlax509/tesseract_roots"} {
+				for _, k := range []string{"unlax509/og_log_roots", "unlax509/tesseract_roots"} {
 					if got := r.Results[k].Err; !strings.Contains(got, "SHA1") {
 						t.Errorf("%s error = %q, want it to mention SHA1", k, got)
 					}
@@ -446,7 +446,7 @@ func TestDiagnose(t *testing.T) {
 			leaf:         newLeaf(t, oldRootCA),
 			chain:        ders(oldRootCA, oldRoot),
 			want:         allReasons(reasonOK, reasonOK, reasonOKWithoutRoot, reasonOK, reasonOKWithoutRoot),
-			wantWithRoot: reasonNotSamePath,
+			wantWithRoot: reasonPathMismatch,
 			check: func(t *testing.T, r *record) {
 				if !r.Root.SameSubjectKeyInTesseract || r.Root.InTesseract || !r.Root.SelfSigned {
 					t.Errorf("root = %+v, want a self-signed root with same_subject_key_in_tesseract only", r.Root)
@@ -471,7 +471,7 @@ func TestDiagnose(t *testing.T) {
 			name:  "unrelated certificate in the middle of the chain",
 			leaf:  newLeaf(t, ca),
 			chain: ders(unrelatedCA, ca, trusted),
-			want:  allReasons(reasonNotSamePath, reasonNotSamePath, reasonNotSamePath, reasonNotSamePath, reasonNotSamePath),
+			want:  allReasons(reasonPathMismatch, reasonPathMismatch, reasonPathMismatch, reasonPathMismatch, reasonPathMismatch),
 			// Both the engine and the alternative path search find it.
 			wantAlt: []string{"", fpOf(ca.der), fpOf(trusted.der)},
 		},
@@ -511,7 +511,7 @@ func TestDiagnose(t *testing.T) {
 			t.Run(name, func(t *testing.T) {
 				// TesseraCT lists a root that does not parse: it cannot load it.
 				a := newTestAnalyzer(append(ders(trusted, reissuedRoot, trustedCrossCert), garbage), shortcut)
-				a.argonListed = tc.listed
+				a.ogLogListed = tc.listed
 				r := diagnoseChain(a, tc.leaf, tc.precert, tc.chain, tc.others...)
 
 				if got := reasonsOf(r); !reflect.DeepEqual(got, tc.want) {
@@ -553,7 +553,7 @@ func TestDiagnoseMissingIssuer(t *testing.T) {
 	e := &entry{leaf: leaf, chain: [][sha256.Size]byte{sha256.Sum256(root.der)}}
 
 	archive := newIssuerSet(nil, a.engines)
-	a.setArgonRoots(archive)
+	a.setOGLogRoots(archive)
 	r := a.diagnose(e, parseLeaf(leaf), archive)
 
 	want := allReasons(reasonIssuerMissing, reasonIssuerMissing, reasonIssuerMissing, reasonIssuerMissing, reasonIssuerMissing)

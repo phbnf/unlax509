@@ -57,12 +57,12 @@ const (
 //     differ.
 func (r *record) disagreement() bool {
 	for k, res := range r.Results {
-		if strings.HasSuffix(k, "/"+setArgon) && res.Reason != reasonOK {
+		if strings.HasSuffix(k, "/"+setOGLog) && res.Reason != reasonOK {
 			return true
 		}
 	}
 	lax, unlax := laxEngine{}.name(), unlaxEngine{}.name()
-	return r.Results[lax+"/"+setTesseract].label() != r.Results[unlax+"/"+setTesseract].label()
+	return r.outcome(lax+"/"+setTesseract) != r.outcome(unlax+"/"+setTesseract)
 }
 
 // detailed tells whether the entry gets a record, and its errors and issuer
@@ -72,6 +72,11 @@ func (r *record) detailed(all bool) bool {
 		return false
 	}
 	return all || len(r.Policy) > 0 || r.disagreement()
+}
+
+// outcome names the result stored under key, see outcome.
+func (r *record) outcome(key string) string {
+	return outcome(key, r.Results[key], len(r.Chain) > 0)
 }
 
 // name is the combination of the outcomes of every validator for the entry.
@@ -93,7 +98,7 @@ func (r *record) name() string {
 		}
 		b.WriteString(k)
 		b.WriteByte('=')
-		b.WriteString(r.Results[k].label())
+		b.WriteString(r.outcome(k))
 	}
 	if len(r.Policy) > 0 {
 		b.WriteString(" policy=" + strings.Join(r.Policy, "+"))
@@ -315,9 +320,18 @@ func readSummary(path string) (*summary, error) {
 	if err != nil {
 		return nil, err
 	}
-	s := newSummary()
-	if err := json.Unmarshal(b, s); err != nil {
+	s, err := parseSummary(b)
+	if err != nil {
 		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+	return s, nil
+}
+
+// parseSummary parses a summary written by summary.write.
+func parseSummary(data []byte) (*summary, error) {
+	s := newSummary()
+	if err := json.Unmarshal(data, s); err != nil {
+		return nil, err
 	}
 	for _, bk := range s.Buckets {
 		if bk.Errors == nil {

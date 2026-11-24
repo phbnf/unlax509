@@ -31,48 +31,80 @@ submitter left it out.
 
 | Name | Trusted roots | Question |
 |---|---|---|
-| `argon_roots` | Every root the source log is known to have trusted: its `get-roots` response (`-argon-roots`), and the self-signed issuers of the archive | Is the chain itself still valid for this validator? |
+| `og_log_roots` | Every root the source log, the original one, is known to have trusted: its `get-roots` response (`-og-log-roots`), and the self-signed issuers of the archive | Is the chain itself still valid for this validator? |
 | `tesseract_roots` | `get-roots` of a TesseraCT log (`-tesseract-roots`) | Would it be accepted with TesseraCT's roots? |
 
 The archive is a source of roots because a log does not list the roots it has
 stopped trusting, while its entries still use them. The self-signed issuers of
 the archive are exactly the roots the entries use.
 
+A log that is archived may no longer serve `get-roots`. `-og-log-roots` can
+then point to a log of the same operator that still does, such as the next
+shard: the roots that only the archived log trusted come from its archive.
+
 If a chain was recorded without its root, the validators complete it with one
 of these roots, as the source log did. An entry with no issuer at all goes
 through the same checks: a root certificate logged on its own is accepted if it
 is one of these roots.
 
-`ctgo` only runs with `argon_roots`.
+`ctgo` only runs with `og_log_roots`.
 
 ### Outcomes
 
 Each of `lax509` and `unlax509` gets one outcome per root set, named
 `<validator>/<root set>`, such as `unlax509/tesseract_roots`. The outcome of
-`ctgo` is named `ctgo/argon_roots`.
+`ctgo` is named `ctgo/og_log_roots`.
 
-| Outcome | Meaning | Cause |
+An outcome is `ok` if the chain is accepted as the log recorded it. Otherwise
+it starts with the reason the recorded chain is rejected:
+
+| Reason | Meaning | Cause |
 |---|---|---|
-| `ok` | Verifies along the recorded path | |
-| `ok_without_root` | Rejected as recorded, but verifies if the submitter leaves the last recorded certificate out: the root set holds another certificate for the same root, typically a re-issued one | Roots |
-| `parse_error` | `crypto/x509` cannot parse the leaf or an intermediate | Library |
-| `chain_invalid` | Does not verify, even with the roots of the source log | Library |
-| `sig_check_limit` | Path building gave up after too many signature checks | Library |
-| `not_same_path` | The certificates verify, but not in the recorded order | Chain |
-| `root_unloadable` | `crypto/x509` cannot parse the recorded root, so TesseraCT cannot load it | Roots |
-| `root_not_trusted` | The chain is valid, but the root its path ends at is not in the root set | Roots |
-| `issuer_missing` | The archive lacks an issuer the entry references | Archive |
+| `fail_parse_error` | `crypto/x509` cannot parse the leaf or an intermediate | Library |
+| `fail_chain_invalid` | Does not verify, even with the roots of the source log | Library |
+| `fail_sig_check_limit` | Path building gave up after too many signature checks | Library |
+| `fail_path_mismatch` | The certificate verifies, but along a path that is not the recorded chain. TesseraCT only accepts the submitted chain | Chain |
+| `fail_root_unloadable` | `crypto/x509` cannot parse the recorded root, so TesseraCT cannot load it | Roots |
+| `fail_root_not_trusted` | The chain is valid, but the root its path ends at is not in the root set | Roots |
+| `fail_issuer_missing` | The archive lacks an issuer the entry references | Archive |
 
-An `ok_without_root` result says why the chain is rejected as recorded in its
-`with_root` field, and summaries put that reason first in the name of the
-outcome: `not_same_path+ok_without_root`.
+The tool then tries other ways to get the certificate accepted. The name of
+the outcome lists them after a colon, in the order they are tried, each with
+`ok_` or `fail_`:
 
-When an outcome is not `ok`, the tool also looks for any other path from the
-leaf to the root set, through every issuer the log has ever recorded (`alt` in
-the output). If one exists, the certificate could still be logged with another
-chain. Summaries then add `+ok_with_other_chain` to the name of the outcome, as
-in `root_not_trusted+ok_with_other_chain`: rejected as recorded, because its
-root is not trusted, but accepted with another chain.
+| Attempt | What is tried | Root sets |
+|---|---|---|
+| `without_root` | The recorded chain without its last certificate, as a submitter that leaves the root out would send it. It works when the root set holds another certificate for the same root, typically a re-issued one. Nothing is tried after it if it works | `tesseract_roots` |
+| `with_other_chain` | Any path from the leaf to the root set, through every issuer the log has ever recorded (`alt` in the output). If one exists, the certificate could still be logged, with another chain | both |
+
+For example, with `tesseract_roots`:
+
+| Outcome | Meaning |
+|---|---|
+| `ok` | Accepted as recorded |
+| `fail_path_mismatch:ok_without_root` | Rejected as recorded, accepted if the submitter leaves the root out |
+| `fail_path_mismatch:fail_without_root+ok_with_other_chain` | Leaving the root out does not help, but another chain is accepted |
+| `fail_root_not_trusted:fail_without_root+fail_with_other_chain` | No chain the tool can build is accepted |
+
+Only what is tried is listed:
+
+- With `og_log_roots`, the last certificate is never left out: outcomes read
+  `fail_chain_invalid:ok_with_other_chain` or
+  `fail_chain_invalid:fail_with_other_chain`.
+- An entry the log recorded no issuer for has no last certificate to leave
+  out, and one whose root cannot be loaded gains nothing from it.
+- Nothing is tried after `fail_parse_error` and `fail_issuer_missing`.
+- `ctgo` is only given the recorded chain: its outcome is `ok` or a reason.
+
+"Path" and "chain" are different things here. The path of
+`fail_path_mismatch` is what the validator finds with the certificates of the
+recorded chain and the trusted roots, which is all TesseraCT has. The other
+chain of `with_other_chain` comes from the search this tool adds, through
+every issuer of the log: TesseraCT would not find it by itself.
+
+In records, a result holds the reason in `r`. A result accepted without the
+root has `ok_without_root` there, and the reason the chain is rejected as
+recorded in `with_root`.
 
 The checks TesseraCT runs on the leaf before verifying the chain are reported
 separately, as `policy`. A failure does not stop the rest of the diagnosis.
@@ -141,10 +173,10 @@ zip. An output directory can only be reused with the same settings.
 
 For each entry, `lax509` and `unlax509` each verify up to three times:
 
-1. the recorded chain, trusting `argon_roots`;
+1. the recorded chain, trusting `og_log_roots`;
 2. the recorded chain, trusting `tesseract_roots`;
 3. if 2 fails, the recorded chain without its last certificate, trusting
-   `tesseract_roots`: `ok_without_root`.
+   `tesseract_roots`: the `without_root` attempt.
 
 `-shortcut` skips 2 when 1 passes with a path that ends at a root of `tesseract_roots`,
 and reports `ok`: the same path is expected to be found again. That is about
@@ -164,8 +196,8 @@ In `-out`:
 | `NNN.jsonl.gz` | One JSON record per entry on which the validators disagree, or that fails a leaf check. With `-detail=all`, one per entry that is not `ok` for every validator and root set |
 | `NNN.summary.json` | Counts for one zip. Its presence marks the zip as done |
 | `summary.json`, `summary.txt` | Counts for every zip in the directory, as JSON and as text. Rewritten after each zip, so a run can be stopped at any time. The text is also printed at the end |
-| `roots-argon.json`, `roots-tesseract.json` | The `get-roots` responses used. Later runs in the same directory reuse them |
-| `run.json` | The settings of the run |
+| `roots-og-log.json`, `roots-tesseract.json` | The `get-roots` responses used. Later runs in the same directory reuse them |
+| `run.json` | The settings of the run, with the version of the output format as `summary-format` |
 
 A record:
 
@@ -175,20 +207,20 @@ A record:
   "leaf": "9f3c…",
   "chain": ["51aa…", "0c7e…"],
   "results": {
-    "ctgo/argon_roots": {"r": "ok"},
-    "lax509/argon_roots": {"r": "ok"},
-    "lax509/tesseract_roots": {"r": "root_not_trusted", "err": "x509: certificate signed by unknown authority", "alt": ["9f3c…", "51ab…", "d2b8…"]},
-    "unlax509/argon_roots": {"r": "ok"},
-    "unlax509/tesseract_roots": {"r": "root_not_trusted", "err": "…", "alt": ["9f3c…", "51ab…", "d2b8…"]}
+    "ctgo/og_log_roots": {"r": "ok"},
+    "lax509/og_log_roots": {"r": "ok"},
+    "lax509/tesseract_roots": {"r": "fail_root_not_trusted", "err": "x509: certificate signed by unknown authority", "alt": ["9f3c…", "51ab…", "d2b8…"]},
+    "unlax509/og_log_roots": {"r": "ok"},
+    "unlax509/tesseract_roots": {"r": "fail_root_not_trusted", "err": "…", "alt": ["9f3c…", "51ab…", "d2b8…"]}
   },
-  "root": {"sha256": "0c7e…", "subject": "CN=Example Root", "self_signed": true, "in_argon_get_roots": true, "in_tesseract": false}
+  "root": {"sha256": "0c7e…", "subject": "CN=Example Root", "self_signed": true, "in_og_log_get_roots": true, "in_tesseract": false}
 }
 ```
 
 `root` describes the last certificate the log recorded. `self_signed` is false
 if the chain was recorded without its root. A result then has an `anchor`: the
 root its accepted path ends at. `ok_without_root` results have one too, along
-with `with_root`: the outcome of the chain as recorded, with its root.
+with `with_root`: the reason the chain is rejected as recorded, with its root.
 
 Fingerprints are SHA-256 of the DER certificate, which is what crt.sh indexes:
 `https://crt.sh/?sha256=<fingerprint>`. For a precertificate entry, `leaf` is
@@ -199,7 +231,7 @@ outcomes of every validator, so every entry is in exactly one bucket. Its name
 lists the outcomes in order:
 
 ```
-ctgo/argon_roots=ok lax509/argon_roots=ok lax509/tesseract_roots=ok unlax509/argon_roots=chain_invalid unlax509/tesseract_roots=chain_invalid
+ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=ok unlax509/og_log_roots=fail_chain_invalid:fail_with_other_chain unlax509/tesseract_roots=fail_chain_invalid:fail_without_root+fail_with_other_chain
 ```
 
 If the entries fail leaf checks, the name ends with their codes, as in
@@ -207,7 +239,7 @@ If the entries fail leaf checks, the name ends with their codes, as in
 to look for have `lax509/…=ok` with `unlax509/…` not `ok`: that is what
 replacing lax509 would lose.
 
-By default, an entry is detailed if a validator rejects it with `argon_roots`,
+By default, an entry is detailed if a validator rejects it with `og_log_roots`,
 since the source log accepted it, or if `lax509` and `unlax509` give different
 outcomes with `tesseract_roots`. So is an entry that fails a leaf check. The other
 entries are only counted: their bucket has a `count` and nothing else, and they
@@ -240,11 +272,45 @@ that it starts with a precertificate signing certificate.
 record of one of these entries, the one with the lowest index: its leaf is its
 own.
 
+## Output written with format 8
+
+Until format 9, things had other names, and nothing else differed:
+
+| Format 8 | Now |
+|---|---|
+| `argon_roots`, `-argon-roots`, `roots-argon.json`, `in_argon_get_roots` | `og_log_roots`, `-og-log-roots`, `roots-og-log.json`, `in_og_log_get_roots` |
+| `not_same_path` | `fail_path_mismatch` |
+| other reasons, such as `chain_invalid` | the same with `fail_` in front |
+| `<reason>+ok_without_root` | `<reason>:ok_without_root` |
+| `<reason>+ok_with_other_chain` | `<reason>:fail_without_root+ok_with_other_chain`, or `<reason>:ok_with_other_chain` with `og_log_roots` |
+| `<reason>` | `<reason>:fail_without_root+fail_with_other_chain`, or `<reason>:fail_with_other_chain` with `og_log_roots` |
+
+Logs that were replayed with format 8 do not have to be replayed again:
+
+```sh
+GOTOOLCHAIN=go1.26.10 go run . -convert-format8 OLD_DIR -out NEW_DIR
+```
+
+`OLD_DIR` is only read. `NEW_DIR` gets what the current version would have
+written: the records and the summary of each zip under their new names, the
+totals added up again and checked against the old ones, and `run.json`. The
+directories of a run split over several processes (`p1`, `p2`, …) are
+converted too. Logs such as `run.log` are copied as they are, old names
+included.
+
+One thing cannot be recovered. An entry the log recorded no issuer for has no
+`without_root` attempt, see above, and format 8 did not tell. In a bucket that
+only holds a count, the conversion assumes that every entry has issuers, so
+such an entry is counted under a name with `fail_without_root`. Buckets with
+records are checked: the conversion stops if one holds such an entry.
+
 ## Known limits
 
 - The alternative path search only knows the issuers the source log recorded.
 - `crypto/x509` rejects SHA-1 signatures and has no option to allow them, so
-  every SHA-1 chain shows up as `unlax509/…=chain_invalid`.
+  every SHA-1 chain shows up as `unlax509/…=fail_chain_invalid:…`.
+- When the search for another chain gives up after too many signature checks,
+  the outcome says `fail_with_other_chain`, and the result has an `alt_err`.
 - An archive only holds what the source log accepted. Chains that RFC 6962
   logs rejected are not covered.
 
