@@ -187,6 +187,34 @@ guarantees. One case where it does not hold is known and excluded: a leaf that
 is itself a root of `tesseract_roots`, for which `Verify` returns the leaf alone. The
 unit tests run every case both ways.
 
+### Replaying a whole log on a large machine
+
+One process does not use all the CPUs of a large machine: on 384 vCPUs,
+`argon2026h1` went about four times faster with six processes of 64 workers
+than with one process of 384. `scripts/` holds what splits a replay:
+
+| Script | What it does |
+|---|---|
+| `start.sh NAME ARCHIVE ROOTS_LOG [PROCESSES] [WORKERS]` | Starts the replay of one log in `runs/NAME`, with several processes that each take their share of the zips, in random order. Run again after a stop, it resumes. It always passes `-shortcut` |
+| `total.sh NAME` | Adds up the zips that are done in `runs/NAME`, and prints the summary. It can run while the replay does |
+| `start-tiger.sh` | Starts the replay of Sectigo's `tiger2026h1`, which `start.sh` cannot start: the commands are written out, for a log that is archived elsewhere and in two parts |
+
+They run from the directory they are in, and expect two files next to them:
+the binary, built with `go build`, and `roots-tesseract.json`, the `get-roots`
+response of a TesseraCT log, such as the one in `results/`.
+
+```sh
+./start.sh xenon2025h2 eu1/xenon2025h2 eu1/xenon2026h2
+./total.sh xenon2025h2
+```
+
+`ARCHIVE` and `ROOTS_LOG` are paths of Google logs: `start.sh` reads the
+archive from `archives.certificate.transparency.goog`, and the roots from
+`ct.googleapis.com`. A log archived elsewhere has to be started by hand: one
+process per share of the zips, each with its own `-out` and a copy of the two
+roots files in it. `start-tiger.sh` does that for `tiger2026h1`, and can be
+adapted to another log.
+
 ## Output
 
 In `-out`:
