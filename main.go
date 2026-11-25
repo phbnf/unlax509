@@ -328,6 +328,19 @@ func splitmix64(x uint64) uint64 {
 	return x ^ (x >> 31)
 }
 
+// tileSource provides the entries of one zip, a data tile at a time.
+type tileSource struct {
+	// name is the name of the zip, such as 052.zip.
+	name string
+	// start is when work on the zip started, for the rates that are logged.
+	start time.Time
+	// tiles is the number of data tiles.
+	tiles int
+	// read returns the entries of data tile i, which is not its index in the
+	// log, and the issuers to diagnose them with.
+	read func(ctx context.Context, i int) ([]entry, *issuerSet, error)
+}
+
 // processZip diagnoses the entries of one zip. It writes the records of the
 // entries that need detail, see record.detailed, and returns the summary.
 func (a *analyzer) processZip(ctx context.Context, cfg *config, name string) (*summary, error) {
@@ -359,6 +372,37 @@ func (a *analyzer) processZip(ctx context.Context, cfg *config, name string) (*s
 	log.Printf("%s: %s, %d issuers (crypto/x509 cannot parse %d), %d data tiles", name, meta.Description, len(issuers.byFP), issuers.unparsable, len(tiles))
 	log.Printf("%s: %s: %d, of which %d are not in get-roots but self-signed issuers of the archive, and crypto/x509 cannot parse %d", name, a.ogLog.name, len(a.ogLog.byFP), fromArchive, a.ogLog.unparsable)
 
+	total, err := a.processTiles(ctx, cfg, &tileSource{
+		name:  name,
+		start: start,
+		tiles: len(tiles),
+		read: func(_ context.Context, i int) ([]entry, *issuerSet, error) {
+			f := tiles[i]
+			index, _ := dataTileIndex(f.Name)
+			data, err := readMember(f)
+			if err != nil {
+				return nil, nil, err
+			}
+			tile, err := parseTile(data, index*entriesPerTile)
+			if err != nil {
+				return nil, nil, fmt.Errorf("%s: %w", f.Name, err)
+			}
+			return tile, issuers, nil
+		},
+	})
+	if err != nil {
+		return nil, err
+	}
+	if z.remote != nil {
+		log.Printf("%s: fetched %d MiB in %d requests", name, z.remote.bytes.Load()>>20, z.remote.requests.Load())
+	}
+	return total, nil
+}
+
+// processTiles diagnoses the entries of src. It writes the records of the
+// entries that need detail, see record.detailed, and returns the summary.
+func (a *analyzer) processTiles(ctx context.Context, cfg *config, src *tileSource) (*summary, error) {
+	name, start := src.name, src.start
 	records, err := newRecordWriter(filepath.Join(cfg.out, strings.TrimSuffix(name, ".zip")+".jsonl.gz"))
 	if err != nil {
 		return nil, err
@@ -382,7 +426,7 @@ func (a *analyzer) processZip(ctx context.Context, cfg *config, name string) (*s
 				return
 			case <-t.C:
 				n := entries.Load()
-				log.Printf("%s: %d/%d entries, %.0f/s, %d not accepted everywhere, %d recorded", name, n, len(tiles)*entriesPerTile, float64(n)/time.Since(start).Seconds(), notOK.Load(), recorded.Load())
+				log.Printf("%s: %d/%d entries, %.0f/s, %d not accepted everywhere, %d recorded", name, n, src.tiles*entriesPerTile, float64(n)/time.Since(start).Seconds(), notOK.Load(), recorded.Load())
 			}
 		}
 	}()
@@ -393,7 +437,7 @@ func (a *analyzer) processZip(ctx context.Context, cfg *config, name string) (*s
 	g, gctx := errgroup.WithContext(ctx)
 	g.Go(func() error {
 		defer close(work)
-		for i := range tiles {
+		for i := range src.tiles {
 			select {
 			case work <- i:
 			case <-gctx.Done():
@@ -407,15 +451,9 @@ func (a *analyzer) processZip(ctx context.Context, cfg *config, name string) (*s
 		partials[w] = s
 		g.Go(func() error {
 			for i := range work {
-				f := tiles[i]
-				index, _ := dataTileIndex(f.Name)
-				data, err := readMember(f)
+				tile, issuers, err := src.read(gctx, i)
 				if err != nil {
 					return err
-				}
-				tile, err := parseTile(data, index*entriesPerTile)
-				if err != nil {
-					return fmt.Errorf("%s: %w", f.Name, err)
 				}
 				for j := range tile {
 					e := &tile[j]
@@ -461,9 +499,6 @@ func (a *analyzer) processZip(ctx context.Context, cfg *config, name string) (*s
 	}
 	elapsed := time.Since(start)
 	log.Printf("%s: done: %d entries in %s (%.0f/s), %d diagnosed, %d not accepted everywhere, %d recorded", name, total.Entries, elapsed.Round(time.Second), float64(total.Entries)/elapsed.Seconds(), total.Diagnosed, total.Diagnosed-total.AllOK, recorded.Load())
-	if z.remote != nil {
-		log.Printf("%s: fetched %d MiB in %d requests", name, z.remote.bytes.Load()>>20, z.remote.requests.Load())
-	}
 	return total, nil
 }
 
