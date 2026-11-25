@@ -242,6 +242,7 @@ than with one process of 384. `scripts/` holds what splits a replay:
 | `start.sh NAME ARCHIVE ROOTS_LOG [PROCESSES] [WORKERS]` | Starts the replay of one log in `runs/NAME`, with several processes that each take their share of the zips, in random order. Run again after a stop, it resumes. It always passes `-shortcut` |
 | `total.sh NAME` | Adds up the zips that are done in `runs/NAME`, and prints the summary. It can run while the replay does |
 | `start-tiger.sh` | Starts the replay of Sectigo's `tiger2026h1`, which `start.sh` cannot start: the commands are written out, for a log that is archived elsewhere and in two parts |
+| `start-live.sh [PROCESSES] [WORKERS]` | Starts the analysis of the last week of every usable log of the log list, see [Reading a live log](#reading-a-live-log) |
 
 They run from the directory they are in, and expect two files next to them:
 the binary, built with `go build`, and `roots-tesseract.json`, the `get-roots`
@@ -331,6 +332,35 @@ What differs from an archive:
 
 As with an archive, nothing is verified cryptographically: neither the
 checkpoint of the log nor the inclusion of its entries.
+
+`scripts/start-live.sh` runs this on every log that is `usable` in the log
+list, each in `runs/NAME`, where `NAME` is the name of the log in the list:
+
+```sh
+SKIP="trustasia_hetu2027 trustasia_log2026a trustasia_log2026b" ./start-live.sh
+./total.sh google_plumbersarms2027h1
+```
+
+It downloads the log list once, chooses the entries of each log, then gives
+each log one process, 24 logs at a time by default. A log only gets the
+requests of that process, within the limits of [Load on the
+log](#load-on-the-log), and the process reads the whole week, a chunk after
+the other: the search for another chain goes through the issuers of the
+chunks read so far.
+
+- `SKIP` leaves logs out: here, the RFC 6962 logs of TrustAsia.
+- `RATE` is the `-max-entries-per-second` of RFC 6962 logs, 2000 by default,
+  and `RATE_STATIC` the one of static logs, which have none by default.
+  At 2000 entries per second, a log that took in 160 million entries in a
+  week takes 22 hours.
+- `RATES` gives some logs their own rate, as in
+  `RATES="cloudflare_nimbus2027=2000"`. A rate above what a log accepts is
+  slower than one below it: the log is asked again after every wait, and
+  refuses again.
+- `SINCE` and `FETCHERS` set `-since` and `-fetchers`.
+
+Run again, it resumes: it does the chunks that are not done, with the entries
+chosen the first time.
 
 A static log only holds the chains that its own validator accepted. In a
 TesseraCT log, `lax509` accepts every entry by construction: what such a run
