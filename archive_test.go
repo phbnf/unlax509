@@ -44,12 +44,19 @@ type testEntry struct {
 	leaf    []byte
 	precert bool
 	chain   [][]byte
+	// timestamp defaults to testTimestamp.
+	timestamp uint64
 }
+
+const testTimestamp = 1700000000000
 
 func buildTile(entries []testEntry) []byte {
 	b := &cryptobyte.Builder{}
 	for _, e := range entries {
-		b.AddUint64(1700000000000)
+		if e.timestamp == 0 {
+			e.timestamp = testTimestamp
+		}
+		b.AddUint64(e.timestamp)
 		if e.precert {
 			b.AddUint16(1)
 			b.AddBytes(make([]byte, sha256.Size)) // issuer_key_hash
@@ -106,9 +113,9 @@ func TestParseTile(t *testing.T) {
 	}
 
 	want := []entry{
-		{index: 512, leaf: []byte("certificate"), chain: [][sha256.Size]byte{sha256.Sum256(issuer), sha256.Sum256(root)}},
-		{index: 513, precert: true, leaf: []byte("precertificate"), chain: [][sha256.Size]byte{sha256.Sum256(root)}},
-		{index: 514, leaf: []byte("self-signed")},
+		{index: 512, timestamp: testTimestamp, leaf: []byte("certificate"), chain: [][sha256.Size]byte{sha256.Sum256(issuer), sha256.Sum256(root)}},
+		{index: 513, timestamp: testTimestamp, precert: true, leaf: []byte("precertificate"), chain: [][sha256.Size]byte{sha256.Sum256(root)}},
+		{index: 514, timestamp: testTimestamp, leaf: []byte("self-signed")},
 	}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("parseTile() = %+v, want %+v", got, want)

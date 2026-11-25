@@ -5,7 +5,9 @@ with Go's `crypto/x509` instead of its `lax509` fork.
 
 It replays the entries of an archived RFC 6962 CT log (a
 [ct-archive](https://github.com/geomys/ct-archive)) through three validators,
-with two sets of trusted roots, and explains every rejection.
+with two sets of trusted roots, and explains every rejection. It can also read
+the latest entries of a log that is still served: see
+[Reading a live log](#reading-a-live-log).
 
 This is a one-off analysis tool. It is not product code.
 
@@ -257,6 +259,83 @@ process per share of the zips, each with its own `-out` and a copy of the two
 roots files in it. `start-tiger.sh` does that for `tiger2026h1`, and can be
 adapted to another log.
 
+## Reading a live log
+
+With `-log`, the tool reads a log that is still served instead of an archive,
+and only its latest entries:
+
+```sh
+GOTOOLCHAIN=go1.26.10 go run . -log https://tiger2027h1.ct.sectigo.com/ -since 1h -zips all -out /tmp/unlax509-live
+```
+
+`-log` takes the URL of a log of Google's log list: the `url` of an RFC 6962
+log, which is read with `get-entries`, or the `monitoring_url` of a static
+log, which is read from its data tiles. `-list-logs` prints the name, the URL
+and the kind of the logs that are `usable`. The log list, `-log-list`, also
+tells the range of `NotAfter` the log accepts, and where its `get-roots` is.
+
+Which entries are read:
+
+- `-since`, a week by default: the entries that are at most that much older
+  than the last entry of the log, by the timestamps the log gave them.
+- They are chosen once. The tool reads the size of the log, looks for the
+  first entry with a binary search, and writes the range to `window.json` in
+  `-out`. Later runs in that directory read the same entries, whatever the log
+  has become.
+- The range ends with the last entry the log had. It starts with a data tile,
+  the one before the first tile that starts in the period: timestamps do not
+  strictly grow with the index, so the start is only exact to a tile or two.
+
+The entries are processed in chunks, numbered like the zips of an archive:
+chunk `N` holds the entries that zip `N` of an archive of the log would. What
+is said of zips holds for chunks: `-zips` selects them, their files are named
+`NNN.jsonl.gz` and `NNN.summary.json`, and a chunk that has a summary is
+skipped. `-print-chunks` chooses the entries, prints the numbers of their
+chunks, and stops.
+
+With `get-entries`, every entry comes with its whole chain: about 6.5 kB per
+entry before compression, against less than 1 kB in an archive.
+
+### Load on the log
+
+A log that is still served has other clients. The tool limits what it asks of
+it, and slows down when the log says so:
+
+- `-fetchers`, 8 by default: the number of requests to the log in flight.
+- `-max-entries-per-second`, 2000 by default: the rate entries are read at,
+  whatever the number of entries the log returns per request. 0 is no limit.
+- When the log answers 429 or a 5xx status, or does not answer within two
+  minutes, every request to it waits: for as long as the log asks with
+  `Retry-After`, otherwise for a second, then two, and so on up to two
+  minutes. The rate halves each time, down to 32 entries per second.
+- After a wait, requests are sent one per second at first. The rate comes back
+  a tenth of `-max-entries-per-second` at a time, once the log has answered
+  for a minute without asking to slow down.
+- A request that the log refuses for half an hour is given up on, and the run
+  stops. Run again, it resumes with the chunk it was reading.
+
+The requests of a tile are computed from the size of the log, never guessed:
+for a static log, the full tile or the partial tile the log serves at that
+size, and for an RFC 6962 log, `get-entries` requests that start at multiples
+of 256, where logs that align their answers end them. A static log is read
+with the tile fetcher of [torchwood](https://filippo.io/torchwood), and an
+RFC 6962 log with the client of certificate-transparency-go. Their requests go
+through the limits above.
+
+What differs from an archive:
+
+| | Archive | Live log |
+|---|---|---|
+| `og_log_roots` | `get-roots`, and the self-signed issuers of the archive | `get-roots` only: a live log does not list its issuers. A chain whose root the log no longer lists is `fail_root_not_trusted` with `og_log_roots` |
+| `with_other_chain` | Searches through every issuer of the log | Searches through the issuers of the entries the process has read. An entry it finds no other chain for is diagnosed again once its chunk is read, so that the order of the entries does not matter. An issuer that only appears in entries the process does not read is still missed |
+
+As with an archive, nothing is verified cryptographically: neither the
+checkpoint of the log nor the inclusion of its entries.
+
+A static log only holds the chains that its own validator accepted. In a
+TesseraCT log, `lax509` accepts every entry by construction: what such a run
+shows is what `unlax509` rejects of what TesseraCT accepts today.
+
 ## Output
 
 In `-out`:
@@ -268,6 +347,7 @@ In `-out`:
 | `summary.json`, `summary.txt` | Counts for every zip in the directory, as JSON and as text. Rewritten after each zip, so a run can be stopped at any time. The text is also printed at the end |
 | `roots-og-log.json`, `roots-tesseract.json` | The `get-roots` responses used. Later runs in the same directory reuse them |
 | `run.json` | The settings of the run, with the version of the output format as `summary-format` |
+| `window.json` | With `-log`: the log, as the log list describes it, and the entries the run covers |
 
 A record:
 
@@ -376,7 +456,8 @@ records are checked: the conversion stops if one holds such an entry.
 
 ## Known limits
 
-- The alternative path search only knows the issuers the source log recorded.
+- The alternative path search only knows the issuers the source log recorded,
+  and for a live log, the ones of the entries that were read.
 - `crypto/x509` rejects SHA-1 signatures and has no option to allow them, so
   every SHA-1 chain shows up as `unlax509/…=fail_chain_invalid:…`.
 - When the search for another chain gives up after too many signature checks,

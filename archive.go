@@ -38,8 +38,11 @@ import (
 
 // entry is one log entry read from a data tile.
 type entry struct {
-	index   int64
-	precert bool
+	index int64
+	// timestamp is when the log took the entry in, in milliseconds since
+	// the epoch.
+	timestamp uint64
+	precert   bool
 	// leaf is the certificate for an X.509 entry, and the precertificate as it
 	// was submitted for a precert entry.
 	leaf []byte
@@ -56,9 +59,8 @@ func parseTile(tile []byte, first int64) ([]entry, error) {
 	b := cryptobyte.String(tile)
 	for i := int64(0); !b.Empty(); i++ {
 		e := entry{index: first + i}
-		var timestamp uint64
 		var entryType uint16
-		if !b.ReadUint64(&timestamp) || !b.ReadUint16(&entryType) {
+		if !b.ReadUint64(&e.timestamp) || !b.ReadUint16(&entryType) {
 			return nil, fmt.Errorf("entry %d: truncated header", e.index)
 		}
 		var leaf, ignore, fps cryptobyte.String
@@ -130,6 +132,16 @@ func dataTileIndex(name string) (int64, bool) {
 		n = n*1000 + int64(v)
 	}
 	return n, true
+}
+
+// dataTilePath returns the name of the full data tile with index n, such as
+// tile/data/x005/x505/024: the opposite of dataTileIndex.
+func dataTilePath(n int64) string {
+	path := fmt.Sprintf("%03d", n%1000)
+	for n /= 1000; n > 0; n /= 1000 {
+		path = fmt.Sprintf("x%03d/%s", n%1000, path)
+	}
+	return "tile/data/" + path
 }
 
 const entriesPerTile = 256

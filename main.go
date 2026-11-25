@@ -15,9 +15,9 @@
 // Command unlax509 measures what TesseraCT would stop accepting if it verified
 // certificate chains with crypto/x509 instead of its lax509 fork.
 //
-// It replays the entries of an archived RFC 6962 CT log through three
-// validators, with two sets of trusted roots, and explains every rejection.
-// See README.md.
+// It replays the entries of an archived RFC 6962 CT log, or the latest entries
+// of a log that is still served, through three validators, with two sets of
+// trusted roots, and explains every rejection. See README.md.
 package main
 
 import (
@@ -64,7 +64,24 @@ type config struct {
 	cpuProfile     string
 	detail         string
 	convertV8      string
+
+	// A live log, instead of an archive: see live.go.
+	log         string
+	since       time.Duration
+	logList     string
+	fetchers    int
+	maxRate     int
+	printChunks bool
+	listLogs    bool
+	// window is the part of the live log the run covers. It is set by run.
+	window *window
 }
+
+// What an archive run reads when the flags do not tell.
+const (
+	defaultArchive    = "https://storage.googleapis.com/archives.certificate.transparency.goog/ct.googleapis.com/logs/us1/argon2026h1"
+	defaultOGLogRoots = "https://ct.googleapis.com/logs/us1/argon2026h2/ct/v1/get-roots"
+)
 
 // summaryFormat is the version of the output: the names of the root sets and
 // of the outcomes, and the layout of summaries and records. Bump it when they
@@ -74,7 +91,7 @@ const summaryFormat = "9"
 // settings returns the options that change the results. A run can only be
 // resumed in an output directory produced with the same ones.
 func (c *config) settings() map[string]string {
-	return map[string]string{
+	m := map[string]string{
 		"archive":             c.archive,
 		"og-log-roots":        c.ogLogRoots,
 		"tesseract-roots":     c.tesseractRoots,
@@ -88,15 +105,30 @@ func (c *config) settings() map[string]string {
 		"go":                  runtime.Version(),
 		"summary-format":      summaryFormat,
 	}
+	if c.window != nil {
+		// The entries come from a live log, not from an archive.
+		delete(m, "archive")
+		m["log"] = c.window.Log.URL
+		m["from-index"] = strconv.FormatInt(c.window.FromIndex, 10)
+		m["to-index"] = strconv.FormatInt(c.window.ToIndex, 10)
+	}
+	return m
 }
 
 func main() {
 	var cfg config
-	flag.StringVar(&cfg.archive, "archive", "https://storage.googleapis.com/archives.certificate.transparency.goog/ct.googleapis.com/logs/us1/argon2026h1", "ct-archive of the log to replay: a directory, or an HTTP(S) URL, holding NNN.zip files")
-	flag.StringVar(&cfg.zips, "zips", "", `zips to process: "all", or numbers and inclusive ranges such as "0,84,160-167"`)
+	flag.StringVar(&cfg.archive, "archive", "", "ct-archive of the log to replay: a directory, or an HTTP(S) URL, holding NNN.zip files (default \""+defaultArchive+"\", unless -log is set)")
+	flag.StringVar(&cfg.log, "log", "", "instead of an archive, read the latest entries of this log, which is still served: its url in the log list if it is an RFC 6962 log, its monitoring_url if it is a static one. See -since")
+	flag.DurationVar(&cfg.since, "since", 7*24*time.Hour, "with -log, read the entries that are at most this much older than the last entry of the log. The entries are chosen once, and written to window.json in -out")
+	flag.StringVar(&cfg.logList, "log-list", "https://www.gstatic.com/ct/log_list/v3/log_list.json", "log list that describes the log of -log, and that -list-logs lists: a URL or a file")
+	flag.IntVar(&cfg.fetchers, "fetchers", 8, "with -log, number of requests to the log in flight")
+	flag.IntVar(&cfg.maxRate, "max-entries-per-second", 2000, "with -log, read at most this many entries per second from the log, 0 for no limit. Whatever the limit, when the log answers 429 or 5xx, or does not answer, every request waits, for as long as the log asks with Retry-After, and the rate halves. It comes back slowly once the log answers")
+	flag.BoolVar(&cfg.printChunks, "print-chunks", false, "with -log, choose the entries to read, print the numbers of the chunks they are in, to pass to -zips, and exit")
+	flag.BoolVar(&cfg.listLogs, "list-logs", false, "print the name, the URL, to pass to -log, and the kind, static or rfc6962, of the logs of the log list that are usable, and exit")
+	flag.StringVar(&cfg.zips, "zips", "", `zips to process: "all", or numbers and inclusive ranges such as "0,84,160-167". With -log, chunks: chunk N holds the entries that zip N of an archive of the log would`)
 	flag.StringVar(&cfg.out, "out", "", "output directory. Zips it already holds a summary for are skipped")
 	flag.IntVar(&cfg.workers, "workers", runtime.NumCPU(), "number of entries verified in parallel")
-	flag.StringVar(&cfg.ogLogRoots, "og-log-roots", "https://ct.googleapis.com/logs/us1/argon2026h2/ct/v1/get-roots", "get-roots response of the source log: a URL or a file. The og_log_roots set is made of these roots and of the self-signed issuers of the archive")
+	flag.StringVar(&cfg.ogLogRoots, "og-log-roots", "", "get-roots response of the source log: a URL or a file. The og_log_roots set is made of these roots and of the self-signed issuers of the archive (default \""+defaultOGLogRoots+"\", or the get-roots endpoint of the log of -log)")
 	flag.StringVar(&cfg.tesseractRoots, "tesseract-roots", "https://plumbersarms2025h2.prod.certificate.transparency.goog/ct/v1/get-roots", "get-roots response of the TesseraCT log whose roots make the tesseract set: a URL or a file")
 	flag.BoolVar(&cfg.ctgo, "ctgo", true, "also validate with certificate-transparency-go, as a reference")
 	flag.BoolVar(&cfg.shortcut, "shortcut", false, "do not verify again with the tesseract roots when the chain is valid and its root is one of them: assume it is accepted. Faster, but an assumption")
@@ -121,7 +153,10 @@ func main() {
 		}
 		return
 	}
-	if cfg.zips == "" || cfg.out == "" || flag.NArg() != 0 {
+	if cfg.printChunks && cfg.zips == "" {
+		cfg.zips = "all"
+	}
+	if flag.NArg() != 0 || (!cfg.listLogs && (cfg.zips == "" || cfg.out == "")) {
 		flag.Usage()
 		os.Exit(2)
 	}
@@ -159,14 +194,41 @@ func run(ctx context.Context, cfg *config) error {
 	if cfg.workers < 1 {
 		return errors.New("-workers must be at least 1")
 	}
+	if cfg.listLogs {
+		return listLogs(ctx, cfg.logList, os.Stdout)
+	}
 	if err := os.MkdirAll(cfg.out, 0o755); err != nil {
 		return err
+	}
+
+	engines := []engine{laxEngine{}, unlaxEngine{}}
+	var live *liveRun
+	switch {
+	case cfg.log != "" && cfg.archive != "":
+		return errors.New("-log and -archive cannot be used together")
+	case cfg.log != "":
+		var err error
+		if live, err = newLiveRun(ctx, cfg, engines); err != nil {
+			return err
+		}
+		cfg.window = live.window
+		if cfg.ogLogRoots == "" {
+			cfg.ogLogRoots = live.window.Log.getRootsURL()
+		}
+	case cfg.printChunks:
+		return errors.New("-print-chunks needs -log")
+	default:
+		if cfg.archive == "" {
+			cfg.archive = defaultArchive
+		}
+		if cfg.ogLogRoots == "" {
+			cfg.ogLogRoots = defaultOGLogRoots
+		}
 	}
 	if err := checkSettings(filepath.Join(cfg.out, "run.json"), cfg.settings()); err != nil {
 		return err
 	}
 
-	engines := []engine{laxEngine{}, unlaxEngine{}}
 	ogLog, err := loadRoots(ctx, cfg.ogLogRoots, filepath.Join(cfg.out, "roots-og-log.json"))
 	if err != nil {
 		return err
@@ -185,9 +247,27 @@ func run(ctx context.Context, cfg *config) error {
 	}
 	log.Printf("%s: %d, of which crypto/x509 cannot parse %d", a.tesseract.name, len(a.tesseract.byFP), a.tesseract.unparsable)
 
-	zips, err := listZips(ctx, cfg.archive, cfg.zips)
+	var zips []string
+	if live != nil {
+		// A live log does not list its issuers: its roots are the ones it
+		// lists. They are the same for every chunk.
+		a.setOGLogRoots(newIssuerSet(nil, engines))
+		if t := live.window.Log.TemporalInterval; t != nil {
+			a.notAfterStart, a.notAfterLimit = &t.StartInclusive, &t.EndExclusive
+		}
+		log.Printf("%s: %d, of which crypto/x509 cannot parse %d", a.ogLog.name, len(a.ogLog.byFP), a.ogLog.unparsable)
+		zips, err = live.window.zips(ctx, cfg.zips)
+	} else {
+		zips, err = listZips(ctx, cfg.archive, cfg.zips)
+	}
 	if err != nil {
 		return err
+	}
+	if cfg.printChunks {
+		for _, n := range live.window.chunks() {
+			fmt.Println(n)
+		}
+		return nil
 	}
 	for _, name := range zips {
 		if err := ctx.Err(); err != nil {
@@ -198,7 +278,12 @@ func run(ctx context.Context, cfg *config) error {
 			log.Printf("%s: already done, skipping", name)
 			continue
 		}
-		s, err := a.processZip(ctx, cfg, name)
+		var s *summary
+		if live != nil {
+			s, err = a.processChunk(ctx, cfg, live, name)
+		} else {
+			s, err = a.processZip(ctx, cfg, name)
+		}
 		if err != nil {
 			return fmt.Errorf("%s: %w", name, err)
 		}
@@ -328,7 +413,8 @@ func splitmix64(x uint64) uint64 {
 	return x ^ (x >> 31)
 }
 
-// tileSource provides the entries of one zip, a data tile at a time.
+// tileSource provides the entries of one zip, or of one chunk of a live log, a
+// data tile at a time.
 type tileSource struct {
 	// name is the name of the zip, such as 052.zip.
 	name string
@@ -339,6 +425,12 @@ type tileSource struct {
 	// read returns the entries of data tile i, which is not its index in the
 	// log, and the issuers to diagnose them with.
 	read func(ctx context.Context, i int) ([]entry, *issuerSet, error)
+	// allIssuers is set when read returns the issuers known at the time,
+	// not every issuer of the log. It returns the ones known once every
+	// tile is read. The entries for which no other chain is found are then
+	// diagnosed again with these, so that whether one is found does not
+	// depend on the order in which entries are read.
+	allIssuers func() *issuerSet
 }
 
 // processZip diagnoses the entries of one zip. It writes the records of the
@@ -431,9 +523,25 @@ func (a *analyzer) processTiles(ctx context.Context, cfg *config, src *tileSourc
 		}
 	}()
 
+	// account counts a diagnosed entry in s, and writes its record.
+	account := func(s *summary, rec *record) {
+		detail := rec.detailed(cfg.detail == detailAll)
+		s.add(rec, detail)
+		if !rec.allOK() {
+			notOK.Add(1)
+		}
+		if detail {
+			recorded.Add(1)
+			records.write(rec)
+		}
+	}
+
 	sample := newSampler(cfg.samplePerClass, cfg.sampleFraction)
 	work := make(chan int)
 	partials := make([]*summary, cfg.workers)
+	// again holds, for each worker, the entries to diagnose again, see
+	// tileSource.allIssuers.
+	again := make([][]entry, cfg.workers)
 	g, gctx := errgroup.WithContext(ctx)
 	g.Go(func() error {
 		defer close(work)
@@ -465,15 +573,11 @@ func (a *analyzer) processTiles(ctx context.Context, cfg *config, src *tileSourc
 						continue
 					}
 					rec := a.diagnose(e, leaf, issuers)
-					detail := rec.detailed(cfg.detail == detailAll)
-					s.add(rec, detail)
-					if !rec.allOK() {
-						notOK.Add(1)
+					if src.allIssuers != nil && rec.otherChainNotFound() {
+						again[w] = append(again[w], cloneEntry(e))
+						continue
 					}
-					if detail {
-						recorded.Add(1)
-						records.write(rec)
-					}
+					account(s, rec)
 				}
 				if err := gctx.Err(); err != nil {
 					return err
@@ -484,6 +588,27 @@ func (a *analyzer) processTiles(ctx context.Context, cfg *config, src *tileSourc
 	}
 	if err := g.Wait(); err != nil {
 		return nil, err
+	}
+	if src.allIssuers != nil {
+		issuers, n := src.allIssuers(), 0
+		g, gctx := errgroup.WithContext(ctx)
+		for w := range cfg.workers {
+			n += len(again[w])
+			g.Go(func() error {
+				for i := range again[w] {
+					if err := gctx.Err(); err != nil {
+						return err
+					}
+					e := &again[w][i]
+					account(partials[w], a.diagnose(e, parseLeaf(e.leaf), issuers))
+				}
+				return nil
+			})
+		}
+		log.Printf("%s: diagnosing %d entries again, for which no other chain was found, with the %d issuers read", name, n, len(issuers.byFP))
+		if err := g.Wait(); err != nil {
+			return nil, err
+		}
 	}
 
 	total := newSummary()
