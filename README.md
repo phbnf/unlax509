@@ -164,12 +164,15 @@ separately, as `policy`. A failure does not stop the rest of the diagnosis.
 ## Where the code under test comes from
 
 `internal/` here cannot import TesseraCT's `internal/` packages, so it holds
-copies. Do not edit them: copy them again from a newer commit instead.
+copies. It also holds a copy of a package of Sunlight, which requires a newer
+Go than the one this tool has to run with. Do not edit them: copy them again
+from a newer commit instead.
 
 | Here | Source |
 |---|---|
 | `internal/lax509/` | `internal/lax509/{cert_pool,verify,x509}.go` of [transparency-dev/tesseract](https://github.com/transparency-dev/tesseract) at [`36e50a160bd58b2c6415658fffb900988fc15509`](https://github.com/transparency-dev/tesseract/tree/36e50a160bd58b2c6415658fffb900988fc15509/internal/lax509), unchanged. They are a fork of Go's `crypto/x509`: its license is in `internal/lax509/LICENSE` |
 | `internal/relax/relax.go` | `internal/x509util/relax.go` of [transparency-dev/tesseract#557](https://github.com/transparency-dev/tesseract/pull/557) at [`e59405c16d3405ad68e37c54a6547c161a6eeea4`](https://github.com/transparency-dev/tesseract/blob/e59405c16d3405ad68e37c54a6547c161a6eeea4/internal/x509util/relax.go), with only the package name changed |
+| `internal/sunlight/chain/` | `chain/{certificate,chain,doc,roots,signature}.go` of [FiloSottile/sunlight#80](https://github.com/FiloSottile/sunlight/pull/80) at [`7ed04559135e6e5ef0470c181df96d30f688c65c`](https://github.com/FiloSottile/sunlight/tree/7ed04559135e6e5ef0470c181df96d30f688c65c/chain), unchanged, without their tests. The license of Sunlight is in `internal/sunlight/LICENSE` |
 | `laxEngine`, `unlaxEngine`, `classify`, `chainsEquivalent` in `diagnose.go` | Re-implement how `internal/ct/chain_validation.go` calls the above at those two commits: which certificates go in which pool, the verification options, and the same-path check. Not a copy |
 
 `crypto/x509` is what is being tested, so the Go version matters. The tool
@@ -502,3 +505,6 @@ details.
 
 `internal/lax509` is a fork of Go's `crypto/x509`, under Go's license: see
 [internal/lax509/LICENSE](./internal/lax509/LICENSE).
+
+`internal/sunlight` is a copy of a package of Sunlight, under Sunlight's
+license: see [internal/sunlight/LICENSE](./internal/sunlight/LICENSE).
