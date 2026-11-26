@@ -54,7 +54,12 @@ const (
 //   - with the source log, which accepted it, if any validator rejects it
 //     with the roots of the source log,
 //   - between lax509 and unlax509, if their outcomes with the TesseraCT roots
-//     differ.
+//     differ,
+//   - between lax509 and sunlight, if sunlight rejects with the TesseraCT
+//     roots a chain that lax509 accepts with them, as recorded. Chains that
+//     neither accepts as recorded are common, and are only counted: the ones
+//     whose root TesseraCT does not trust, and the ones that end with
+//     another certificate of a trusted root.
 func (r *record) disagreement() bool {
 	for k, res := range r.Results {
 		if strings.HasSuffix(k, "/"+setOGLog) && res.Reason != reasonOK {
@@ -62,6 +67,9 @@ func (r *record) disagreement() bool {
 		}
 	}
 	lax, unlax := laxEngine{}.name(), unlaxEngine{}.name()
+	if s, ok := r.Results[keySunlightTesseract]; ok && s.Reason != reasonOK && r.Results[lax+"/"+setTesseract].Reason == reasonOK {
+		return true
+	}
 	return r.outcome(lax+"/"+setTesseract) != r.outcome(unlax+"/"+setTesseract)
 }
 

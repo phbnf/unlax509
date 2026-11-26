@@ -16,7 +16,7 @@
 // certificate chains with crypto/x509 instead of its lax509 fork.
 //
 // It replays the entries of an archived RFC 6962 CT log, or the latest entries
-// of a log that is still served, through three validators, with two sets of
+// of a log that is still served, through four validators, with two sets of
 // trusted roots, and explains every rejection. See README.md.
 package main
 
@@ -54,6 +54,7 @@ type config struct {
 	ogLogRoots     string
 	tesseractRoots string
 	ctgo           bool
+	sunlight       bool
 	shortcut       bool
 	serverAuth     bool
 	samplePerClass int
@@ -105,6 +106,11 @@ func (c *config) settings() map[string]string {
 		"go":                  runtime.Version(),
 		"summary-format":      summaryFormat,
 	}
+	if c.sunlight {
+		// Only when it is on: the settings of the runs made before there
+		// was such a validator do not have it.
+		m["sunlight"] = "true"
+	}
 	if c.window != nil {
 		// The entries come from a live log, not from an archive.
 		delete(m, "archive")
@@ -131,6 +137,7 @@ func main() {
 	flag.StringVar(&cfg.ogLogRoots, "og-log-roots", "", "get-roots response of the source log: a URL or a file. The og_log_roots set is made of these roots and of the self-signed issuers of the archive (default \""+defaultOGLogRoots+"\", or the get-roots endpoint of the log of -log)")
 	flag.StringVar(&cfg.tesseractRoots, "tesseract-roots", "https://plumbersarms2025h2.prod.certificate.transparency.goog/ct/v1/get-roots", "get-roots response of the TesseraCT log whose roots make the tesseract set: a URL or a file")
 	flag.BoolVar(&cfg.ctgo, "ctgo", true, "also validate with certificate-transparency-go, as a reference")
+	flag.BoolVar(&cfg.sunlight, "sunlight", true, "also validate with the chain verifier of FiloSottile/sunlight#80, with both root sets. Output directories written before this flag existed can only be resumed with -sunlight=false")
 	flag.BoolVar(&cfg.shortcut, "shortcut", false, "do not verify again with the tesseract roots when the chain is valid and its root is one of them: assume it is accepted. Faster, but an assumption")
 	flag.BoolVar(&cfg.serverAuth, "require-server-auth", true, "report leaves without the ServerAuth EKU, which TesseraCT rejects in production")
 	flag.IntVar(&cfg.samplePerClass, "sample-per-class", 0, "if > 0, only diagnose this many entries per zip for each (issuer chain, leaf signature algorithm, cert or precert), plus -sample-fraction of the rest")
@@ -242,6 +249,8 @@ func run(ctx context.Context, cfg *config) error {
 		ogLogListed:       ogLog,
 		tesseract:         newRootSet(setTesseract, tesseract, engines),
 		useCTGo:           cfg.ctgo,
+		useSunlight:       cfg.sunlight,
+		tesseractListed:   tesseract,
 		shortcut:          cfg.shortcut,
 		requireServerAuth: cfg.serverAuth,
 	}
@@ -251,10 +260,10 @@ func run(ctx context.Context, cfg *config) error {
 	if live != nil {
 		// A live log does not list its issuers: its roots are the ones it
 		// lists. They are the same for every chunk.
-		a.setOGLogRoots(newIssuerSet(nil, engines))
 		if t := live.window.Log.TemporalInterval; t != nil {
 			a.notAfterStart, a.notAfterLimit = &t.StartInclusive, &t.EndExclusive
 		}
+		a.setOGLogRoots(newIssuerSet(nil, engines))
 		log.Printf("%s: %d, of which crypto/x509 cannot parse %d", a.ogLog.name, len(a.ogLog.byFP), a.ogLog.unparsable)
 		zips, err = live.window.zips(ctx, cfg.zips)
 	} else {

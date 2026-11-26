@@ -4,7 +4,7 @@ Measures what TesseraCT would stop accepting if it verified certificate chains
 with Go's `crypto/x509` instead of its `lax509` fork.
 
 It replays the entries of an archived RFC 6962 CT log (a
-[ct-archive](https://github.com/geomys/ct-archive)) through three validators,
+[ct-archive](https://github.com/geomys/ct-archive)) through four validators,
 with two sets of trusted roots, and explains every rejection. It can also read
 the latest entries of a log that is still served: see
 [Reading a live log](#reading-a-live-log).
@@ -50,6 +50,8 @@ How they were made, in November 2026:
 - They were written with format 8 of this tool, then converted: see
   [Output written with format 8](#output-written-with-format-8), and the limit
   it mentions.
+- Without the `sunlight` validator, which came later. A replay in one of
+  these directories has to be given `-sunlight=false`.
 
 There is no written analysis of them here yet.
 
@@ -66,6 +68,14 @@ normally ends with it.
 | `ctgo` | certificate-transparency-go's x509 fork | `ctfe.ValidateChain`, imported from certificate-transparency-go v1.4.0. The reference: RFC 6962 logs run this code |
 | `lax509` | `crypto/x509` | TesseraCT at [`36e50a16`](https://github.com/transparency-dev/tesseract/tree/36e50a160bd58b2c6415658fffb900988fc15509): `lax509.Verify`, SHA-1 signatures allowed, then the same-path check |
 | `unlax509` | `crypto/x509` | The candidate: `crypto/x509`'s `Verify` on relaxed copies of the certificates, then the same-path check |
+| `sunlight` | Its own | The chain verifier that [FiloSottile/sunlight#80](https://github.com/FiloSottile/sunlight/pull/80) gives Sunlight, in place of the one of certificate-transparency-go: `chain.Verifier`, copied at `7ed04559`. It verifies the chain it is given, without building a path |
+
+`sunlight` is set up the way Sunlight sets it up for a log of TLS
+certificates. Unlike the other validators, it then makes leaf checks itself:
+the ServerAuth EKU, the `NotAfter` interval of the log, and a precertificate
+where one is expected. It also blocks the keys that Sunlight blocks by
+default, which are the ones `crypto/x509` and TesseraCT block. It runs with
+this tool's Go, 1.26.10, while Sunlight requires Go 1.27.
 
 The same-path check is the RFC 6962 requirement TesseraCT enforces: the
 verified path must be the submitted chain, in order, plus a root if the
@@ -91,13 +101,13 @@ of these roots, as the source log did. An entry with no issuer at all goes
 through the same checks: a root certificate logged on its own is accepted if it
 is one of these roots.
 
-`ctgo` only runs with `og_log_roots`.
+`ctgo` only runs with `og_log_roots`. `sunlight` runs with both sets.
 
 ### Outcomes
 
-Each of `lax509` and `unlax509` gets one outcome per root set, named
-`<validator>/<root set>`, such as `unlax509/tesseract_roots`. The outcome of
-`ctgo` is named `ctgo/og_log_roots`.
+Each of `lax509`, `unlax509` and `sunlight` gets one outcome per root set,
+named `<validator>/<root set>`, such as `unlax509/tesseract_roots`. The
+outcome of `ctgo` is named `ctgo/og_log_roots`.
 
 An outcome is `ok` if the chain is accepted as the log recorded it. Otherwise
 it starts with the reason the recorded chain is rejected:
@@ -139,6 +149,22 @@ Only what is tried is listed:
   out, and one whose root cannot be loaded gains nothing from it.
 - Nothing is tried after `fail_parse_error` and `fail_issuer_missing`.
 - `ctgo` is only given the recorded chain: its outcome is `ok` or a reason.
+- `sunlight` builds no path, so no other chain is looked for: with
+  `tesseract_roots`, its outcomes read `fail_unknown_root:ok_without_root` or
+  `fail_unknown_root:fail_without_root`, and with `og_log_roots`, `ok` or a
+  reason. Its reasons are its own: the ones that the [documentation of the
+  package](internal/sunlight/chain/doc.go) lists, such as `unknown-root`,
+  written `fail_unknown_root`.
+
+`sunlight` and TesseraCT treat differently a chain that ends with a
+certificate that is not trusted, when another certificate of the same root is:
+one with the same name and key, typically a re-issued one. TesseraCT only
+accepts the chain without its last certificate, which is
+`fail_path_mismatch:ok_without_root`. `sunlight` verifies the last certificate
+as an intermediate that the trusted one signed, and accepts the chain if it
+passes the checks of an intermediate. Many do not. For example, the chains of
+`argon2026h1` that end with the certificate of GlobalSign Root CA that is
+signed with MD5 are `fail_unsupported_sigalg:ok_without_root`.
 
 "Path" and "chain" are different things here. The path of
 `fail_path_mismatch` is what the validator finds with the certificates of the
@@ -204,11 +230,12 @@ Useful flags:
   validators disagree.
 - `-ctgo=false`: skip the certificate-transparency-go reference, which is about
   a quarter of the work.
+- `-sunlight=false`: skip the `sunlight` validator.
 - `-max-tiles N`: only read `N` data tiles per zip, for smoke tests.
 - `-cpuprofile FILE`: write a CPU profile.
 
 Nearly all the time goes into signature checks, which `Verify` cannot skip. On
-an idle 24-thread machine, with the three validators, `argon2026h1` goes at
+an idle 24-thread machine, with `ctgo`, `lax509` and `unlax509`, `argon2026h1` goes at
 about 850 entries per second, or 5 to 6 hours for a zip of 16.7M entries. With
 `-shortcut` it is about 1,280 entries per second.
 
@@ -228,6 +255,11 @@ For each entry, `lax509` and `unlax509` each verify up to three times:
 `-shortcut` skips 2 when 1 passes with a path that ends at a root of `tesseract_roots`,
 and reports `ok`: the same path is expected to be found again. That is about
 two fifths of the work for most entries.
+
+`sunlight` verifies the recorded chain once with each root set, and without
+its last certificate if it rejects it with `tesseract_roots`. `-shortcut`
+skips the verification with `tesseract_roots` when the one with
+`og_log_roots` passes and ends at a root of `tesseract_roots`.
 
 It is off by default because it is an assumption, not something the library
 guarantees. One case where it does not hold is known and excluded: a leaf that
@@ -424,7 +456,9 @@ replacing lax509 would lose.
 
 By default, an entry is detailed if a validator rejects it with `og_log_roots`,
 since the source log accepted it, or if `lax509` and `unlax509` give different
-outcomes with `tesseract_roots`. So is an entry that fails a leaf check. The other
+outcomes with `tesseract_roots`, or if `sunlight` rejects with
+`tesseract_roots` what `lax509` accepts with them. So is an entry that fails
+a leaf check. The other
 entries are only counted: their bucket has a `count` and nothing else, and they
 get no record. `-detail=all` details every entry that is not accepted
 everywhere.

@@ -272,14 +272,21 @@ type result struct {
 // Only what was tried is listed. Leaving the last certificate out is only
 // tried with the tesseract_roots set, see diagnoseEngine, and there is none
 // to leave out if the log recorded no issuer. ctgo is only given the recorded
-// chain. Nothing is tried if a certificate does not parse or is missing.
+// chain, and no other chain is looked for with sunlight, which builds no path.
+// Nothing is tried if a certificate does not parse or is missing.
 func outcome(key string, r result, hasIssuers bool) string {
 	switch {
 	case r.Reason == reasonOK:
 		return reasonOK
 	case r.Reason == reasonOKWithoutRoot:
 		return strings.TrimPrefix(r.WithRoot+":"+reasonOKWithoutRoot, ":")
-	case key == keyCTGo, r.Reason == reasonParseError, r.Reason == reasonIssuerMissing:
+	case key == keyCTGo, key == keySunlightOGLog, r.Reason == reasonParseError, r.Reason == reasonIssuerMissing:
+		return r.Reason
+	case key == keySunlightTesseract:
+		// sunlight builds no path: no other chain is looked for.
+		if hasIssuers {
+			return r.Reason + ":fail_without_root"
+		}
 		return r.Reason
 	}
 	var next []string
@@ -351,6 +358,13 @@ type analyzer struct {
 	// set by setOGLogRoots.
 	useCTGo bool
 	ctgo    *ctgoValidator
+	// useSunlight turns the chain verifier of Sunlight on. sunlight is set
+	// by setOGLogRoots, from the roots and the temporal interval of the log.
+	useSunlight bool
+	sunlight    *sunlightValidator
+	// tesseractListed holds the roots of the TesseraCT log, in the order of
+	// its get-roots.
+	tesseractListed [][]byte
 	// shortcut reuses the og_log_roots result of an engine for the tesseract set
 	// when the path ends at a tesseract root, instead of verifying again.
 	shortcut bool
@@ -381,6 +395,8 @@ func selfSigned(c *x509.Certificate) bool {
 // source log, and the self-signed issuers of its archive. The latter are the
 // roots the log used, whether or not it still lists them.
 //
+// The temporal interval of the log has to be set before.
+//
 // It returns the number of roots that only the archive provided.
 func (a *analyzer) setOGLogRoots(issuers *issuerSet) int {
 	a.listed = map[[sha256.Size]byte]bool{}
@@ -400,6 +416,14 @@ func (a *analyzer) setOGLogRoots(issuers *issuerSet) int {
 	a.ctgo = nil
 	if a.useCTGo {
 		a.ctgo = newCTGoValidator(ders)
+	}
+	a.sunlight = nil
+	if a.useSunlight {
+		// Sunlight uses the first root with the right name and key: give
+		// it the roots in the same order every time.
+		ordered := slices.Clone(ders)
+		slices.SortFunc(ordered[len(a.ogLogListed):], bytes.Compare)
+		a.sunlight = newSunlightValidator(ordered, a.tesseractListed, a.notAfterStart, a.notAfterLimit, a.shortcut)
 	}
 	return fromArchive
 }
@@ -426,6 +450,10 @@ func (a *analyzer) diagnose(e *entry, leaf *cert, issuers *issuerSet) *record {
 			if a.ctgo != nil {
 				rec.Results[keyCTGo] = r
 			}
+			if a.sunlight != nil {
+				rec.Results[keySunlightOGLog] = r
+				rec.Results[keySunlightTesseract] = r
+			}
 			for _, eng := range a.engines {
 				rec.Results[eng.name()+"/"+setOGLog] = r
 				rec.Results[eng.name()+"/"+setTesseract] = r
@@ -441,6 +469,9 @@ func (a *analyzer) diagnose(e *entry, leaf *cert, issuers *issuerSet) *record {
 	rec.Policy = a.policy(e, leaf)
 	if a.ctgo != nil {
 		rec.Results[keyCTGo] = a.ctgo.validate(raw)
+	}
+	if a.sunlight != nil {
+		rec.Results[keySunlightOGLog], rec.Results[keySunlightTesseract] = a.sunlight.validate(raw, e.precert)
 	}
 	for _, eng := range a.engines {
 		ogLog, tesseract := a.diagnoseEngine(eng, submitted, issuers)
