@@ -22,6 +22,7 @@ import (
 	"log"
 	"net/http"
 	"strconv"
+	"strings"
 	"sync"
 	"sync/atomic"
 	"time"
@@ -58,8 +59,10 @@ const minRate = 32
 //     second.
 //   - When the log asks to slow down, every request to it waits, and the rate
 //     halves. The log asks with a 429 or a 5xx status, or by not answering.
-//     The requests that were refused are sent again, one at a time at first,
-//     and the rate comes back slowly once the log answers.
+//     Any other status that is not an answer to the request counts too, see
+//     final: what serves a log sometimes answers with one, such as a 409,
+//     for a moment. The requests that were refused are sent again, one at a
+//     time at first, and the rate comes back slowly once the log answers.
 type throttle struct {
 	base http.RoundTripper
 	// sem holds a token per request in flight.
@@ -217,6 +220,24 @@ func retryAfter(resp *http.Response) time.Duration {
 	return 0
 }
 
+// final tells whether a status is an answer to the request, which asking
+// again would not change: the entries or the tile, a redirect, or a refusal
+// of the request itself, such as a tile the log does not have.
+func final(status int) bool {
+	switch status {
+	case http.StatusBadRequest, http.StatusUnauthorized, http.StatusForbidden, http.StatusNotFound, http.StatusGone:
+		return true
+	}
+	return status < 400
+}
+
+// bodyStart returns the first bytes of the body of a response, on one line,
+// to tell what an unexpected status is about.
+func bodyStart(resp *http.Response) string {
+	b, _ := io.ReadAll(io.LimitReader(resp.Body, 160))
+	return strings.Join(strings.Fields(string(b)), " ")
+}
+
 // RoundTrip sends a GET request, and sends it again for as long as the log
 // asks to slow down, up to giveUpAfter. The response has its whole body.
 func (t *throttle) RoundTrip(req *http.Request) (*http.Response, error) {
@@ -230,7 +251,7 @@ func (t *throttle) RoundTrip(req *http.Request) (*http.Response, error) {
 		if ctx.Err() != nil {
 			return nil, ctx.Err()
 		}
-		if err == nil && resp.StatusCode != http.StatusTooManyRequests && resp.StatusCode < 500 {
+		if err == nil && final(resp.StatusCode) {
 			if resp.StatusCode == http.StatusOK {
 				t.succeeded()
 			}
@@ -245,6 +266,10 @@ func (t *throttle) RoundTrip(req *http.Request) (*http.Response, error) {
 			why = err.Error()
 		} else {
 			why, wait = resp.Status, retryAfter(resp)
+			if resp.StatusCode < 500 && resp.StatusCode != http.StatusTooManyRequests {
+				// Not a status logs are known to use: keep what it says.
+				why += ": " + bodyStart(resp)
+			}
 		}
 		t.slowDown(sent, wait, why)
 		if time.Since(first) > giveUpAfter {

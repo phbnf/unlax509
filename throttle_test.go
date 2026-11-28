@@ -53,7 +53,7 @@ func get(t *throttle, url string) (int, string, error) {
 func TestThrottleBacksOff(t *testing.T) {
 	const pause = 50 * time.Millisecond
 	quickThrottle(t, pause)
-	for _, status := range []int{http.StatusTooManyRequests, http.StatusServiceUnavailable, http.StatusBadGateway} {
+	for _, status := range []int{http.StatusTooManyRequests, http.StatusServiceUnavailable, http.StatusBadGateway, http.StatusConflict, http.StatusRequestTimeout} {
 		t.Run(http.StatusText(status), func(t *testing.T) {
 			var refused, served atomic.Int64
 			open := time.Now().Add(8 * pause)
@@ -162,6 +162,17 @@ func TestThrottleGivesUp(t *testing.T) {
 	}
 	if got := requests.Load() - before; got != 0 {
 		t.Errorf("%d requests after giving up, want 0", got)
+	}
+}
+
+func TestFinal(t *testing.T) {
+	for status, want := range map[int]bool{
+		200: true, 301: true, 400: true, 401: true, 403: true, 404: true, 410: true,
+		408: false, 409: false, 421: false, 429: false, 500: false, 502: false, 503: false, 504: false, 520: false,
+	} {
+		if got := final(status); got != want {
+			t.Errorf("final(%d) = %v, want %v", status, got, want)
+		}
 	}
 }
 

@@ -343,7 +343,10 @@ it, and slows down when the log says so:
 - When the log answers 429 or a 5xx status, or does not answer within two
   minutes, every request to it waits: for as long as the log asks with
   `Retry-After`, otherwise for a second, then two, and so on up to two
-  minutes. The rate halves each time, down to 32 entries per second.
+  minutes. The rate halves each time, down to 32 entries per second. So it
+  is for any status that is not an answer to the request, such as the 409
+  that the front end of a log returned now and then: only 400, 401, 403, 404
+  and 410 are taken as the log's last word.
 - After a wait, requests are sent one per second at first. The rate comes back
   a tenth of `-max-entries-per-second` at a time, once the log has answered
   for a minute without asking to slow down.
