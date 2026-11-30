@@ -27,7 +27,30 @@ combinations on which the validators disagree, and the `NNN.jsonl.gz` files
 have one record per such entry. [Outcomes](#outcomes) explains the names, and
 [Output](#output) the files.
 
-How they were made, in November 2026:
+### Live logs
+
+`results/live/` holds the output for the entries that 45 logs took in during
+the week before 26 November 2026: 1,758,795,759 entries, of which 94.2851% are
+accepted by every validator with both root sets. Each directory has the name
+of the log in the log list, and the same files as above, plus `window.json`,
+which tells the entries it covers. See [Reading a live
+log](#reading-a-live-log).
+
+How they were made:
+
+- With `scripts/start-live.sh`, started on 26 November 2026 with the tool at
+  `8650e9cd`, go1.26.10, `-shortcut` and `-ctgo=false`: the validators are
+  `lax509`, `unlax509` and `sunlight`.
+- The logs are the ones that were `usable` in the log list that day, but for
+  five. The three RFC 6962 logs of TrustAsia were not read. The results of
+  `sectigo_elephant2026h2` and `sectigo_elephant2027h1` are incomplete, and
+  left out: the log kept answering with errors.
+- `og_log_roots`: the `get-roots` response of each log that day.
+  `tesseract_roots`: the same 226 roots as for the archives.
+
+### Archives
+
+How the results of the three archives were made, in November 2026:
 
 - With go1.26.10, `-shortcut`, and the defaults for everything else: `run.json`
   has the settings of each replay.

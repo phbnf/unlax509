@@ -1,0 +1,11 @@
+zips: 10, entries: 150860367, diagnosed: 150860367, skipped by sampling: 0
+accepted by every validator with every root set: 140815564  93.3417%
+
+Outcomes, of the diagnosed entries:
+     140815564  93.3417%  lax509/og_log_roots=ok lax509/tesseract_roots=ok sunlight/og_log_roots=ok sunlight/tesseract_roots=ok unlax509/og_log_roots=ok unlax509/tesseract_roots=ok
+      10043236   6.6573%  lax509/og_log_roots=ok lax509/tesseract_roots=fail_root_not_trusted:fail_without_root+ok_with_other_chain sunlight/og_log_roots=ok sunlight/tesseract_roots=fail_unknown_root:fail_without_root unlax509/og_log_roots=ok unlax509/tesseract_roots=fail_root_not_trusted:fail_without_root+ok_with_other_chain
+          1228   0.0008%  lax509/og_log_roots=fail_path_mismatch:ok_with_other_chain lax509/tesseract_roots=fail_path_mismatch:fail_without_root+ok_with_other_chain sunlight/og_log_roots=ok sunlight/tesseract_roots=ok unlax509/og_log_roots=fail_path_mismatch:ok_with_other_chain unlax509/tesseract_roots=fail_path_mismatch:fail_without_root+ok_with_other_chain  (21 distinct issuer chains)
+           209   0.0001%  lax509/og_log_roots=ok lax509/tesseract_roots=ok sunlight/og_log_roots=ok sunlight/tesseract_roots=ok unlax509/og_log_roots=fail_chain_invalid:fail_with_other_chain unlax509/tesseract_roots=fail_chain_invalid:fail_without_root+fail_with_other_chain  (1 distinct issuer chains)
+           119   0.0001%  lax509/og_log_roots=ok lax509/tesseract_roots=fail_root_not_trusted:fail_without_root+fail_with_other_chain sunlight/og_log_roots=ok sunlight/tesseract_roots=fail_unknown_root:fail_without_root unlax509/og_log_roots=ok unlax509/tesseract_roots=fail_root_not_trusted:fail_without_root+fail_with_other_chain
+            10   0.0000%  lax509/og_log_roots=ok lax509/tesseract_roots=fail_path_mismatch:ok_without_root sunlight/og_log_roots=ok sunlight/tesseract_roots=ok unlax509/og_log_roots=ok unlax509/tesseract_roots=fail_path_mismatch:ok_without_root
+             1   0.0000%  lax509/og_log_roots=ok lax509/tesseract_roots=ok sunlight/og_log_roots=fail_preissuer sunlight/tesseract_roots=fail_preissuer:fail_without_root unlax509/og_log_roots=fail_chain_invalid:fail_with_other_chain unlax509/tesseract_roots=fail_chain_invalid:fail_without_root+fail_with_other_chain  (1 distinct issuer chains)

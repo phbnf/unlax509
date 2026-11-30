@@ -1,0 +1,905 @@
+{
+  "zips": [
+    "044.zip"
+  ],
+  "go_version": "go1.26.10",
+  "config": {
+    "ctgo": "false",
+    "detail": "disagreements",
+    "from-index": "708324864",
+    "go": "go1.26.10",
+    "log": "https://tuscolo2027h1.skylight.geomys.org/",
+    "max-tiles": "0",
+    "og-log-roots": "https://tuscolo2027h1.sunlight.geomys.org/ct/v1/get-roots",
+    "require-server-auth": "true",
+    "sample-fraction": "0.01",
+    "sample-per-class": "0",
+    "shortcut": "true",
+    "summary-format": "9",
+    "sunlight": "true",
+    "tesseract-roots": "https://plumbersarms2025h2.prod.certificate.transparency.goog/ct/v1/get-roots",
+    "to-index": "832939240"
+  },
+  "entries": 16777216,
+  "diagnosed": 16777216,
+  "skipped": 0,
+  "all_ok": 15527054,
+  "buckets": {
+    "lax509/og_log_roots=fail_path_mismatch:ok_with_other_chain lax509/tesseract_roots=fail_path_mismatch:fail_without_root+ok_with_other_chain sunlight/og_log_roots=ok sunlight/tesseract_roots=ok unlax509/og_log_roots=fail_path_mismatch:ok_with_other_chain unlax509/tesseract_roots=fail_path_mismatch:fail_without_root+ok_with_other_chain": {
+      "count": 73,
+      "distinct_chains": 10,
+      "chains": [
+        {
+          "count": 24,
+          "intermediates": [
+            {
+              "sha256": "654bf73b2639091fa18f296755b704959f52f67fdf7a65aaf1c315441201a09d",
+              "crtsh": "https://crt.sh/?sha256=654bf73b2639091fa18f296755b704959f52f67fdf7a65aaf1c315441201a09d"
+            },
+            {
+              "sha256": "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75",
+              "crtsh": "https://crt.sh/?sha256=371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+            },
+            {
+              "sha256": "a4bcda32d49cdf05f0cdd085e73c3a2e67880bd48579fed4df5940df76a076d7",
+              "crtsh": "https://crt.sh/?sha256=a4bcda32d49cdf05f0cdd085e73c3a2e67880bd48579fed4df5940df76a076d7"
+            }
+          ],
+          "root": {
+            "sha256": "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161",
+            "crtsh": "https://crt.sh/?sha256=4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161"
+          },
+          "example": {
+            "i": 740034389,
+            "leaf": "066736a00cb516ef113ce22deb98cceac38aaa168a36f0a9038143db42a05039",
+            "chain": [
+              "654bf73b2639091fa18f296755b704959f52f67fdf7a65aaf1c315441201a09d",
+              "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75",
+              "a4bcda32d49cdf05f0cdd085e73c3a2e67880bd48579fed4df5940df76a076d7",
+              "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161"
+            ],
+            "results": {
+              "lax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "066736a00cb516ef113ce22deb98cceac38aaa168a36f0a9038143db42a05039",
+                  "654bf73b2639091fa18f296755b704959f52f67fdf7a65aaf1c315441201a09d",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "066736a00cb516ef113ce22deb98cceac38aaa168a36f0a9038143db42a05039",
+                  "654bf73b2639091fa18f296755b704959f52f67fdf7a65aaf1c315441201a09d",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              },
+              "sunlight/og_log_roots": {
+                "r": "ok"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "066736a00cb516ef113ce22deb98cceac38aaa168a36f0a9038143db42a05039",
+                  "654bf73b2639091fa18f296755b704959f52f67fdf7a65aaf1c315441201a09d",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "066736a00cb516ef113ce22deb98cceac38aaa168a36f0a9038143db42a05039",
+                  "654bf73b2639091fa18f296755b704959f52f67fdf7a65aaf1c315441201a09d",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              }
+            },
+            "root": {
+              "sha256": "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161",
+              "subject": "CN=DigiCert Global Root CA,OU=www.digicert.com,O=DigiCert Inc,C=US",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=066736a00cb516ef113ce22deb98cceac38aaa168a36f0a9038143db42a05039"
+        },
+        {
+          "count": 20,
+          "intermediates": [
+            {
+              "sha256": "0215db7e22d36d0e7535a12691a9ec0dc7f43d83ab580c0709711c1e7a9b55ec",
+              "crtsh": "https://crt.sh/?sha256=0215db7e22d36d0e7535a12691a9ec0dc7f43d83ab580c0709711c1e7a9b55ec"
+            },
+            {
+              "sha256": "018e13f0772532cf809bd1b17281867283fc48c6e13be9c69812854a490c1b05",
+              "crtsh": "https://crt.sh/?sha256=018e13f0772532cf809bd1b17281867283fc48c6e13be9c69812854a490c1b05"
+            },
+            {
+              "sha256": "3142f99d358d9b500e5cdd2dff8f719a8ccecf589652334848522cca807d0807",
+              "crtsh": "https://crt.sh/?sha256=3142f99d358d9b500e5cdd2dff8f719a8ccecf589652334848522cca807d0807"
+            }
+          ],
+          "root": {
+            "sha256": "31ad6648f8104138c738f39ea4320133393e3a18cc02296ef97c2ac9ef6731d0",
+            "crtsh": "https://crt.sh/?sha256=31ad6648f8104138c738f39ea4320133393e3a18cc02296ef97c2ac9ef6731d0"
+          },
+          "example": {
+            "i": 745556055,
+            "leaf": "19c554d1e1f710ad5ae5519a6cf23c5e94fdd48f099a7c2abc44f8841fb5b929",
+            "chain": [
+              "0215db7e22d36d0e7535a12691a9ec0dc7f43d83ab580c0709711c1e7a9b55ec",
+              "018e13f0772532cf809bd1b17281867283fc48c6e13be9c69812854a490c1b05",
+              "3142f99d358d9b500e5cdd2dff8f719a8ccecf589652334848522cca807d0807",
+              "31ad6648f8104138c738f39ea4320133393e3a18cc02296ef97c2ac9ef6731d0"
+            ],
+            "results": {
+              "lax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "19c554d1e1f710ad5ae5519a6cf23c5e94fdd48f099a7c2abc44f8841fb5b929",
+                  "0215db7e22d36d0e7535a12691a9ec0dc7f43d83ab580c0709711c1e7a9b55ec",
+                  "018e13f0772532cf809bd1b17281867283fc48c6e13be9c69812854a490c1b05"
+                ]
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "19c554d1e1f710ad5ae5519a6cf23c5e94fdd48f099a7c2abc44f8841fb5b929",
+                  "0215db7e22d36d0e7535a12691a9ec0dc7f43d83ab580c0709711c1e7a9b55ec",
+                  "018e13f0772532cf809bd1b17281867283fc48c6e13be9c69812854a490c1b05"
+                ]
+              },
+              "sunlight/og_log_roots": {
+                "r": "ok"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "19c554d1e1f710ad5ae5519a6cf23c5e94fdd48f099a7c2abc44f8841fb5b929",
+                  "0215db7e22d36d0e7535a12691a9ec0dc7f43d83ab580c0709711c1e7a9b55ec",
+                  "018e13f0772532cf809bd1b17281867283fc48c6e13be9c69812854a490c1b05"
+                ]
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "19c554d1e1f710ad5ae5519a6cf23c5e94fdd48f099a7c2abc44f8841fb5b929",
+                  "0215db7e22d36d0e7535a12691a9ec0dc7f43d83ab580c0709711c1e7a9b55ec",
+                  "018e13f0772532cf809bd1b17281867283fc48c6e13be9c69812854a490c1b05"
+                ]
+              }
+            },
+            "root": {
+              "sha256": "31ad6648f8104138c738f39ea4320133393e3a18cc02296ef97c2ac9ef6731d0",
+              "subject": "CN=DigiCert Global Root G3,OU=www.digicert.com,O=DigiCert Inc,C=US",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=19c554d1e1f710ad5ae5519a6cf23c5e94fdd48f099a7c2abc44f8841fb5b929"
+        },
+        {
+          "count": 12,
+          "intermediates": [
+            {
+              "sha256": "c6270a150691fbe190d831f5139bdfeecf7b298b4fa0ca17306a69d7e91e7ba2",
+              "crtsh": "https://crt.sh/?sha256=c6270a150691fbe190d831f5139bdfeecf7b298b4fa0ca17306a69d7e91e7ba2"
+            },
+            {
+              "sha256": "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75",
+              "crtsh": "https://crt.sh/?sha256=371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+            },
+            {
+              "sha256": "a4bcda32d49cdf05f0cdd085e73c3a2e67880bd48579fed4df5940df76a076d7",
+              "crtsh": "https://crt.sh/?sha256=a4bcda32d49cdf05f0cdd085e73c3a2e67880bd48579fed4df5940df76a076d7"
+            }
+          ],
+          "root": {
+            "sha256": "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161",
+            "crtsh": "https://crt.sh/?sha256=4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161"
+          },
+          "example": {
+            "i": 739843458,
+            "leaf": "029d2b8799ec5e1e227ecaac0c375600ee37ca9db7eed841109806a522e0e908",
+            "chain": [
+              "c6270a150691fbe190d831f5139bdfeecf7b298b4fa0ca17306a69d7e91e7ba2",
+              "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75",
+              "a4bcda32d49cdf05f0cdd085e73c3a2e67880bd48579fed4df5940df76a076d7",
+              "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161"
+            ],
+            "results": {
+              "lax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "029d2b8799ec5e1e227ecaac0c375600ee37ca9db7eed841109806a522e0e908",
+                  "c6270a150691fbe190d831f5139bdfeecf7b298b4fa0ca17306a69d7e91e7ba2",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "029d2b8799ec5e1e227ecaac0c375600ee37ca9db7eed841109806a522e0e908",
+                  "c6270a150691fbe190d831f5139bdfeecf7b298b4fa0ca17306a69d7e91e7ba2",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              },
+              "sunlight/og_log_roots": {
+                "r": "ok"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "029d2b8799ec5e1e227ecaac0c375600ee37ca9db7eed841109806a522e0e908",
+                  "c6270a150691fbe190d831f5139bdfeecf7b298b4fa0ca17306a69d7e91e7ba2",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "029d2b8799ec5e1e227ecaac0c375600ee37ca9db7eed841109806a522e0e908",
+                  "c6270a150691fbe190d831f5139bdfeecf7b298b4fa0ca17306a69d7e91e7ba2",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              }
+            },
+            "root": {
+              "sha256": "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161",
+              "subject": "CN=DigiCert Global Root CA,OU=www.digicert.com,O=DigiCert Inc,C=US",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=029d2b8799ec5e1e227ecaac0c375600ee37ca9db7eed841109806a522e0e908"
+        },
+        {
+          "count": 5,
+          "intermediates": [
+            {
+              "sha256": "ea9b2113957c01e46182c41a5cc8018c6040f11de62eb2bd689967afb97626ee",
+              "crtsh": "https://crt.sh/?sha256=ea9b2113957c01e46182c41a5cc8018c6040f11de62eb2bd689967afb97626ee"
+            },
+            {
+              "sha256": "9574c647736e1af3ea347cfe7603b6456e91685e74c52ae590fc4c25ab767f99",
+              "crtsh": "https://crt.sh/?sha256=9574c647736e1af3ea347cfe7603b6456e91685e74c52ae590fc4c25ab767f99"
+            },
+            {
+              "sha256": "8faf7d2e2cb4709bb8e0b33666bf75a5dd45b5de480f8ea8d4bfe6bebc17f2ed",
+              "crtsh": "https://crt.sh/?sha256=8faf7d2e2cb4709bb8e0b33666bf75a5dd45b5de480f8ea8d4bfe6bebc17f2ed"
+            },
+            {
+              "sha256": "d6df0026e5939ef08bedac8c5838f1f0a6efa7cad5f6b8bb80aeb255da96ebb3",
+              "crtsh": "https://crt.sh/?sha256=d6df0026e5939ef08bedac8c5838f1f0a6efa7cad5f6b8bb80aeb255da96ebb3"
+            }
+          ],
+          "root": {
+            "sha256": "d7a7a0fb5d7e2731d771e9484ebcdef71d5f0c3e0a2948782bc83ee0ea699ef4",
+            "crtsh": "https://crt.sh/?sha256=d7a7a0fb5d7e2731d771e9484ebcdef71d5f0c3e0a2948782bc83ee0ea699ef4"
+          },
+          "example": {
+            "i": 740026622,
+            "leaf": "4783338e8e1db76b363501ada558ea933b289e96c02c9f8fc426d62b0adcbda8",
+            "chain": [
+              "ea9b2113957c01e46182c41a5cc8018c6040f11de62eb2bd689967afb97626ee",
+              "9574c647736e1af3ea347cfe7603b6456e91685e74c52ae590fc4c25ab767f99",
+              "8faf7d2e2cb4709bb8e0b33666bf75a5dd45b5de480f8ea8d4bfe6bebc17f2ed",
+              "d6df0026e5939ef08bedac8c5838f1f0a6efa7cad5f6b8bb80aeb255da96ebb3",
+              "d7a7a0fb5d7e2731d771e9484ebcdef71d5f0c3e0a2948782bc83ee0ea699ef4"
+            ],
+            "results": {
+              "lax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "4783338e8e1db76b363501ada558ea933b289e96c02c9f8fc426d62b0adcbda8",
+                  "ea9b2113957c01e46182c41a5cc8018c6040f11de62eb2bd689967afb97626ee",
+                  "9574c647736e1af3ea347cfe7603b6456e91685e74c52ae590fc4c25ab767f99",
+                  "8faf7d2e2cb4709bb8e0b33666bf75a5dd45b5de480f8ea8d4bfe6bebc17f2ed"
+                ]
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "4783338e8e1db76b363501ada558ea933b289e96c02c9f8fc426d62b0adcbda8",
+                  "ea9b2113957c01e46182c41a5cc8018c6040f11de62eb2bd689967afb97626ee",
+                  "9574c647736e1af3ea347cfe7603b6456e91685e74c52ae590fc4c25ab767f99",
+                  "8faf7d2e2cb4709bb8e0b33666bf75a5dd45b5de480f8ea8d4bfe6bebc17f2ed"
+                ]
+              },
+              "sunlight/og_log_roots": {
+                "r": "ok"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "4783338e8e1db76b363501ada558ea933b289e96c02c9f8fc426d62b0adcbda8",
+                  "ea9b2113957c01e46182c41a5cc8018c6040f11de62eb2bd689967afb97626ee",
+                  "9574c647736e1af3ea347cfe7603b6456e91685e74c52ae590fc4c25ab767f99",
+                  "8faf7d2e2cb4709bb8e0b33666bf75a5dd45b5de480f8ea8d4bfe6bebc17f2ed"
+                ]
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "4783338e8e1db76b363501ada558ea933b289e96c02c9f8fc426d62b0adcbda8",
+                  "ea9b2113957c01e46182c41a5cc8018c6040f11de62eb2bd689967afb97626ee",
+                  "9574c647736e1af3ea347cfe7603b6456e91685e74c52ae590fc4c25ab767f99",
+                  "8faf7d2e2cb4709bb8e0b33666bf75a5dd45b5de480f8ea8d4bfe6bebc17f2ed"
+                ]
+              }
+            },
+            "root": {
+              "sha256": "d7a7a0fb5d7e2731d771e9484ebcdef71d5f0c3e0a2948782bc83ee0ea699ef4",
+              "subject": "CN=AAA Certificate Services,O=Comodo CA Limited,L=Salford,ST=Greater Manchester,C=GB",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=4783338e8e1db76b363501ada558ea933b289e96c02c9f8fc426d62b0adcbda8"
+        },
+        {
+          "count": 4,
+          "intermediates": [
+            {
+              "sha256": "bb320985266f61c5d182724f15cec428a698ed71262b4e097cb11aed8a41aae6",
+              "crtsh": "https://crt.sh/?sha256=bb320985266f61c5d182724f15cec428a698ed71262b4e097cb11aed8a41aae6"
+            },
+            {
+              "sha256": "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75",
+              "crtsh": "https://crt.sh/?sha256=371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+            },
+            {
+              "sha256": "a4bcda32d49cdf05f0cdd085e73c3a2e67880bd48579fed4df5940df76a076d7",
+              "crtsh": "https://crt.sh/?sha256=a4bcda32d49cdf05f0cdd085e73c3a2e67880bd48579fed4df5940df76a076d7"
+            }
+          ],
+          "root": {
+            "sha256": "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161",
+            "crtsh": "https://crt.sh/?sha256=4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161"
+          },
+          "example": {
+            "i": 738900315,
+            "leaf": "9bf35acf1e389fa0291ccd806bf2dd3a6d83c404d7012fdd86e47c24e8e6a2c4",
+            "chain": [
+              "bb320985266f61c5d182724f15cec428a698ed71262b4e097cb11aed8a41aae6",
+              "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75",
+              "a4bcda32d49cdf05f0cdd085e73c3a2e67880bd48579fed4df5940df76a076d7",
+              "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161"
+            ],
+            "results": {
+              "lax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "9bf35acf1e389fa0291ccd806bf2dd3a6d83c404d7012fdd86e47c24e8e6a2c4",
+                  "bb320985266f61c5d182724f15cec428a698ed71262b4e097cb11aed8a41aae6",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "9bf35acf1e389fa0291ccd806bf2dd3a6d83c404d7012fdd86e47c24e8e6a2c4",
+                  "bb320985266f61c5d182724f15cec428a698ed71262b4e097cb11aed8a41aae6",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              },
+              "sunlight/og_log_roots": {
+                "r": "ok"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "9bf35acf1e389fa0291ccd806bf2dd3a6d83c404d7012fdd86e47c24e8e6a2c4",
+                  "bb320985266f61c5d182724f15cec428a698ed71262b4e097cb11aed8a41aae6",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "9bf35acf1e389fa0291ccd806bf2dd3a6d83c404d7012fdd86e47c24e8e6a2c4",
+                  "bb320985266f61c5d182724f15cec428a698ed71262b4e097cb11aed8a41aae6",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              }
+            },
+            "root": {
+              "sha256": "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161",
+              "subject": "CN=DigiCert Global Root CA,OU=www.digicert.com,O=DigiCert Inc,C=US",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=9bf35acf1e389fa0291ccd806bf2dd3a6d83c404d7012fdd86e47c24e8e6a2c4"
+        },
+        {
+          "count": 3,
+          "intermediates": [
+            {
+              "sha256": "83c0a5a76844c840dfaf820ffd02adf6573a26823ef6af758a3384a0ac044083",
+              "crtsh": "https://crt.sh/?sha256=83c0a5a76844c840dfaf820ffd02adf6573a26823ef6af758a3384a0ac044083"
+            },
+            {
+              "sha256": "fe7696573855773e37a95e7ad4d9cc96c30157c15d31765ba9b15704e1ae78fd",
+              "crtsh": "https://crt.sh/?sha256=fe7696573855773e37a95e7ad4d9cc96c30157c15d31765ba9b15704e1ae78fd"
+            },
+            {
+              "sha256": "fb13890c7ab14ff7b94b2714503e31123bfdd340fc4d979743166e0469b47a88",
+              "crtsh": "https://crt.sh/?sha256=fb13890c7ab14ff7b94b2714503e31123bfdd340fc4d979743166e0469b47a88"
+            }
+          ],
+          "root": {
+            "sha256": "5c58468d55f58e497e743982d2b50010b6d165374acf83a7d4a32db768c4408e",
+            "crtsh": "https://crt.sh/?sha256=5c58468d55f58e497e743982d2b50010b6d165374acf83a7d4a32db768c4408e"
+          },
+          "example": {
+            "i": 742993838,
+            "leaf": "8dc5a29118a4fce766b67107445fdb1413ca46c470ed3a481ab81fa40e2293b2",
+            "chain": [
+              "83c0a5a76844c840dfaf820ffd02adf6573a26823ef6af758a3384a0ac044083",
+              "fe7696573855773e37a95e7ad4d9cc96c30157c15d31765ba9b15704e1ae78fd",
+              "fb13890c7ab14ff7b94b2714503e31123bfdd340fc4d979743166e0469b47a88",
+              "5c58468d55f58e497e743982d2b50010b6d165374acf83a7d4a32db768c4408e"
+            ],
+            "results": {
+              "lax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "8dc5a29118a4fce766b67107445fdb1413ca46c470ed3a481ab81fa40e2293b2",
+                  "83c0a5a76844c840dfaf820ffd02adf6573a26823ef6af758a3384a0ac044083",
+                  "fe7696573855773e37a95e7ad4d9cc96c30157c15d31765ba9b15704e1ae78fd"
+                ]
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "8dc5a29118a4fce766b67107445fdb1413ca46c470ed3a481ab81fa40e2293b2",
+                  "83c0a5a76844c840dfaf820ffd02adf6573a26823ef6af758a3384a0ac044083",
+                  "fe7696573855773e37a95e7ad4d9cc96c30157c15d31765ba9b15704e1ae78fd"
+                ]
+              },
+              "sunlight/og_log_roots": {
+                "r": "ok"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "8dc5a29118a4fce766b67107445fdb1413ca46c470ed3a481ab81fa40e2293b2",
+                  "83c0a5a76844c840dfaf820ffd02adf6573a26823ef6af758a3384a0ac044083",
+                  "fe7696573855773e37a95e7ad4d9cc96c30157c15d31765ba9b15704e1ae78fd"
+                ]
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "8dc5a29118a4fce766b67107445fdb1413ca46c470ed3a481ab81fa40e2293b2",
+                  "83c0a5a76844c840dfaf820ffd02adf6573a26823ef6af758a3384a0ac044083",
+                  "fe7696573855773e37a95e7ad4d9cc96c30157c15d31765ba9b15704e1ae78fd"
+                ]
+              }
+            },
+            "root": {
+              "sha256": "5c58468d55f58e497e743982d2b50010b6d165374acf83a7d4a32db768c4408e",
+              "subject": "CN=Certum Trusted Network CA,OU=Certum Certification Authority,O=Unizeto Technologies S.A.,C=PL",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=8dc5a29118a4fce766b67107445fdb1413ca46c470ed3a481ab81fa40e2293b2"
+        },
+        {
+          "count": 2,
+          "intermediates": [
+            {
+              "sha256": "0030c68c53fc05237fcc7ab6017d81febba06315526c57f7e72907c87b982b61",
+              "crtsh": "https://crt.sh/?sha256=0030c68c53fc05237fcc7ab6017d81febba06315526c57f7e72907c87b982b61"
+            },
+            {
+              "sha256": "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75",
+              "crtsh": "https://crt.sh/?sha256=371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+            },
+            {
+              "sha256": "a4bcda32d49cdf05f0cdd085e73c3a2e67880bd48579fed4df5940df76a076d7",
+              "crtsh": "https://crt.sh/?sha256=a4bcda32d49cdf05f0cdd085e73c3a2e67880bd48579fed4df5940df76a076d7"
+            }
+          ],
+          "root": {
+            "sha256": "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161",
+            "crtsh": "https://crt.sh/?sha256=4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161"
+          },
+          "example": {
+            "i": 744804489,
+            "leaf": "2acd5681b336f9c22625a3c2e710ed165fa41db27742698ad7385e1681051f3d",
+            "chain": [
+              "0030c68c53fc05237fcc7ab6017d81febba06315526c57f7e72907c87b982b61",
+              "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75",
+              "a4bcda32d49cdf05f0cdd085e73c3a2e67880bd48579fed4df5940df76a076d7",
+              "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161"
+            ],
+            "results": {
+              "lax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "2acd5681b336f9c22625a3c2e710ed165fa41db27742698ad7385e1681051f3d",
+                  "0030c68c53fc05237fcc7ab6017d81febba06315526c57f7e72907c87b982b61",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "2acd5681b336f9c22625a3c2e710ed165fa41db27742698ad7385e1681051f3d",
+                  "0030c68c53fc05237fcc7ab6017d81febba06315526c57f7e72907c87b982b61",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              },
+              "sunlight/og_log_roots": {
+                "r": "ok"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "2acd5681b336f9c22625a3c2e710ed165fa41db27742698ad7385e1681051f3d",
+                  "0030c68c53fc05237fcc7ab6017d81febba06315526c57f7e72907c87b982b61",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "2acd5681b336f9c22625a3c2e710ed165fa41db27742698ad7385e1681051f3d",
+                  "0030c68c53fc05237fcc7ab6017d81febba06315526c57f7e72907c87b982b61",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              }
+            },
+            "root": {
+              "sha256": "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161",
+              "subject": "CN=DigiCert Global Root CA,OU=www.digicert.com,O=DigiCert Inc,C=US",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=2acd5681b336f9c22625a3c2e710ed165fa41db27742698ad7385e1681051f3d"
+        },
+        {
+          "count": 1,
+          "intermediates": [
+            {
+              "sha256": "c8025f9fc65fdfc95b3ca8cc7867b9a587b5277973957917463fc813d0b625a9",
+              "crtsh": "https://crt.sh/?sha256=c8025f9fc65fdfc95b3ca8cc7867b9a587b5277973957917463fc813d0b625a9"
+            },
+            {
+              "sha256": "cb3ccbb76031e5e0138f8dd39a23f9de47ffc35e43c1144cea27d46a5ab1cb5f",
+              "crtsh": "https://crt.sh/?sha256=cb3ccbb76031e5e0138f8dd39a23f9de47ffc35e43c1144cea27d46a5ab1cb5f"
+            },
+            {
+              "sha256": "6523c34f1e879add7603cb2048a898a5e2f0c6c4b512c0d22782b85d43ae3371",
+              "crtsh": "https://crt.sh/?sha256=6523c34f1e879add7603cb2048a898a5e2f0c6c4b512c0d22782b85d43ae3371"
+            }
+          ],
+          "root": {
+            "sha256": "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161",
+            "crtsh": "https://crt.sh/?sha256=4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161"
+          },
+          "example": {
+            "i": 739978900,
+            "leaf": "0ffe57b3e7d0f20368651c62b2c7acb715cd2d1a0ed583f4830c072486309f62",
+            "chain": [
+              "c8025f9fc65fdfc95b3ca8cc7867b9a587b5277973957917463fc813d0b625a9",
+              "cb3ccbb76031e5e0138f8dd39a23f9de47ffc35e43c1144cea27d46a5ab1cb5f",
+              "6523c34f1e879add7603cb2048a898a5e2f0c6c4b512c0d22782b85d43ae3371",
+              "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161"
+            ],
+            "results": {
+              "lax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "0ffe57b3e7d0f20368651c62b2c7acb715cd2d1a0ed583f4830c072486309f62",
+                  "c8025f9fc65fdfc95b3ca8cc7867b9a587b5277973957917463fc813d0b625a9",
+                  "cb3ccbb76031e5e0138f8dd39a23f9de47ffc35e43c1144cea27d46a5ab1cb5f"
+                ]
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "0ffe57b3e7d0f20368651c62b2c7acb715cd2d1a0ed583f4830c072486309f62",
+                  "c8025f9fc65fdfc95b3ca8cc7867b9a587b5277973957917463fc813d0b625a9",
+                  "cb3ccbb76031e5e0138f8dd39a23f9de47ffc35e43c1144cea27d46a5ab1cb5f"
+                ]
+              },
+              "sunlight/og_log_roots": {
+                "r": "ok"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "0ffe57b3e7d0f20368651c62b2c7acb715cd2d1a0ed583f4830c072486309f62",
+                  "c8025f9fc65fdfc95b3ca8cc7867b9a587b5277973957917463fc813d0b625a9",
+                  "cb3ccbb76031e5e0138f8dd39a23f9de47ffc35e43c1144cea27d46a5ab1cb5f"
+                ]
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "0ffe57b3e7d0f20368651c62b2c7acb715cd2d1a0ed583f4830c072486309f62",
+                  "c8025f9fc65fdfc95b3ca8cc7867b9a587b5277973957917463fc813d0b625a9",
+                  "cb3ccbb76031e5e0138f8dd39a23f9de47ffc35e43c1144cea27d46a5ab1cb5f"
+                ]
+              }
+            },
+            "root": {
+              "sha256": "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161",
+              "subject": "CN=DigiCert Global Root CA,OU=www.digicert.com,O=DigiCert Inc,C=US",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=0ffe57b3e7d0f20368651c62b2c7acb715cd2d1a0ed583f4830c072486309f62"
+        },
+        {
+          "count": 1,
+          "intermediates": [
+            {
+              "sha256": "d2a3d4ed9c05964f4a0984381933c5ab1e93e4a0ba7fcdd60940946d68bd6262",
+              "crtsh": "https://crt.sh/?sha256=d2a3d4ed9c05964f4a0984381933c5ab1e93e4a0ba7fcdd60940946d68bd6262"
+            },
+            {
+              "sha256": "018e13f0772532cf809bd1b17281867283fc48c6e13be9c69812854a490c1b05",
+              "crtsh": "https://crt.sh/?sha256=018e13f0772532cf809bd1b17281867283fc48c6e13be9c69812854a490c1b05"
+            },
+            {
+              "sha256": "3142f99d358d9b500e5cdd2dff8f719a8ccecf589652334848522cca807d0807",
+              "crtsh": "https://crt.sh/?sha256=3142f99d358d9b500e5cdd2dff8f719a8ccecf589652334848522cca807d0807"
+            }
+          ],
+          "root": {
+            "sha256": "31ad6648f8104138c738f39ea4320133393e3a18cc02296ef97c2ac9ef6731d0",
+            "crtsh": "https://crt.sh/?sha256=31ad6648f8104138c738f39ea4320133393e3a18cc02296ef97c2ac9ef6731d0"
+          },
+          "example": {
+            "i": 740138923,
+            "leaf": "5614dfa5a4c749f39bfef981ff570d1f7d8864ffe7840832bfd4568d83750591",
+            "chain": [
+              "d2a3d4ed9c05964f4a0984381933c5ab1e93e4a0ba7fcdd60940946d68bd6262",
+              "018e13f0772532cf809bd1b17281867283fc48c6e13be9c69812854a490c1b05",
+              "3142f99d358d9b500e5cdd2dff8f719a8ccecf589652334848522cca807d0807",
+              "31ad6648f8104138c738f39ea4320133393e3a18cc02296ef97c2ac9ef6731d0"
+            ],
+            "results": {
+              "lax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "5614dfa5a4c749f39bfef981ff570d1f7d8864ffe7840832bfd4568d83750591",
+                  "d2a3d4ed9c05964f4a0984381933c5ab1e93e4a0ba7fcdd60940946d68bd6262",
+                  "018e13f0772532cf809bd1b17281867283fc48c6e13be9c69812854a490c1b05"
+                ]
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "5614dfa5a4c749f39bfef981ff570d1f7d8864ffe7840832bfd4568d83750591",
+                  "d2a3d4ed9c05964f4a0984381933c5ab1e93e4a0ba7fcdd60940946d68bd6262",
+                  "018e13f0772532cf809bd1b17281867283fc48c6e13be9c69812854a490c1b05"
+                ]
+              },
+              "sunlight/og_log_roots": {
+                "r": "ok"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "5614dfa5a4c749f39bfef981ff570d1f7d8864ffe7840832bfd4568d83750591",
+                  "d2a3d4ed9c05964f4a0984381933c5ab1e93e4a0ba7fcdd60940946d68bd6262",
+                  "018e13f0772532cf809bd1b17281867283fc48c6e13be9c69812854a490c1b05"
+                ]
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "5614dfa5a4c749f39bfef981ff570d1f7d8864ffe7840832bfd4568d83750591",
+                  "d2a3d4ed9c05964f4a0984381933c5ab1e93e4a0ba7fcdd60940946d68bd6262",
+                  "018e13f0772532cf809bd1b17281867283fc48c6e13be9c69812854a490c1b05"
+                ]
+              }
+            },
+            "root": {
+              "sha256": "31ad6648f8104138c738f39ea4320133393e3a18cc02296ef97c2ac9ef6731d0",
+              "subject": "CN=DigiCert Global Root G3,OU=www.digicert.com,O=DigiCert Inc,C=US",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=5614dfa5a4c749f39bfef981ff570d1f7d8864ffe7840832bfd4568d83750591"
+        },
+        {
+          "count": 1,
+          "intermediates": [
+            {
+              "sha256": "48569c4fabff4e3aa22e0e19613e90da89aa2ee2469b0718695437f5384edc4c",
+              "crtsh": "https://crt.sh/?sha256=48569c4fabff4e3aa22e0e19613e90da89aa2ee2469b0718695437f5384edc4c"
+            },
+            {
+              "sha256": "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75",
+              "crtsh": "https://crt.sh/?sha256=371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+            },
+            {
+              "sha256": "a4bcda32d49cdf05f0cdd085e73c3a2e67880bd48579fed4df5940df76a076d7",
+              "crtsh": "https://crt.sh/?sha256=a4bcda32d49cdf05f0cdd085e73c3a2e67880bd48579fed4df5940df76a076d7"
+            }
+          ],
+          "root": {
+            "sha256": "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161",
+            "crtsh": "https://crt.sh/?sha256=4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161"
+          },
+          "example": {
+            "i": 740864104,
+            "leaf": "2852e87e5f7528555f5dc29e603b10cddaf988761797298d68e7edc01dcc6483",
+            "chain": [
+              "48569c4fabff4e3aa22e0e19613e90da89aa2ee2469b0718695437f5384edc4c",
+              "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75",
+              "a4bcda32d49cdf05f0cdd085e73c3a2e67880bd48579fed4df5940df76a076d7",
+              "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161"
+            ],
+            "results": {
+              "lax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "2852e87e5f7528555f5dc29e603b10cddaf988761797298d68e7edc01dcc6483",
+                  "48569c4fabff4e3aa22e0e19613e90da89aa2ee2469b0718695437f5384edc4c",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "2852e87e5f7528555f5dc29e603b10cddaf988761797298d68e7edc01dcc6483",
+                  "48569c4fabff4e3aa22e0e19613e90da89aa2ee2469b0718695437f5384edc4c",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              },
+              "sunlight/og_log_roots": {
+                "r": "ok"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "2852e87e5f7528555f5dc29e603b10cddaf988761797298d68e7edc01dcc6483",
+                  "48569c4fabff4e3aa22e0e19613e90da89aa2ee2469b0718695437f5384edc4c",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "2852e87e5f7528555f5dc29e603b10cddaf988761797298d68e7edc01dcc6483",
+                  "48569c4fabff4e3aa22e0e19613e90da89aa2ee2469b0718695437f5384edc4c",
+                  "371a00dc0533b3721a7eeb40e8419e70799d2b0a0f2c1d80693165f7cec4ad75"
+                ]
+              }
+            },
+            "root": {
+              "sha256": "4348a0e9444c78cb265e058d5e8944b4d84f9662bd26db257f8934a443c70161",
+              "subject": "CN=DigiCert Global Root CA,OU=www.digicert.com,O=DigiCert Inc,C=US",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=2852e87e5f7528555f5dc29e603b10cddaf988761797298d68e7edc01dcc6483"
+        }
+      ]
+    },
+    "lax509/og_log_roots=ok lax509/tesseract_roots=fail_root_not_trusted:fail_without_root+fail_with_other_chain sunlight/og_log_roots=ok sunlight/tesseract_roots=fail_unknown_root:fail_without_root unlax509/og_log_roots=ok unlax509/tesseract_roots=fail_root_not_trusted:fail_without_root+fail_with_other_chain": {
+      "count": 1335
+    },
+    "lax509/og_log_roots=ok lax509/tesseract_roots=fail_root_not_trusted:fail_without_root+ok_with_other_chain sunlight/og_log_roots=ok sunlight/tesseract_roots=fail_unknown_root:fail_without_root unlax509/og_log_roots=ok unlax509/tesseract_roots=fail_root_not_trusted:fail_without_root+ok_with_other_chain": {
+      "count": 1248728
+    },
+    "lax509/og_log_roots=ok lax509/tesseract_roots=ok sunlight/og_log_roots=ok sunlight/tesseract_roots=ok unlax509/og_log_roots=fail_chain_invalid:fail_with_other_chain unlax509/tesseract_roots=fail_chain_invalid:fail_without_root+fail_with_other_chain": {
+      "count": 26,
+      "errors": {
+        "unlax509/og_log_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Monitor Root\")": 26,
+        "unlax509/tesseract_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Monitor Root\")": 26
+      },
+      "distinct_chains": 1,
+      "chains": [
+        {
+          "count": 26,
+          "intermediates": [
+            {
+              "sha256": "adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925",
+              "crtsh": "https://crt.sh/?sha256=adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925"
+            }
+          ],
+          "root": {
+            "sha256": "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134",
+            "crtsh": "https://crt.sh/?sha256=86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134"
+          },
+          "example": {
+            "i": 739261730,
+            "precert": true,
+            "leaf": "a149ef737b544258a63329ef0f1df2038664224114cfd26053d33bd67f911c40",
+            "chain": [
+              "adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925",
+              "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134"
+            ],
+            "results": {
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok"
+              },
+              "sunlight/og_log_roots": {
+                "r": "ok"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Monitor Root\")"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Monitor Root\")"
+              }
+            },
+            "root": {
+              "sha256": "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134",
+              "subject": "CN=Merge Delay Monitor Root,OU=Certificate Transparency,O=Google UK Ltd.,ST=London,C=GB",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=a149ef737b544258a63329ef0f1df2038664224114cfd26053d33bd67f911c40"
+        }
+      ]
+    },
+    "lax509/og_log_roots=ok lax509/tesseract_roots=ok sunlight/og_log_roots=ok sunlight/tesseract_roots=ok unlax509/og_log_roots=ok unlax509/tesseract_roots=ok": {
+      "count": 15527054
+    }
+  }
+}

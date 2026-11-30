@@ -1,0 +1,20 @@
+{
+  "log": {
+    "name": "sectigo_elephant2027h2",
+    "description": "Sectigo Elephant2027h2",
+    "kind": "rfc6962",
+    "url": "https://elephant2027h2.ct.sectigo.com/",
+    "state": "usable",
+    "temporal_interval": {
+      "start_inclusive": "2027-07-01T00:00:00Z",
+      "end_exclusive": "2028-01-01T00:00:00Z"
+    }
+  },
+  "since": "168h0m0s",
+  "resolved_at": "2026-11-26T15:42:37Z",
+  "tree_size": 34138,
+  "newest_entry": "2026-11-26T14:08:17.187Z",
+  "from_index": 33536,
+  "to_index": 34138,
+  "from_entry": "2026-11-17T17:40:06.572Z"
+}

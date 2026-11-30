@@ -1,0 +1,21 @@
+{
+  "log": {
+    "name": "geomys_tuscolo2027h1",
+    "description": "Geomys Tuscolo2027h1",
+    "kind": "static",
+    "url": "https://tuscolo2027h1.skylight.geomys.org/",
+    "submission_url": "https://tuscolo2027h1.sunlight.geomys.org/",
+    "state": "usable",
+    "temporal_interval": {
+      "start_inclusive": "2027-01-01T00:00:00Z",
+      "end_exclusive": "2027-07-01T00:00:00Z"
+    }
+  },
+  "since": "168h0m0s",
+  "resolved_at": "2026-11-26T15:45:07Z",
+  "tree_size": 832939240,
+  "newest_entry": "2026-11-26T15:45:07.938Z",
+  "from_index": 708324864,
+  "to_index": 832939240,
+  "from_entry": "2026-11-19T15:45:07.898Z"
+}

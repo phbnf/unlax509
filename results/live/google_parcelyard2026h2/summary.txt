@@ -1,0 +1,6 @@
+zips: 1, entries: 14776405, diagnosed: 14776405, skipped by sampling: 0
+accepted by every validator with every root set: 14776237  99.9989%
+
+Outcomes, of the diagnosed entries:
+      14776237  99.9989%  lax509/og_log_roots=ok lax509/tesseract_roots=ok sunlight/og_log_roots=ok sunlight/tesseract_roots=ok unlax509/og_log_roots=ok unlax509/tesseract_roots=ok
+           168   0.0011%  lax509/og_log_roots=ok lax509/tesseract_roots=ok sunlight/og_log_roots=ok sunlight/tesseract_roots=ok unlax509/og_log_roots=fail_chain_invalid:fail_with_other_chain unlax509/tesseract_roots=fail_chain_invalid:fail_without_root+fail_with_other_chain  (1 distinct issuer chains)

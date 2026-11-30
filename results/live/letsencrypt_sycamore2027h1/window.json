@@ -1,0 +1,21 @@
+{
+  "log": {
+    "name": "letsencrypt_sycamore2027h1",
+    "description": "Let's Encrypt Sycamore2027h1",
+    "kind": "static",
+    "url": "https://mon.sycamore.ct.letsencrypt.org/2027h1/",
+    "submission_url": "https://log.sycamore.ct.letsencrypt.org/2027h1/",
+    "state": "usable",
+    "temporal_interval": {
+      "start_inclusive": "2026-12-17T00:00:00Z",
+      "end_exclusive": "2027-06-18T00:00:00Z"
+    }
+  },
+  "since": "168h0m0s",
+  "resolved_at": "2026-11-26T15:44:32Z",
+  "tree_size": 1474602702,
+  "newest_entry": "2026-11-26T15:44:31.924Z",
+  "from_index": 1320179712,
+  "to_index": 1474602702,
+  "from_entry": "2026-11-19T15:44:30.924Z"
+}

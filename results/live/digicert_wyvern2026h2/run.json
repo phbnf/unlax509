@@ -1,0 +1,17 @@
+{
+  "ctgo": "false",
+  "detail": "disagreements",
+  "from-index": "2235360000",
+  "go": "go1.26.10",
+  "log": "https://wyvern.ct.digicert.com/2026h2/",
+  "max-tiles": "0",
+  "og-log-roots": "https://wyvern.ct.digicert.com/2026h2/ct/v1/get-roots",
+  "require-server-auth": "true",
+  "sample-fraction": "0.01",
+  "sample-per-class": "0",
+  "shortcut": "true",
+  "summary-format": "9",
+  "sunlight": "true",
+  "tesseract-roots": "https://plumbersarms2025h2.prod.certificate.transparency.goog/ct/v1/get-roots",
+  "to-index": "2250633390"
+}

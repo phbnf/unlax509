@@ -1,0 +1,21 @@
+{
+  "log": {
+    "name": "geomys_trastevere2028h1",
+    "description": "Geomys Trastevere2028h1",
+    "kind": "static",
+    "url": "https://trastevere2028h1.skylight.geomys.org/",
+    "submission_url": "https://trastevere2028h1.sunlight.geomys.org/",
+    "state": "usable",
+    "temporal_interval": {
+      "start_inclusive": "2028-01-01T00:00:00Z",
+      "end_exclusive": "2028-07-01T00:00:00Z"
+    }
+  },
+  "since": "168h0m0s",
+  "resolved_at": "2026-11-26T15:45:35Z",
+  "tree_size": 108256,
+  "newest_entry": "2026-11-26T15:45:03.556Z",
+  "from_index": 97536,
+  "to_index": 108256,
+  "from_entry": "2026-11-19T12:16:03.531Z"
+}

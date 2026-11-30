@@ -1,0 +1,20 @@
+{
+  "log": {
+    "name": "cloudflare_nimbus2026",
+    "description": "Cloudflare Nimbus2026",
+    "kind": "rfc6962",
+    "url": "https://ct.cloudflare.com/logs/nimbus2026/",
+    "state": "usable",
+    "temporal_interval": {
+      "start_inclusive": "2026-01-01T00:00:00Z",
+      "end_exclusive": "2027-01-01T00:00:00Z"
+    }
+  },
+  "since": "168h0m0s",
+  "resolved_at": "2026-11-26T15:39:47Z",
+  "tree_size": 6832952131,
+  "newest_entry": "2026-11-26T14:59:04.564Z",
+  "from_index": 6806946048,
+  "to_index": 6832952131,
+  "from_entry": "2026-11-19T14:59:03.327Z"
+}

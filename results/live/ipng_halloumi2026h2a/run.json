@@ -1,0 +1,17 @@
+{
+  "ctgo": "false",
+  "detail": "disagreements",
+  "from-index": "1312499200",
+  "go": "go1.26.10",
+  "log": "https://halloumi2026h2a.mon.ct.ipng.ch/",
+  "max-tiles": "0",
+  "og-log-roots": "https://halloumi2026h2a.log.ct.ipng.ch/ct/v1/get-roots",
+  "require-server-auth": "true",
+  "sample-fraction": "0.01",
+  "sample-per-class": "0",
+  "shortcut": "true",
+  "summary-format": "9",
+  "sunlight": "true",
+  "tesseract-roots": "https://plumbersarms2025h2.prod.certificate.transparency.goog/ct/v1/get-roots",
+  "to-index": "1324180539"
+}

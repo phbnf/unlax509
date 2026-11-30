@@ -1,0 +1,21 @@
+{
+  "log": {
+    "name": "google_parcelyard2027h1",
+    "description": "Google ParcelYard2027h1",
+    "kind": "static",
+    "url": "https://storage.googleapis.com/parcelyard2027h1.prod.certificate.transparency.goog/",
+    "submission_url": "https://parcelyard2027h1.prod.certificate.transparency.goog/",
+    "state": "usable",
+    "temporal_interval": {
+      "start_inclusive": "2027-01-01T00:00:00Z",
+      "end_exclusive": "2027-07-01T00:00:00Z"
+    }
+  },
+  "since": "168h0m0s",
+  "resolved_at": "2026-11-26T15:39:18Z",
+  "tree_size": 1048568867,
+  "newest_entry": "2026-11-26T15:39:18.346Z",
+  "from_index": 906569728,
+  "to_index": 1048568867,
+  "from_entry": "2026-11-19T15:39:17.543Z"
+}

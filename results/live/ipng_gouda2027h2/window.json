@@ -1,0 +1,21 @@
+{
+  "log": {
+    "name": "ipng_gouda2027h2",
+    "description": "IPng Networks Gouda2027h2",
+    "kind": "static",
+    "url": "https://gouda2027h2.mon.ct.ipng.ch/",
+    "submission_url": "https://gouda2027h2.log.ct.ipng.ch/",
+    "state": "usable",
+    "temporal_interval": {
+      "start_inclusive": "2027-07-01T00:00:00Z",
+      "end_exclusive": "2028-01-01T00:00:00Z"
+    }
+  },
+  "since": "168h0m0s",
+  "resolved_at": "2026-11-26T15:46:40Z",
+  "tree_size": 22198,
+  "newest_entry": "2026-11-26T14:58:32.146Z",
+  "from_index": 21504,
+  "to_index": 22198,
+  "from_entry": "2026-11-15T22:58:15.211Z"
+}

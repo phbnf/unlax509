@@ -1,0 +1,20 @@
+{
+  "log": {
+    "name": "digicert_sphinx2027h1",
+    "description": "DigiCert Sphinx2027h1",
+    "kind": "rfc6962",
+    "url": "https://sphinx.ct.digicert.com/2027h1/",
+    "state": "usable",
+    "temporal_interval": {
+      "start_inclusive": "2027-01-01T00:00:00Z",
+      "end_exclusive": "2027-07-01T00:00:00Z"
+    }
+  },
+  "since": "168h0m0s",
+  "resolved_at": "2026-11-26T15:40:04Z",
+  "tree_size": 700341449,
+  "newest_entry": "2026-11-26T15:40:03.107Z",
+  "from_index": 572902656,
+  "to_index": 700341449,
+  "from_entry": "2026-11-19T15:40:02.897Z"
+}

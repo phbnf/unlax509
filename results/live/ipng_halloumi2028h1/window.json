@@ -1,0 +1,21 @@
+{
+  "log": {
+    "name": "ipng_halloumi2028h1",
+    "description": "IPng Networks Halloumi2028h1",
+    "kind": "static",
+    "url": "https://halloumi2028h1.mon.ct.ipng.ch/",
+    "submission_url": "https://halloumi2028h1.log.ct.ipng.ch/",
+    "state": "usable",
+    "temporal_interval": {
+      "start_inclusive": "2028-01-01T00:00:00Z",
+      "end_exclusive": "2028-07-01T00:00:00Z"
+    }
+  },
+  "since": "168h0m0s",
+  "resolved_at": "2026-11-26T15:46:48Z",
+  "tree_size": 4758,
+  "newest_entry": "2026-11-26T14:58:30.47Z",
+  "from_index": 4096,
+  "to_index": 4758,
+  "from_entry": "2026-11-15T08:57:22.88Z"
+}

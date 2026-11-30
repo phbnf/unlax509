@@ -1,0 +1,20 @@
+{
+  "log": {
+    "name": "sectigo_tiger2027h1",
+    "description": "Sectigo Tiger2027h1",
+    "kind": "rfc6962",
+    "url": "https://tiger2027h1.ct.sectigo.com/",
+    "state": "usable",
+    "temporal_interval": {
+      "start_inclusive": "2027-01-01T00:00:00Z",
+      "end_exclusive": "2027-07-01T00:00:00Z"
+    }
+  },
+  "since": "168h0m0s",
+  "resolved_at": "2026-11-26T15:44:24Z",
+  "tree_size": 1135312642,
+  "newest_entry": "2026-11-26T15:42:50.181Z",
+  "from_index": 998527488,
+  "to_index": 1135312642,
+  "from_entry": "2026-11-19T15:42:49.615Z"
+}
