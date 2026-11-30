@@ -13,13 +13,14 @@ This is a one-off analysis tool. It is not product code.
 
 ## Results
 
-`results/` holds the output of the replay of three logs, every entry of each:
+`results/no-sunlight/` holds the output of the replay of three logs, every
+entry of each, made before the tool had the `sunlight` validator:
 
 | Log | Operator | Entries | Accepted by every validator, with both root sets |
 |---|---|---|---|
-| [`argon2026h1`](results/argon2026h1/summary.txt) | Google | 2,807,501,296 | 92.2642% |
-| [`xenon2025h2`](results/xenon2025h2/summary.txt) | Google | 2,623,434,829 | 89.6918% |
-| [`tiger2026h1`](results/tiger2026h1/summary.txt) | Sectigo | 2,002,576,673 | 99.6918% |
+| [`argon2026h1`](results/no-sunlight/argon2026h1/summary.txt) | Google | 2,807,501,296 | 92.2642% |
+| [`xenon2025h2`](results/no-sunlight/xenon2025h2/summary.txt) | Google | 2,623,434,829 | 89.6918% |
+| [`tiger2026h1`](results/no-sunlight/tiger2026h1/summary.txt) | Sectigo | 2,002,576,673 | 99.6918% |
 
 Start with `summary.txt`: it counts the entries by combination of outcomes.
 `summary.json` has the errors, the issuer chains and an example for the

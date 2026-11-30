@@ -16,7 +16,8 @@
 # so far. Running this again after a stop resumes: each process skips the zips
 # it has done.
 #
-# These are the commands that the replay behind results/tiger2026h1 was
+# These are the commands that the replay behind
+# results/no-sunlight/tiger2026h1 was
 # started with, by hand, on a machine with 384 vCPUs. Two things differ:
 #  - Names. The tool had output format 8 then: the flag was -argon-roots, and
 #    the file roots-argon.json.
