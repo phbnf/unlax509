@@ -5,8 +5,10 @@ Usage: ./global-summary.py DIR
 
 DIR holds a directory per log, with its summary.json: DIR/NAME/summary.json,
 as in results/live, or DIR/NAME/p1/summary.json, as start-live.sh leaves them
-in runs. For a live log, window.json, next to summary.json, tells how much of
-the week was read.
+in runs. For a live log, window.json, next to summary.json, tells which
+entries the run was to read. If DIR has a missing.txt, with the name of a log
+that is not there and the reason on each line, the logs it lists are printed
+under the table.
 
 Example: ./global-summary.py ../results/live > ../results/live/summary.txt
 """
@@ -78,7 +80,8 @@ def cell(r, key):
 
 
 def line(name, kind, r, widths):
-    read_ = "%3.0f%%" % (100 * r["entries"] / r["window"]) if r["window"] else "100%"
+    # Rounded down: 100% is every entry.
+    read_ = "%3d%%" % (100 * r["entries"] // r["window"]) if r["window"] else "100%"
     ok = "%7.3f" % (100 * r["ok"] / r["entries"]) if r["entries"] else "      -"
     cells = " ".join(cell(r, k).rjust(widths[k]) for k, _, _ in COLS)
     return "%-27s %-7s %4s %13s %7s %s" % (name, kind, read_, format(r["entries"], ","), ok, cells)
@@ -88,7 +91,11 @@ def main():
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     rows, total, buckets = [], collections.Counter(), collections.Counter()
+    since, chosen = set(), set()
     for name, summary, window in read(sys.argv[1]):
+        if window:
+            since.add(window["since"].replace("h0m0s", "h"))
+            chosen.add(window["resolved_at"][:10])
         r = count(summary, window)
         rows.append((name, window["log"]["kind"] if window else "archive", r))
         total.update(r)
@@ -97,6 +104,10 @@ def main():
     if not rows:
         sys.exit("no summary.json in the directories of %s" % sys.argv[1])
 
+    if since:
+        print("Live logs: for each log, the entries of the %s before its last entry, chosen on %s." % (" or ".join(sorted(since)), " or ".join(sorted(chosen))))
+        print("Not the whole logs.")
+        print()
     # Columns are as wide as their heading and their largest count.
     widths = {k: max([len(h), 7] + [len(cell(r, k)) for _, _, r in rows] + [len(cell(total, k))]) for k, h, _ in COLS}
     head = "%-27s %-7s %4s %13s %7s %s" % ("log", "kind", "read", "entries", "ok %", " ".join(h.rjust(widths[k]) for k, h, _ in COLS))
@@ -106,8 +117,15 @@ def main():
         print(line(name, kind, r, widths))
     print("-" * len(head))
     print(line("total, %d logs" % len(rows), "", total, widths))
+    missing = os.path.join(sys.argv[1], "missing.txt")
+    if os.path.exists(missing):
+        print()
+        print("Logs that are not in the table:")
+        with open(missing) as f:
+            for l in f:
+                print("  " + l.rstrip())
     print()
-    print("%-10s %s" % ("read", "share of the entries of the run that were read"))
+    print("%-10s %s" % ("read", "share of the entries the run was to read that were read, rounded down"))
     print("%-10s %s" % ("ok %", "accepted by every validator with both root sets"))
     for _, heading, what in COLS:
         print("%-10s %s" % (heading, what))

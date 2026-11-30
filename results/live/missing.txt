@@ -1,0 +1,5 @@
+trustasia_hetu2027       not read: the log refuses more than a few requests per second
+trustasia_log2026a       not read: the log refuses more than a few requests per second
+trustasia_log2026b       not read: the log refuses more than a few requests per second
+sectigo_elephant2026h2   incomplete, left out: 291,840 of 15,436,846 entries read, the log kept answering with errors
+sectigo_elephant2027h1   incomplete, left out: 7,651,840 of 126,830,781 entries read, the log kept answering with errors

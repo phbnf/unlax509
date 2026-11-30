@@ -1,3 +1,6 @@
+Live logs: for each log, the entries of the 168h before its last entry, chosen on 2026-11-26.
+Not the whole logs.
+
 log                         kind    read       entries    ok %   untrusted  -unlax   -sunl  lax/og sunl/og no-root    leaf
 --------------------------------------------------------------------------------------------------------------------------
 cloudflare_nimbus2026       rfc6962 100%    26,006,083  84.382   4,061,223     168       1     185       1       1       0
@@ -48,7 +51,14 @@ trustasia_luoshu2027        static  100%   101,848,598  94.964   5,129,315     2
 --------------------------------------------------------------------------------------------------------------------------
 total, 45 logs                      100% 1,758,795,759  94.285 100,485,989  16,385      23  10,706      23      85       0
 
-read       share of the entries of the run that were read
+Logs that are not in the table:
+  trustasia_hetu2027       not read: the log refuses more than a few requests per second
+  trustasia_log2026a       not read: the log refuses more than a few requests per second
+  trustasia_log2026b       not read: the log refuses more than a few requests per second
+  sectigo_elephant2026h2   incomplete, left out: 291,840 of 15,436,846 entries read, the log kept answering with errors
+  sectigo_elephant2027h1   incomplete, left out: 7,651,840 of 126,830,781 entries read, the log kept answering with errors
+
+read       share of the entries the run was to read that were read, rounded down
 ok %       accepted by every validator with both root sets
 untrusted  lax509 with tesseract_roots: fail_root_not_trusted
 -unlax     lax509 accepts with tesseract_roots, unlax509 does not
