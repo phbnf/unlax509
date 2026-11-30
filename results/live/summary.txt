@@ -1,0 +1,133 @@
+log                         kind    read       entries    ok %   untrusted  -unlax   -sunl  lax/og sunl/og no-root    leaf
+--------------------------------------------------------------------------------------------------------------------------
+cloudflare_nimbus2026       rfc6962 100%    26,006,083  84.382   4,061,223     168       1     185       1       1       0
+cloudflare_nimbus2027       rfc6962 100%   150,940,237  89.650  15,620,414     492       1   1,216       1      45       0
+digicert_sphinx2026h2       rfc6962 100%    11,481,655  84.598   1,768,109     168       0     148       0       0       0
+digicert_sphinx2027h1       rfc6962 100%   127,438,793  92.233   9,897,134     242       1     958       1       2       0
+digicert_sphinx2027h2       rfc6962 100%         3,305   0.000       2,809     496       1       0       1       0       0
+digicert_wyvern2026h2       rfc6962 100%    15,273,390  88.422   1,767,988     168       0     163       0       0       0
+digicert_wyvern2027h1       rfc6962 100%   136,094,160  92.726   9,897,903     244       1   1,048       1       9       0
+digicert_wyvern2027h2       rfc6962 100%         3,374   0.000       2,840     534       1       0       1       0       0
+geomys_trastevere2026h2     static  100%    10,643,295  99.902      10,075     168       0     158       0       0       0
+geomys_trastevere2027h1     static  100%    41,185,738  99.973      10,076     238       0     814       0       0       0
+geomys_trastevere2027h2     static  100%        10,769   0.000      10,300     469       0       0       0       0       0
+geomys_trastevere2028h1     static  100%        10,720   0.009      10,293     426       0       0       0       0       0
+geomys_trastevere2028h2     static  100%        10,638   0.009      10,230     407       0       0       0       0       0
+geomys_tuscolo2026h2        static  100%    15,070,159  88.249   1,770,580     168       0     165       0       0       0
+geomys_tuscolo2027h1        static  100%   124,614,376  92.113   9,827,642     241       0     847       0       0       0
+geomys_tuscolo2027h2        static  100%        10,648   0.000      10,190     458       0       0       0       0       0
+geomys_tuscolo2028h1        static  100%        10,535   0.009      10,123     411       0       0       0       0       0
+geomys_tuscolo2028h2        static  100%        10,692   0.009      10,279     412       0       0       0       0       0
+google_parcelyard2026h2     static  100%    14,776,405  99.999           0     168       0       0       0       0       0
+google_parcelyard2027h1     static  100%   141,999,139 100.000           0     248       2       0       2       0       0
+google_parcelyard2027h2     static  100%           653   0.000           0     653       1       0       1       0       0
+google_plumbersarms2026h2   static  100%    14,713,062  99.999           0     168       0       0       0       0       0
+google_plumbersarms2027h1   static  100%   141,338,485 100.000           0     250       2       0       2       0       0
+google_plumbersarms2027h2   static  100%           679   0.000           0     679       1       0       1       0       0
+ipng_gouda2026h2            static  100%    10,208,759  99.997           0     168       0     137       0       0       0
+ipng_gouda2027h1            static  100%    79,600,967  99.999           0     239       0     824       0       0       0
+ipng_gouda2027h2            static  100%           694   0.000           0     694       1       0       1       0       0
+ipng_gouda2028h1            static  100%           628   0.159           0     627       0       0       0       0       0
+ipng_gouda2028h2            static  100%           547   0.183           0     546       0       0       0       0       0
+ipng_halloumi2026h2a        static  100%    11,681,339  86.996   1,518,896     168       0       0       0       0       0
+ipng_halloumi2027h1         static  100%   104,724,999  94.691   5,560,045     243       0       0       0       0       0
+ipng_halloumi2027h2         static  100%           498   0.000           0     498       1       0       1       0       0
+ipng_halloumi2028h1         static  100%           662   0.302           0     660       0       0       0       0       0
+ipng_halloumi2028h2         static  100%           549   0.182           0     548       0       0       0       0       0
+letsencrypt_sycamore2026h2  static  100%    10,849,917  83.735   1,764,449     168       0      95       0       0       0
+letsencrypt_sycamore2027h1  static  100%   154,422,990  93.491  10,050,051     214       2   1,234       2      10       0
+letsencrypt_sycamore2027h2  static  100%           623   0.000           5     618       2       0       2       0       0
+letsencrypt_willow2026h2    static  100%    10,747,091  83.590   1,763,344     168       0      95       0       0       0
+letsencrypt_willow2027h1    static  100%   150,860,367  93.342  10,043,355     210       1   1,228       1      10       0
+letsencrypt_willow2027h2    static  100%           647   0.000           6     641       1       0       1       0       0
+sectigo_elephant2027h2      rfc6962 100%           602   0.166           0     601       0       0       0       0       0
+sectigo_tiger2026h2         rfc6962 100%    15,412,525  88.888   1,712,389     168       0     152       0       0       0
+sectigo_tiger2027h1         rfc6962 100%   136,785,154  93.971   8,245,926     248       2   1,239       2       0       0
+sectigo_tiger2027h2         rfc6962 100%           613   0.000           0     613       0       0       0       0       0
+trustasia_luoshu2027        static  100%   101,848,598  94.964   5,129,315     269       1       0       1       8       0
+--------------------------------------------------------------------------------------------------------------------------
+total, 45 logs                      100% 1,758,795,759  94.285 100,485,989  16,385      23  10,706      23      85       0
+
+read       share of the entries of the run that were read
+ok %       accepted by every validator with both root sets
+untrusted  lax509 with tesseract_roots: fail_root_not_trusted
+-unlax     lax509 accepts with tesseract_roots, unlax509 does not
+-sunl      lax509 accepts with tesseract_roots, sunlight does not
+lax/og     lax509 rejects with og_log_roots
+sunl/og    sunlight rejects with og_log_roots
+no-root    lax509 with tesseract_roots: accepted only without the last certificate
+leaf       fails a leaf check
+
+Combinations of outcomes, every log together:
+
+1,658,282,594 entries
+    lax509/og_log_roots=ok
+    lax509/tesseract_roots=ok
+    sunlight/og_log_roots=ok
+    sunlight/tesseract_roots=ok
+    unlax509/og_log_roots=ok
+    unlax509/tesseract_roots=ok
+
+  100,367,062 entries
+    lax509/og_log_roots=ok
+    lax509/tesseract_roots=fail_root_not_trusted:fail_without_root+ok_with_other_chain
+    sunlight/og_log_roots=ok
+    sunlight/tesseract_roots=fail_unknown_root:fail_without_root
+    unlax509/og_log_roots=ok
+    unlax509/tesseract_roots=fail_root_not_trusted:fail_without_root+ok_with_other_chain
+
+      118,927 entries
+    lax509/og_log_roots=ok
+    lax509/tesseract_roots=fail_root_not_trusted:fail_without_root+fail_with_other_chain
+    sunlight/og_log_roots=ok
+    sunlight/tesseract_roots=fail_unknown_root:fail_without_root
+    unlax509/og_log_roots=ok
+    unlax509/tesseract_roots=fail_root_not_trusted:fail_without_root+fail_with_other_chain
+
+       16,363 entries
+    lax509/og_log_roots=ok
+    lax509/tesseract_roots=ok
+    sunlight/og_log_roots=ok
+    sunlight/tesseract_roots=ok
+    unlax509/og_log_roots=fail_chain_invalid:fail_with_other_chain
+    unlax509/tesseract_roots=fail_chain_invalid:fail_without_root+fail_with_other_chain
+
+       10,705 entries
+    lax509/og_log_roots=fail_path_mismatch:ok_with_other_chain
+    lax509/tesseract_roots=fail_path_mismatch:fail_without_root+ok_with_other_chain
+    sunlight/og_log_roots=ok
+    sunlight/tesseract_roots=ok
+    unlax509/og_log_roots=fail_path_mismatch:ok_with_other_chain
+    unlax509/tesseract_roots=fail_path_mismatch:fail_without_root+ok_with_other_chain
+
+           84 entries
+    lax509/og_log_roots=ok
+    lax509/tesseract_roots=fail_path_mismatch:ok_without_root
+    sunlight/og_log_roots=ok
+    sunlight/tesseract_roots=ok
+    unlax509/og_log_roots=ok
+    unlax509/tesseract_roots=fail_path_mismatch:ok_without_root
+
+           22 entries
+    lax509/og_log_roots=ok
+    lax509/tesseract_roots=ok
+    sunlight/og_log_roots=fail_preissuer
+    sunlight/tesseract_roots=fail_preissuer:fail_without_root
+    unlax509/og_log_roots=fail_chain_invalid:fail_with_other_chain
+    unlax509/tesseract_roots=fail_chain_invalid:fail_without_root+fail_with_other_chain
+
+            1 entries
+    lax509/og_log_roots=fail_path_mismatch:ok_with_other_chain
+    lax509/tesseract_roots=fail_path_mismatch:ok_without_root
+    sunlight/og_log_roots=ok
+    sunlight/tesseract_roots=ok
+    unlax509/og_log_roots=fail_path_mismatch:ok_with_other_chain
+    unlax509/tesseract_roots=fail_path_mismatch:ok_without_root
+
+            1 entries
+    lax509/og_log_roots=ok
+    lax509/tesseract_roots=ok
+    sunlight/og_log_roots=fail_preissuer
+    sunlight/tesseract_roots=fail_preissuer:fail_without_root
+    unlax509/og_log_roots=ok
+    unlax509/tesseract_roots=ok

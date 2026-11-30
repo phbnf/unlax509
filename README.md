@@ -37,6 +37,10 @@ of the log in the log list, and the same files as above, plus `window.json`,
 which tells the entries it covers. See [Reading a live
 log](#reading-a-live-log).
 
+[`results/live/summary.txt`](results/live/summary.txt) has a line per log, and
+the combinations of outcomes of all the logs together. It is the output of
+`scripts/global-summary.py results/live`.
+
 How they were made:
 
 - With `scripts/start-live.sh`, started on 26 November 2026 with the tool at
@@ -302,6 +306,7 @@ than with one process of 384. `scripts/` holds what splits a replay:
 | `total.sh NAME` | Adds up the zips that are done in `runs/NAME`, and prints the summary. It can run while the replay does |
 | `start-tiger.sh` | Starts the replay of Sectigo's `tiger2026h1`, which `start.sh` cannot start: the commands are written out, for a log that is archived elsewhere and in two parts |
 | `start-live.sh [PROCESSES] [WORKERS]` | Starts the analysis of the last week of every usable log of the log list, see [Reading a live log](#reading-a-live-log) |
+| `global-summary.py DIR` | Adds up the results of the logs that have a directory in `DIR`, such as `results/live`, and prints a table with a line per log |
 
 They run from the directory they are in, and expect two files next to them:
 the binary, built with `go build`, and `roots-tesseract.json`, the `get-roots`
