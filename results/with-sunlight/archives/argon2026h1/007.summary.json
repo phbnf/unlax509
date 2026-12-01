@@ -1,0 +1,1070 @@
+{
+  "zips": [
+    "007.zip"
+  ],
+  "go_version": "go1.26.10",
+  "config": {
+    "archive": "https://storage.googleapis.com/archives.certificate.transparency.goog/ct.googleapis.com/logs/us1/argon2026h1",
+    "ctgo": "true",
+    "detail": "disagreements",
+    "go": "go1.26.10",
+    "max-tiles": "0",
+    "og-log-roots": "https://ct.googleapis.com/logs/us1/argon2026h2/ct/v1/get-roots",
+    "require-server-auth": "true",
+    "sample-fraction": "0.01",
+    "sample-per-class": "0",
+    "shortcut": "true",
+    "summary-format": "9",
+    "sunlight": "true",
+    "tesseract-roots": "https://plumbersarms2025h2.prod.certificate.transparency.goog/ct/v1/get-roots"
+  },
+  "entries": 16777216,
+  "diagnosed": 16777216,
+  "skipped": 0,
+  "all_ok": 16451009,
+  "buckets": {
+    "ctgo/og_log_roots=ok lax509/og_log_roots=fail_path_mismatch:ok_with_other_chain lax509/tesseract_roots=fail_path_mismatch:fail_without_root+ok_with_other_chain sunlight/og_log_roots=ok sunlight/tesseract_roots=fail_unsupported_sigalg:ok_without_root unlax509/og_log_roots=fail_path_mismatch:ok_with_other_chain unlax509/tesseract_roots=fail_path_mismatch:fail_without_root+ok_with_other_chain": {
+      "count": 4,
+      "errors": {
+        "sunlight/tesseract_roots: chain: certificate 4: unsupported signature algorithm": 4
+      },
+      "distinct_chains": 2,
+      "chains": [
+        {
+          "count": 3,
+          "intermediates": [
+            {
+              "sha256": "e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab",
+              "crtsh": "https://crt.sh/?sha256=e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab"
+            },
+            {
+              "sha256": "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69",
+              "crtsh": "https://crt.sh/?sha256=2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69"
+            },
+            {
+              "sha256": "c84e1378b974a991acdcdd733421e3061e6fa21a0491c8902bafde3855e0063e",
+              "crtsh": "https://crt.sh/?sha256=c84e1378b974a991acdcdd733421e3061e6fa21a0491c8902bafde3855e0063e"
+            }
+          ],
+          "root": {
+            "sha256": "b41b2fbfb93eeab3e0fa6b284adb932cdb3766ed4bc7d14837a8f2d9ae874a23",
+            "crtsh": "https://crt.sh/?sha256=b41b2fbfb93eeab3e0fa6b284adb932cdb3766ed4bc7d14837a8f2d9ae874a23"
+          },
+          "example": {
+            "i": 119738994,
+            "leaf": "18795d28852b37346b6c793e07d68a39da83d95703a724d167701984a14b5495",
+            "chain": [
+              "e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab",
+              "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69",
+              "c84e1378b974a991acdcdd733421e3061e6fa21a0491c8902bafde3855e0063e",
+              "b41b2fbfb93eeab3e0fa6b284adb932cdb3766ed4bc7d14837a8f2d9ae874a23"
+            ],
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "18795d28852b37346b6c793e07d68a39da83d95703a724d167701984a14b5495",
+                  "e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab",
+                  "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69"
+                ]
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "18795d28852b37346b6c793e07d68a39da83d95703a724d167701984a14b5495",
+                  "e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab",
+                  "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69"
+                ]
+              },
+              "sunlight/og_log_roots": {
+                "r": "ok"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "ok_without_root",
+                "err": "chain: certificate 4: unsupported signature algorithm",
+                "anchor": "ebd41040e4bb3ec742c9e381d31ef2a41a48b6685c96e7cef3c1df6cd4331c99",
+                "with_root": "fail_unsupported_sigalg"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "18795d28852b37346b6c793e07d68a39da83d95703a724d167701984a14b5495",
+                  "e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab",
+                  "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69"
+                ]
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "18795d28852b37346b6c793e07d68a39da83d95703a724d167701984a14b5495",
+                  "e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab",
+                  "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69"
+                ]
+              }
+            },
+            "root": {
+              "sha256": "b41b2fbfb93eeab3e0fa6b284adb932cdb3766ed4bc7d14837a8f2d9ae874a23",
+              "subject": "CN=GlobalSign Root CA,OU=Root CA,O=GlobalSign nv-sa,C=BE",
+              "self_signed": true,
+              "in_og_log_get_roots": false,
+              "in_tesseract": false,
+              "same_subject_key_in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=18795d28852b37346b6c793e07d68a39da83d95703a724d167701984a14b5495"
+        },
+        {
+          "count": 1,
+          "intermediates": [
+            {
+              "sha256": "aed5dd9a5339685dfb029f6d89a14335a96512c3cacc52b2994af8b6b37fa4d2",
+              "crtsh": "https://crt.sh/?sha256=aed5dd9a5339685dfb029f6d89a14335a96512c3cacc52b2994af8b6b37fa4d2"
+            },
+            {
+              "sha256": "cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b",
+              "crtsh": "https://crt.sh/?sha256=cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b"
+            },
+            {
+              "sha256": "445eec78bc61215044a0379656aa2d5db5e42f76cb70b8d14c2077aa943d4ebb",
+              "crtsh": "https://crt.sh/?sha256=445eec78bc61215044a0379656aa2d5db5e42f76cb70b8d14c2077aa943d4ebb"
+            }
+          ],
+          "root": {
+            "sha256": "b41b2fbfb93eeab3e0fa6b284adb932cdb3766ed4bc7d14837a8f2d9ae874a23",
+            "crtsh": "https://crt.sh/?sha256=b41b2fbfb93eeab3e0fa6b284adb932cdb3766ed4bc7d14837a8f2d9ae874a23"
+          },
+          "example": {
+            "i": 131235704,
+            "leaf": "878aec20e5d2b9b79108ecb686e6643fffb6e16a13f58d08359a59eb0741d01c",
+            "chain": [
+              "aed5dd9a5339685dfb029f6d89a14335a96512c3cacc52b2994af8b6b37fa4d2",
+              "cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b",
+              "445eec78bc61215044a0379656aa2d5db5e42f76cb70b8d14c2077aa943d4ebb",
+              "b41b2fbfb93eeab3e0fa6b284adb932cdb3766ed4bc7d14837a8f2d9ae874a23"
+            ],
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "878aec20e5d2b9b79108ecb686e6643fffb6e16a13f58d08359a59eb0741d01c",
+                  "aed5dd9a5339685dfb029f6d89a14335a96512c3cacc52b2994af8b6b37fa4d2",
+                  "cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b"
+                ]
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "878aec20e5d2b9b79108ecb686e6643fffb6e16a13f58d08359a59eb0741d01c",
+                  "aed5dd9a5339685dfb029f6d89a14335a96512c3cacc52b2994af8b6b37fa4d2",
+                  "cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b"
+                ]
+              },
+              "sunlight/og_log_roots": {
+                "r": "ok"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "ok_without_root",
+                "err": "chain: certificate 4: unsupported signature algorithm",
+                "anchor": "ebd41040e4bb3ec742c9e381d31ef2a41a48b6685c96e7cef3c1df6cd4331c99",
+                "with_root": "fail_unsupported_sigalg"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "878aec20e5d2b9b79108ecb686e6643fffb6e16a13f58d08359a59eb0741d01c",
+                  "aed5dd9a5339685dfb029f6d89a14335a96512c3cacc52b2994af8b6b37fa4d2",
+                  "cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b"
+                ]
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "878aec20e5d2b9b79108ecb686e6643fffb6e16a13f58d08359a59eb0741d01c",
+                  "aed5dd9a5339685dfb029f6d89a14335a96512c3cacc52b2994af8b6b37fa4d2",
+                  "cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b"
+                ]
+              }
+            },
+            "root": {
+              "sha256": "b41b2fbfb93eeab3e0fa6b284adb932cdb3766ed4bc7d14837a8f2d9ae874a23",
+              "subject": "CN=GlobalSign Root CA,OU=Root CA,O=GlobalSign nv-sa,C=BE",
+              "self_signed": true,
+              "in_og_log_get_roots": false,
+              "in_tesseract": false,
+              "same_subject_key_in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=878aec20e5d2b9b79108ecb686e6643fffb6e16a13f58d08359a59eb0741d01c"
+        }
+      ]
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=fail_path_mismatch:ok_with_other_chain lax509/tesseract_roots=fail_path_mismatch:fail_without_root+ok_with_other_chain sunlight/og_log_roots=ok sunlight/tesseract_roots=ok unlax509/og_log_roots=fail_path_mismatch:ok_with_other_chain unlax509/tesseract_roots=fail_path_mismatch:fail_without_root+ok_with_other_chain": {
+      "count": 4,
+      "distinct_chains": 4,
+      "chains": [
+        {
+          "count": 1,
+          "intermediates": [
+            {
+              "sha256": "345c0cf70370a56d465b8e6ed531b55cc8eb1da5b26880775c589a2f43358d83",
+              "crtsh": "https://crt.sh/?sha256=345c0cf70370a56d465b8e6ed531b55cc8eb1da5b26880775c589a2f43358d83"
+            },
+            {
+              "sha256": "8faf7d2e2cb4709bb8e0b33666bf75a5dd45b5de480f8ea8d4bfe6bebc17f2ed",
+              "crtsh": "https://crt.sh/?sha256=8faf7d2e2cb4709bb8e0b33666bf75a5dd45b5de480f8ea8d4bfe6bebc17f2ed"
+            },
+            {
+              "sha256": "6bcb147d41e9b577f40002a5c4ba08846737805aafe8554dd0e72204f6007ba7",
+              "crtsh": "https://crt.sh/?sha256=6bcb147d41e9b577f40002a5c4ba08846737805aafe8554dd0e72204f6007ba7"
+            }
+          ],
+          "root": {
+            "sha256": "2e7bf16cc22485a7bbe2aa8696750761b0ae39be3b2fe9d0cc6d4ef73491425c",
+            "crtsh": "https://crt.sh/?sha256=2e7bf16cc22485a7bbe2aa8696750761b0ae39be3b2fe9d0cc6d4ef73491425c"
+          },
+          "example": {
+            "i": 120042773,
+            "leaf": "b90f759f67fea52e8f11766a050d898106852f9cad7f7f04d65bcb4f6a7093b6",
+            "chain": [
+              "345c0cf70370a56d465b8e6ed531b55cc8eb1da5b26880775c589a2f43358d83",
+              "8faf7d2e2cb4709bb8e0b33666bf75a5dd45b5de480f8ea8d4bfe6bebc17f2ed",
+              "6bcb147d41e9b577f40002a5c4ba08846737805aafe8554dd0e72204f6007ba7",
+              "2e7bf16cc22485a7bbe2aa8696750761b0ae39be3b2fe9d0cc6d4ef73491425c"
+            ],
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "b90f759f67fea52e8f11766a050d898106852f9cad7f7f04d65bcb4f6a7093b6",
+                  "345c0cf70370a56d465b8e6ed531b55cc8eb1da5b26880775c589a2f43358d83",
+                  "8faf7d2e2cb4709bb8e0b33666bf75a5dd45b5de480f8ea8d4bfe6bebc17f2ed"
+                ]
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "b90f759f67fea52e8f11766a050d898106852f9cad7f7f04d65bcb4f6a7093b6",
+                  "345c0cf70370a56d465b8e6ed531b55cc8eb1da5b26880775c589a2f43358d83",
+                  "8faf7d2e2cb4709bb8e0b33666bf75a5dd45b5de480f8ea8d4bfe6bebc17f2ed"
+                ]
+              },
+              "sunlight/og_log_roots": {
+                "r": "ok"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "b90f759f67fea52e8f11766a050d898106852f9cad7f7f04d65bcb4f6a7093b6",
+                  "345c0cf70370a56d465b8e6ed531b55cc8eb1da5b26880775c589a2f43358d83",
+                  "8faf7d2e2cb4709bb8e0b33666bf75a5dd45b5de480f8ea8d4bfe6bebc17f2ed"
+                ]
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "b90f759f67fea52e8f11766a050d898106852f9cad7f7f04d65bcb4f6a7093b6",
+                  "345c0cf70370a56d465b8e6ed531b55cc8eb1da5b26880775c589a2f43358d83",
+                  "8faf7d2e2cb4709bb8e0b33666bf75a5dd45b5de480f8ea8d4bfe6bebc17f2ed"
+                ]
+              }
+            },
+            "root": {
+              "sha256": "2e7bf16cc22485a7bbe2aa8696750761b0ae39be3b2fe9d0cc6d4ef73491425c",
+              "subject": "CN=SSL.com EV Root Certification Authority RSA R2,O=SSL Corporation,L=Houston,ST=Texas,C=US",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=b90f759f67fea52e8f11766a050d898106852f9cad7f7f04d65bcb4f6a7093b6"
+        },
+        {
+          "count": 1,
+          "intermediates": [
+            {
+              "sha256": "69ecdbc3147f581dfdcb522d9defb260b26784ad4955c74e6a52522ccc4c4408",
+              "crtsh": "https://crt.sh/?sha256=69ecdbc3147f581dfdcb522d9defb260b26784ad4955c74e6a52522ccc4c4408"
+            },
+            {
+              "sha256": "5a2fc03f0c83b090bbfa40604b0988446c7636183df9846e17101a447fb8efd6",
+              "crtsh": "https://crt.sh/?sha256=5a2fc03f0c83b090bbfa40604b0988446c7636183df9846e17101a447fb8efd6"
+            },
+            {
+              "sha256": "00482341b104a0de6e0f1d508db84cb514f7494fe04982133a5c750136c55dc8",
+              "crtsh": "https://crt.sh/?sha256=00482341b104a0de6e0f1d508db84cb514f7494fe04982133a5c750136c55dc8"
+            }
+          ],
+          "root": {
+            "sha256": "cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b",
+            "crtsh": "https://crt.sh/?sha256=cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b"
+          },
+          "example": {
+            "i": 122840816,
+            "leaf": "85612f993242ce5a586773e013f40a89aebbffdb54da0e1b269b774e070903ac",
+            "chain": [
+              "69ecdbc3147f581dfdcb522d9defb260b26784ad4955c74e6a52522ccc4c4408",
+              "5a2fc03f0c83b090bbfa40604b0988446c7636183df9846e17101a447fb8efd6",
+              "00482341b104a0de6e0f1d508db84cb514f7494fe04982133a5c750136c55dc8",
+              "cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b"
+            ],
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "85612f993242ce5a586773e013f40a89aebbffdb54da0e1b269b774e070903ac",
+                  "69ecdbc3147f581dfdcb522d9defb260b26784ad4955c74e6a52522ccc4c4408",
+                  "5a2fc03f0c83b090bbfa40604b0988446c7636183df9846e17101a447fb8efd6"
+                ]
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "85612f993242ce5a586773e013f40a89aebbffdb54da0e1b269b774e070903ac",
+                  "69ecdbc3147f581dfdcb522d9defb260b26784ad4955c74e6a52522ccc4c4408",
+                  "5a2fc03f0c83b090bbfa40604b0988446c7636183df9846e17101a447fb8efd6"
+                ]
+              },
+              "sunlight/og_log_roots": {
+                "r": "ok"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "85612f993242ce5a586773e013f40a89aebbffdb54da0e1b269b774e070903ac",
+                  "69ecdbc3147f581dfdcb522d9defb260b26784ad4955c74e6a52522ccc4c4408",
+                  "5a2fc03f0c83b090bbfa40604b0988446c7636183df9846e17101a447fb8efd6"
+                ]
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "85612f993242ce5a586773e013f40a89aebbffdb54da0e1b269b774e070903ac",
+                  "69ecdbc3147f581dfdcb522d9defb260b26784ad4955c74e6a52522ccc4c4408",
+                  "5a2fc03f0c83b090bbfa40604b0988446c7636183df9846e17101a447fb8efd6"
+                ]
+              }
+            },
+            "root": {
+              "sha256": "cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b",
+              "subject": "CN=GlobalSign,OU=GlobalSign Root CA - R3,O=GlobalSign",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=85612f993242ce5a586773e013f40a89aebbffdb54da0e1b269b774e070903ac"
+        },
+        {
+          "count": 1,
+          "intermediates": [
+            {
+              "sha256": "87e01cc4dd0c9d92a3dbd49092ff13f9cd387445cdc57e5b984e1b7721b5b029",
+              "crtsh": "https://crt.sh/?sha256=87e01cc4dd0c9d92a3dbd49092ff13f9cd387445cdc57e5b984e1b7721b5b029"
+            },
+            {
+              "sha256": "e793c9b02fd8aa13e21c31228accb08119643b749c898964b1746d46c3d4cbd2",
+              "crtsh": "https://crt.sh/?sha256=e793c9b02fd8aa13e21c31228accb08119643b749c898964b1746d46c3d4cbd2"
+            },
+            {
+              "sha256": "68b9c761219a5b1f0131784474665db61bbdb109e00f05ca9f74244ee5f5f52b",
+              "crtsh": "https://crt.sh/?sha256=68b9c761219a5b1f0131784474665db61bbdb109e00f05ca9f74244ee5f5f52b"
+            }
+          ],
+          "root": {
+            "sha256": "d7a7a0fb5d7e2731d771e9484ebcdef71d5f0c3e0a2948782bc83ee0ea699ef4",
+            "crtsh": "https://crt.sh/?sha256=d7a7a0fb5d7e2731d771e9484ebcdef71d5f0c3e0a2948782bc83ee0ea699ef4"
+          },
+          "example": {
+            "i": 131463203,
+            "leaf": "953213eb34deaf63438f0c3762cac7bfccef44e999a3a0395f43eef280a8e57e",
+            "chain": [
+              "87e01cc4dd0c9d92a3dbd49092ff13f9cd387445cdc57e5b984e1b7721b5b029",
+              "e793c9b02fd8aa13e21c31228accb08119643b749c898964b1746d46c3d4cbd2",
+              "68b9c761219a5b1f0131784474665db61bbdb109e00f05ca9f74244ee5f5f52b",
+              "d7a7a0fb5d7e2731d771e9484ebcdef71d5f0c3e0a2948782bc83ee0ea699ef4"
+            ],
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "953213eb34deaf63438f0c3762cac7bfccef44e999a3a0395f43eef280a8e57e",
+                  "87e01cc4dd0c9d92a3dbd49092ff13f9cd387445cdc57e5b984e1b7721b5b029",
+                  "e793c9b02fd8aa13e21c31228accb08119643b749c898964b1746d46c3d4cbd2"
+                ]
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "953213eb34deaf63438f0c3762cac7bfccef44e999a3a0395f43eef280a8e57e",
+                  "87e01cc4dd0c9d92a3dbd49092ff13f9cd387445cdc57e5b984e1b7721b5b029",
+                  "e793c9b02fd8aa13e21c31228accb08119643b749c898964b1746d46c3d4cbd2"
+                ]
+              },
+              "sunlight/og_log_roots": {
+                "r": "ok"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "953213eb34deaf63438f0c3762cac7bfccef44e999a3a0395f43eef280a8e57e",
+                  "87e01cc4dd0c9d92a3dbd49092ff13f9cd387445cdc57e5b984e1b7721b5b029",
+                  "e793c9b02fd8aa13e21c31228accb08119643b749c898964b1746d46c3d4cbd2"
+                ]
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "953213eb34deaf63438f0c3762cac7bfccef44e999a3a0395f43eef280a8e57e",
+                  "87e01cc4dd0c9d92a3dbd49092ff13f9cd387445cdc57e5b984e1b7721b5b029",
+                  "e793c9b02fd8aa13e21c31228accb08119643b749c898964b1746d46c3d4cbd2"
+                ]
+              }
+            },
+            "root": {
+              "sha256": "d7a7a0fb5d7e2731d771e9484ebcdef71d5f0c3e0a2948782bc83ee0ea699ef4",
+              "subject": "CN=AAA Certificate Services,O=Comodo CA Limited,L=Salford,ST=Greater Manchester,C=GB",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=953213eb34deaf63438f0c3762cac7bfccef44e999a3a0395f43eef280a8e57e"
+        },
+        {
+          "count": 1,
+          "intermediates": [
+            {
+              "sha256": "e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab",
+              "crtsh": "https://crt.sh/?sha256=e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab"
+            },
+            {
+              "sha256": "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69",
+              "crtsh": "https://crt.sh/?sha256=2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69"
+            },
+            {
+              "sha256": "dda8da736187d76f4f0ed5a5f667b54d99a98ae06091d0e3a01714e9221695ad",
+              "crtsh": "https://crt.sh/?sha256=dda8da736187d76f4f0ed5a5f667b54d99a98ae06091d0e3a01714e9221695ad"
+            }
+          ],
+          "root": {
+            "sha256": "cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b",
+            "crtsh": "https://crt.sh/?sha256=cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b"
+          },
+          "example": {
+            "i": 134105880,
+            "leaf": "a73955b3ad7f33bed524ef216873e00a4c341beae6c50efecfdc017e232c6911",
+            "chain": [
+              "e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab",
+              "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69",
+              "dda8da736187d76f4f0ed5a5f667b54d99a98ae06091d0e3a01714e9221695ad",
+              "cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b"
+            ],
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "a73955b3ad7f33bed524ef216873e00a4c341beae6c50efecfdc017e232c6911",
+                  "e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab",
+                  "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69"
+                ]
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "a73955b3ad7f33bed524ef216873e00a4c341beae6c50efecfdc017e232c6911",
+                  "e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab",
+                  "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69"
+                ]
+              },
+              "sunlight/og_log_roots": {
+                "r": "ok"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "a73955b3ad7f33bed524ef216873e00a4c341beae6c50efecfdc017e232c6911",
+                  "e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab",
+                  "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69"
+                ]
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_path_mismatch",
+                "alt": [
+                  "a73955b3ad7f33bed524ef216873e00a4c341beae6c50efecfdc017e232c6911",
+                  "e46fb2a75097a345d4246dcf44a10daa71d9fd0ebfab61ba67e6db84ee5b6cab",
+                  "2cabeafe37d06ca22aba7391c0033d25982952c453647349763a3ab5ad6ccf69"
+                ]
+              }
+            },
+            "root": {
+              "sha256": "cbb522d7b7f127ad6a0113865bdf1cd4102e7d0759af635a7cf4720dc963c53b",
+              "subject": "CN=GlobalSign,OU=GlobalSign Root CA - R3,O=GlobalSign",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=a73955b3ad7f33bed524ef216873e00a4c341beae6c50efecfdc017e232c6911"
+        }
+      ]
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=fail_path_mismatch:ok_without_root sunlight/og_log_roots=ok sunlight/tesseract_roots=fail_unsupported_sigalg:ok_without_root unlax509/og_log_roots=ok unlax509/tesseract_roots=fail_path_mismatch:ok_without_root": {
+      "count": 166
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=fail_path_mismatch:ok_without_root sunlight/og_log_roots=ok sunlight/tesseract_roots=ok unlax509/og_log_roots=ok unlax509/tesseract_roots=fail_path_mismatch:ok_without_root": {
+      "count": 4
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=fail_root_not_trusted:fail_without_root+fail_with_other_chain sunlight/og_log_roots=ok sunlight/tesseract_roots=fail_unknown_root:fail_without_root unlax509/og_log_roots=ok unlax509/tesseract_roots=fail_root_not_trusted:fail_without_root+fail_with_other_chain": {
+      "count": 69
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=fail_root_not_trusted:fail_without_root+ok_with_other_chain sunlight/og_log_roots=ok sunlight/tesseract_roots=fail_unknown_root:fail_without_root unlax509/og_log_roots=ok unlax509/tesseract_roots=fail_root_not_trusted:fail_without_root+ok_with_other_chain": {
+      "count": 325312
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=ok sunlight/og_log_roots=fail_preissuer sunlight/tesseract_roots=fail_preissuer:fail_without_root unlax509/og_log_roots=fail_chain_invalid:fail_with_other_chain unlax509/tesseract_roots=fail_chain_invalid:fail_without_root+fail_with_other_chain": {
+      "count": 38,
+      "errors": {
+        "sunlight/og_log_roots: chain: certificate 1: Precertificate Signing Certificates are not supported": 38,
+        "sunlight/tesseract_roots: chain: certificate 1: Precertificate Signing Certificates are not supported": 38,
+        "unlax509/og_log_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Intermediate 1\")": 38,
+        "unlax509/tesseract_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Intermediate 1\")": 38
+      },
+      "distinct_chains": 1,
+      "chains": [
+        {
+          "count": 38,
+          "unlisted_pre_issuers": true,
+          "intermediates": [
+            {
+              "sha256": "adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925",
+              "crtsh": "https://crt.sh/?sha256=adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925"
+            }
+          ],
+          "root": {
+            "sha256": "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134",
+            "crtsh": "https://crt.sh/?sha256=86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134"
+          },
+          "example": {
+            "i": 117452645,
+            "precert": true,
+            "leaf": "9a28949a5fc34ee3f7065065215300e302f5c1b4f375d9cd11bb2d24e2ce0e78",
+            "chain": [
+              "ff6d3060e83f76acd83c08b6008f0b9bc327100952aa72ac5c66489c5780f1a3",
+              "adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925",
+              "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134"
+            ],
+            "pre_issuer": true,
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok"
+              },
+              "sunlight/og_log_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Intermediate 1\")"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Intermediate 1\")"
+              }
+            },
+            "root": {
+              "sha256": "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134",
+              "subject": "CN=Merge Delay Monitor Root,OU=Certificate Transparency,O=Google UK Ltd.,ST=London,C=GB",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=9a28949a5fc34ee3f7065065215300e302f5c1b4f375d9cd11bb2d24e2ce0e78"
+        }
+      ]
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=ok sunlight/og_log_roots=fail_preissuer sunlight/tesseract_roots=fail_preissuer:fail_without_root unlax509/og_log_roots=ok unlax509/tesseract_roots=ok": {
+      "count": 180,
+      "errors": {
+        "sunlight/og_log_roots: chain: certificate 1: Precertificate Signing Certificates are not supported": 180,
+        "sunlight/tesseract_roots: chain: certificate 1: Precertificate Signing Certificates are not supported": 180
+      },
+      "distinct_chains": 6,
+      "chains": [
+        {
+          "count": 150,
+          "intermediates": [
+            {
+              "sha256": "d396efcdffe8c25490753f768f38762a96a89f7e82690405ea0c288c45905c42",
+              "crtsh": "https://crt.sh/?sha256=d396efcdffe8c25490753f768f38762a96a89f7e82690405ea0c288c45905c42"
+            },
+            {
+              "sha256": "b126aad1c17cee9eef0f2cedc06bc6786f19e48a079929f93c13ab48ca30ec60",
+              "crtsh": "https://crt.sh/?sha256=b126aad1c17cee9eef0f2cedc06bc6786f19e48a079929f93c13ab48ca30ec60"
+            }
+          ],
+          "root": {
+            "sha256": "97552015f5ddfc3c8788c006944555408894450084f100867086bc1a2bb58dc8",
+            "crtsh": "https://crt.sh/?sha256=97552015f5ddfc3c8788c006944555408894450084f100867086bc1a2bb58dc8"
+          },
+          "example": {
+            "i": 119065757,
+            "precert": true,
+            "leaf": "0131b44472eec27a2acdb496545b02cfb223046c990f5b95860e7307bea7cc46",
+            "chain": [
+              "d396efcdffe8c25490753f768f38762a96a89f7e82690405ea0c288c45905c42",
+              "b126aad1c17cee9eef0f2cedc06bc6786f19e48a079929f93c13ab48ca30ec60",
+              "97552015f5ddfc3c8788c006944555408894450084f100867086bc1a2bb58dc8"
+            ],
+            "pre_issuer": true,
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok"
+              },
+              "sunlight/og_log_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "unlax509/og_log_roots": {
+                "r": "ok"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "ok"
+              }
+            },
+            "root": {
+              "sha256": "97552015f5ddfc3c8788c006944555408894450084f100867086bc1a2bb58dc8",
+              "subject": "CN=Trustwave Global Certification Authority,O=Trustwave Holdings\\, Inc.,L=Chicago,ST=Illinois,C=US",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=0131b44472eec27a2acdb496545b02cfb223046c990f5b95860e7307bea7cc46"
+        },
+        {
+          "count": 13,
+          "intermediates": [
+            {
+              "sha256": "0d62f6d65c6f625b0625949b88be40b4d4a72ae687ddbaf6e5a7e848e93a5044",
+              "crtsh": "https://crt.sh/?sha256=0d62f6d65c6f625b0625949b88be40b4d4a72ae687ddbaf6e5a7e848e93a5044"
+            },
+            {
+              "sha256": "047795785cdcff9e6e0ae122492e5b7bf08a9e5c49762e2bcb52747c69031561",
+              "crtsh": "https://crt.sh/?sha256=047795785cdcff9e6e0ae122492e5b7bf08a9e5c49762e2bcb52747c69031561"
+            }
+          ],
+          "root": {
+            "sha256": "6c61dac3a2def031506be036d2a6fe401994fbd13df9c8d466599274c446ec98",
+            "crtsh": "https://crt.sh/?sha256=6c61dac3a2def031506be036d2a6fe401994fbd13df9c8d466599274c446ec98"
+          },
+          "example": {
+            "i": 119141559,
+            "precert": true,
+            "leaf": "92b291f87ca9ffc36c839503175b36c9f10910fd39010dea901dae9037eadb0f",
+            "chain": [
+              "0d62f6d65c6f625b0625949b88be40b4d4a72ae687ddbaf6e5a7e848e93a5044",
+              "047795785cdcff9e6e0ae122492e5b7bf08a9e5c49762e2bcb52747c69031561",
+              "6c61dac3a2def031506be036d2a6fe401994fbd13df9c8d466599274c446ec98"
+            ],
+            "pre_issuer": true,
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok"
+              },
+              "sunlight/og_log_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "unlax509/og_log_roots": {
+                "r": "ok"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "ok"
+              }
+            },
+            "root": {
+              "sha256": "6c61dac3a2def031506be036d2a6fe401994fbd13df9c8d466599274c446ec98",
+              "subject": "CN=NetLock Arany (Class Gold) Főtanúsítvány,OU=Tanúsítványkiadók (Certification Services),O=NetLock Kft.,L=Budapest,C=HU",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=92b291f87ca9ffc36c839503175b36c9f10910fd39010dea901dae9037eadb0f"
+        },
+        {
+          "count": 8,
+          "intermediates": [
+            {
+              "sha256": "5547837666b91ddb3c1d6dcaa2c6fb6c83051a9d6121774f86706476bfba9adf",
+              "crtsh": "https://crt.sh/?sha256=5547837666b91ddb3c1d6dcaa2c6fb6c83051a9d6121774f86706476bfba9adf"
+            },
+            {
+              "sha256": "2fca9de7a0656b9f2655c8c903064b7eea4785a40fb2707e1d6394682eb76998",
+              "crtsh": "https://crt.sh/?sha256=2fca9de7a0656b9f2655c8c903064b7eea4785a40fb2707e1d6394682eb76998"
+            }
+          ],
+          "root": {
+            "sha256": "97552015f5ddfc3c8788c006944555408894450084f100867086bc1a2bb58dc8",
+            "crtsh": "https://crt.sh/?sha256=97552015f5ddfc3c8788c006944555408894450084f100867086bc1a2bb58dc8"
+          },
+          "example": {
+            "i": 123982277,
+            "precert": true,
+            "leaf": "f0e4fc7e99e1fca014acd09727f34cd2e9b5ab2b3d81b2021036d7b8f518aeda",
+            "chain": [
+              "5547837666b91ddb3c1d6dcaa2c6fb6c83051a9d6121774f86706476bfba9adf",
+              "2fca9de7a0656b9f2655c8c903064b7eea4785a40fb2707e1d6394682eb76998",
+              "97552015f5ddfc3c8788c006944555408894450084f100867086bc1a2bb58dc8"
+            ],
+            "pre_issuer": true,
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok"
+              },
+              "sunlight/og_log_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "unlax509/og_log_roots": {
+                "r": "ok"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "ok"
+              }
+            },
+            "root": {
+              "sha256": "97552015f5ddfc3c8788c006944555408894450084f100867086bc1a2bb58dc8",
+              "subject": "CN=Trustwave Global Certification Authority,O=Trustwave Holdings\\, Inc.,L=Chicago,ST=Illinois,C=US",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=f0e4fc7e99e1fca014acd09727f34cd2e9b5ab2b3d81b2021036d7b8f518aeda"
+        },
+        {
+          "count": 6,
+          "intermediates": [
+            {
+              "sha256": "7995c555c8b4c820e07447fd2c62cedd0f4257194c4daf74ecbd5e59fa89cbe5",
+              "crtsh": "https://crt.sh/?sha256=7995c555c8b4c820e07447fd2c62cedd0f4257194c4daf74ecbd5e59fa89cbe5"
+            },
+            {
+              "sha256": "0eef05bda7842ea85d1d9812495efc561283baa90d1431c579dd61f7ed9269a1",
+              "crtsh": "https://crt.sh/?sha256=0eef05bda7842ea85d1d9812495efc561283baa90d1431c579dd61f7ed9269a1"
+            }
+          ],
+          "root": {
+            "sha256": "f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73",
+            "crtsh": "https://crt.sh/?sha256=f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73"
+          },
+          "example": {
+            "i": 123306685,
+            "precert": true,
+            "leaf": "1766400579561fb2bcf7d78c327f6724048d6da86159b78f1dda2c7941c198ac",
+            "chain": [
+              "7995c555c8b4c820e07447fd2c62cedd0f4257194c4daf74ecbd5e59fa89cbe5",
+              "0eef05bda7842ea85d1d9812495efc561283baa90d1431c579dd61f7ed9269a1",
+              "f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73"
+            ],
+            "pre_issuer": true,
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok"
+              },
+              "sunlight/og_log_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "unlax509/og_log_roots": {
+                "r": "ok"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "ok"
+              }
+            },
+            "root": {
+              "sha256": "f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73",
+              "subject": "CN=SecureTrust CA,O=SecureTrust Corporation,C=US",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=1766400579561fb2bcf7d78c327f6724048d6da86159b78f1dda2c7941c198ac"
+        },
+        {
+          "count": 2,
+          "intermediates": [
+            {
+              "sha256": "ba36e6db7109a11ed359b66a2f8758f85c19865f450ffa73b0b2b2798947ea28",
+              "crtsh": "https://crt.sh/?sha256=ba36e6db7109a11ed359b66a2f8758f85c19865f450ffa73b0b2b2798947ea28"
+            },
+            {
+              "sha256": "7ecaca4a3585a3b40e25574415512d56b57999b753017856f2ab15fa1f21f6d0",
+              "crtsh": "https://crt.sh/?sha256=7ecaca4a3585a3b40e25574415512d56b57999b753017856f2ab15fa1f21f6d0"
+            }
+          ],
+          "root": {
+            "sha256": "6c61dac3a2def031506be036d2a6fe401994fbd13df9c8d466599274c446ec98",
+            "crtsh": "https://crt.sh/?sha256=6c61dac3a2def031506be036d2a6fe401994fbd13df9c8d466599274c446ec98"
+          },
+          "example": {
+            "i": 121297279,
+            "precert": true,
+            "leaf": "de3279d0181edce59bacae2cf40101849d0354af355b878e5af5468da4477a5b",
+            "chain": [
+              "ba36e6db7109a11ed359b66a2f8758f85c19865f450ffa73b0b2b2798947ea28",
+              "7ecaca4a3585a3b40e25574415512d56b57999b753017856f2ab15fa1f21f6d0",
+              "6c61dac3a2def031506be036d2a6fe401994fbd13df9c8d466599274c446ec98"
+            ],
+            "pre_issuer": true,
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok"
+              },
+              "sunlight/og_log_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "unlax509/og_log_roots": {
+                "r": "ok"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "ok"
+              }
+            },
+            "root": {
+              "sha256": "6c61dac3a2def031506be036d2a6fe401994fbd13df9c8d466599274c446ec98",
+              "subject": "CN=NetLock Arany (Class Gold) Főtanúsítvány,OU=Tanúsítványkiadók (Certification Services),O=NetLock Kft.,L=Budapest,C=HU",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=de3279d0181edce59bacae2cf40101849d0354af355b878e5af5468da4477a5b"
+        },
+        {
+          "count": 1,
+          "intermediates": [
+            {
+              "sha256": "5fbb29d5a34b3b3d5649cb62cb682a2837d7ed7ab27589d7cc910ef2522f3b58",
+              "crtsh": "https://crt.sh/?sha256=5fbb29d5a34b3b3d5649cb62cb682a2837d7ed7ab27589d7cc910ef2522f3b58"
+            },
+            {
+              "sha256": "10b608e53e0f3f44432a32b906cd753001736ac8bfe90ed3a0847df285e2d977",
+              "crtsh": "https://crt.sh/?sha256=10b608e53e0f3f44432a32b906cd753001736ac8bfe90ed3a0847df285e2d977"
+            }
+          ],
+          "root": {
+            "sha256": "f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73",
+            "crtsh": "https://crt.sh/?sha256=f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73"
+          },
+          "example": {
+            "i": 126656853,
+            "precert": true,
+            "leaf": "4b2e40d93153d5dda65ee5d754f78ee1202348aa8797f7321c3809c880a72a75",
+            "chain": [
+              "5fbb29d5a34b3b3d5649cb62cb682a2837d7ed7ab27589d7cc910ef2522f3b58",
+              "10b608e53e0f3f44432a32b906cd753001736ac8bfe90ed3a0847df285e2d977",
+              "f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73"
+            ],
+            "pre_issuer": true,
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok"
+              },
+              "sunlight/og_log_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "unlax509/og_log_roots": {
+                "r": "ok"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "ok"
+              }
+            },
+            "root": {
+              "sha256": "f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73",
+              "subject": "CN=SecureTrust CA,O=SecureTrust Corporation,C=US",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=4b2e40d93153d5dda65ee5d754f78ee1202348aa8797f7321c3809c880a72a75"
+        }
+      ]
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=ok sunlight/og_log_roots=ok sunlight/tesseract_roots=ok unlax509/og_log_roots=fail_chain_invalid:fail_with_other_chain unlax509/tesseract_roots=fail_chain_invalid:fail_without_root+fail_with_other_chain": {
+      "count": 430,
+      "errors": {
+        "unlax509/og_log_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Monitor Root\")": 430,
+        "unlax509/tesseract_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Monitor Root\")": 430
+      },
+      "distinct_chains": 1,
+      "chains": [
+        {
+          "count": 430,
+          "intermediates": [
+            {
+              "sha256": "adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925",
+              "crtsh": "https://crt.sh/?sha256=adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925"
+            }
+          ],
+          "root": {
+            "sha256": "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134",
+            "crtsh": "https://crt.sh/?sha256=86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134"
+          },
+          "example": {
+            "i": 117477087,
+            "precert": true,
+            "leaf": "769336400099500c0c11d3dc7e2e901fb15be3bce9c671bc4a77467e69b92295",
+            "chain": [
+              "adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925",
+              "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134"
+            ],
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok"
+              },
+              "sunlight/og_log_roots": {
+                "r": "ok"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Monitor Root\")"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Monitor Root\")"
+              }
+            },
+            "root": {
+              "sha256": "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134",
+              "subject": "CN=Merge Delay Monitor Root,OU=Certificate Transparency,O=Google UK Ltd.,ST=London,C=GB",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=769336400099500c0c11d3dc7e2e901fb15be3bce9c671bc4a77467e69b92295"
+        }
+      ]
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=ok sunlight/og_log_roots=ok sunlight/tesseract_roots=ok unlax509/og_log_roots=ok unlax509/tesseract_roots=ok": {
+      "count": 16451009
+    }
+  }
+}

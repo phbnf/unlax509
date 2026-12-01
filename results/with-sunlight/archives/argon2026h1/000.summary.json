@@ -1,0 +1,558 @@
+{
+  "zips": [
+    "000.zip"
+  ],
+  "go_version": "go1.26.10",
+  "config": {
+    "archive": "https://storage.googleapis.com/archives.certificate.transparency.goog/ct.googleapis.com/logs/us1/argon2026h1",
+    "ctgo": "true",
+    "detail": "disagreements",
+    "go": "go1.26.10",
+    "max-tiles": "0",
+    "og-log-roots": "https://ct.googleapis.com/logs/us1/argon2026h2/ct/v1/get-roots",
+    "require-server-auth": "true",
+    "sample-fraction": "0.01",
+    "sample-per-class": "0",
+    "shortcut": "true",
+    "summary-format": "9",
+    "sunlight": "true",
+    "tesseract-roots": "https://plumbersarms2025h2.prod.certificate.transparency.goog/ct/v1/get-roots"
+  },
+  "entries": 16777216,
+  "diagnosed": 16777216,
+  "skipped": 0,
+  "all_ok": 16759897,
+  "buckets": {
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=fail_path_mismatch:ok_without_root sunlight/og_log_roots=ok sunlight/tesseract_roots=fail_unsupported_sigalg:ok_without_root unlax509/og_log_roots=ok unlax509/tesseract_roots=fail_path_mismatch:ok_without_root": {
+      "count": 1
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=fail_root_not_trusted:fail_without_root+fail_with_other_chain sunlight/og_log_roots=ok sunlight/tesseract_roots=fail_unknown_root:fail_without_root unlax509/og_log_roots=fail_chain_invalid:fail_with_other_chain unlax509/tesseract_roots=fail_chain_invalid:fail_without_root+fail_with_other_chain": {
+      "count": 21,
+      "errors": {
+        "lax509/tesseract_roots: x509: certificate signed by unknown authority": 21,
+        "sunlight/tesseract_roots: chain: certificate 2: issuer is not a trust anchor": 21,
+        "unlax509/og_log_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Cisco Manufacturing CA\")": 21,
+        "unlax509/tesseract_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Cisco Manufacturing CA\")": 21
+      },
+      "distinct_chains": 1,
+      "chains": [
+        {
+          "count": 21,
+          "intermediates": [
+            {
+              "sha256": "c74d4b4a14519dd065191d96845e8d4ec851436bc559c4a45e24ca5c7c01fcd3",
+              "crtsh": "https://crt.sh/?sha256=c74d4b4a14519dd065191d96845e8d4ec851436bc559c4a45e24ca5c7c01fcd3"
+            }
+          ],
+          "root": {
+            "sha256": "8327bc8c9d69947b3de3c27511537267f59c21b9fa7b613fafbccd53b7024000",
+            "crtsh": "https://crt.sh/?sha256=8327bc8c9d69947b3de3c27511537267f59c21b9fa7b613fafbccd53b7024000"
+          },
+          "example": {
+            "i": 4797,
+            "leaf": "18d61cad0a40fa103ce5396ca5f06f95decedc45045c86e4783b83d89153caee",
+            "chain": [
+              "c74d4b4a14519dd065191d96845e8d4ec851436bc559c4a45e24ca5c7c01fcd3",
+              "8327bc8c9d69947b3de3c27511537267f59c21b9fa7b613fafbccd53b7024000"
+            ],
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "fail_root_not_trusted",
+                "err": "x509: certificate signed by unknown authority"
+              },
+              "sunlight/og_log_roots": {
+                "r": "ok"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "fail_unknown_root",
+                "err": "chain: certificate 2: issuer is not a trust anchor"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Cisco Manufacturing CA\")"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Cisco Manufacturing CA\")"
+              }
+            },
+            "root": {
+              "sha256": "8327bc8c9d69947b3de3c27511537267f59c21b9fa7b613fafbccd53b7024000",
+              "subject": "CN=Cisco Root CA 2048,O=Cisco Systems",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": false
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=18d61cad0a40fa103ce5396ca5f06f95decedc45045c86e4783b83d89153caee"
+        }
+      ]
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=fail_root_not_trusted:fail_without_root+fail_with_other_chain sunlight/og_log_roots=ok sunlight/tesseract_roots=fail_unknown_root:fail_without_root unlax509/og_log_roots=ok unlax509/tesseract_roots=fail_root_not_trusted:fail_without_root+fail_with_other_chain": {
+      "count": 319
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=fail_root_not_trusted:fail_without_root+ok_with_other_chain sunlight/og_log_roots=ok sunlight/tesseract_roots=fail_unknown_root:fail_without_root unlax509/og_log_roots=ok unlax509/tesseract_roots=fail_root_not_trusted:fail_without_root+ok_with_other_chain": {
+      "count": 151
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=ok sunlight/og_log_roots=fail_preissuer sunlight/tesseract_roots=fail_preissuer:fail_without_root unlax509/og_log_roots=fail_chain_invalid:fail_with_other_chain unlax509/tesseract_roots=fail_chain_invalid:fail_without_root+fail_with_other_chain": {
+      "count": 2799,
+      "errors": {
+        "sunlight/og_log_roots: chain: certificate 1: Precertificate Signing Certificates are not supported": 2799,
+        "sunlight/tesseract_roots: chain: certificate 1: Precertificate Signing Certificates are not supported": 2799,
+        "unlax509/og_log_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Intermediate 1\")": 2799,
+        "unlax509/tesseract_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Intermediate 1\")": 2799
+      },
+      "distinct_chains": 1,
+      "chains": [
+        {
+          "count": 2799,
+          "unlisted_pre_issuers": true,
+          "intermediates": [
+            {
+              "sha256": "adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925",
+              "crtsh": "https://crt.sh/?sha256=adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925"
+            }
+          ],
+          "root": {
+            "sha256": "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134",
+            "crtsh": "https://crt.sh/?sha256=86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134"
+          },
+          "example": {
+            "i": 1,
+            "precert": true,
+            "leaf": "b3d32bc237a7fc0d953a8c34d0f7e99b95a20a8d3e65dc97c57f62b25aa68c18",
+            "chain": [
+              "369ebceb73cc865854ac3ddf327309ef1c3c7bbb45529f75d7429ac526dab6a5",
+              "adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925",
+              "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134"
+            ],
+            "pre_issuer": true,
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok"
+              },
+              "sunlight/og_log_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Intermediate 1\")"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Intermediate 1\")"
+              }
+            },
+            "root": {
+              "sha256": "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134",
+              "subject": "CN=Merge Delay Monitor Root,OU=Certificate Transparency,O=Google UK Ltd.,ST=London,C=GB",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=b3d32bc237a7fc0d953a8c34d0f7e99b95a20a8d3e65dc97c57f62b25aa68c18"
+        }
+      ]
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=ok sunlight/og_log_roots=fail_preissuer sunlight/tesseract_roots=fail_preissuer:fail_without_root unlax509/og_log_roots=ok unlax509/tesseract_roots=ok": {
+      "count": 299,
+      "errors": {
+        "sunlight/og_log_roots: chain: certificate 1: Precertificate Signing Certificates are not supported": 299,
+        "sunlight/tesseract_roots: chain: certificate 1: Precertificate Signing Certificates are not supported": 299
+      },
+      "distinct_chains": 5,
+      "chains": [
+        {
+          "count": 252,
+          "intermediates": [
+            {
+              "sha256": "7995c555c8b4c820e07447fd2c62cedd0f4257194c4daf74ecbd5e59fa89cbe5",
+              "crtsh": "https://crt.sh/?sha256=7995c555c8b4c820e07447fd2c62cedd0f4257194c4daf74ecbd5e59fa89cbe5"
+            },
+            {
+              "sha256": "0eef05bda7842ea85d1d9812495efc561283baa90d1431c579dd61f7ed9269a1",
+              "crtsh": "https://crt.sh/?sha256=0eef05bda7842ea85d1d9812495efc561283baa90d1431c579dd61f7ed9269a1"
+            }
+          ],
+          "root": {
+            "sha256": "f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73",
+            "crtsh": "https://crt.sh/?sha256=f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73"
+          },
+          "example": {
+            "i": 84540,
+            "precert": true,
+            "leaf": "30b92cf3c9382c80cf3b92429eeac03f1d27dca80d8e5ffb767cc0375e41d73b",
+            "chain": [
+              "7995c555c8b4c820e07447fd2c62cedd0f4257194c4daf74ecbd5e59fa89cbe5",
+              "0eef05bda7842ea85d1d9812495efc561283baa90d1431c579dd61f7ed9269a1",
+              "f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73"
+            ],
+            "pre_issuer": true,
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok"
+              },
+              "sunlight/og_log_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "unlax509/og_log_roots": {
+                "r": "ok"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "ok"
+              }
+            },
+            "root": {
+              "sha256": "f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73",
+              "subject": "CN=SecureTrust CA,O=SecureTrust Corporation,C=US",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=30b92cf3c9382c80cf3b92429eeac03f1d27dca80d8e5ffb767cc0375e41d73b"
+        },
+        {
+          "count": 33,
+          "intermediates": [
+            {
+              "sha256": "b58ff4f40e5d9e85a328911faa4f58d1b82b4b4f2514842756e4b883e4a41d90",
+              "crtsh": "https://crt.sh/?sha256=b58ff4f40e5d9e85a328911faa4f58d1b82b4b4f2514842756e4b883e4a41d90"
+            },
+            {
+              "sha256": "386ad965da24812016ed3f011f2112dfd591693dabeb3d0e61b1145f5f9d1217",
+              "crtsh": "https://crt.sh/?sha256=386ad965da24812016ed3f011f2112dfd591693dabeb3d0e61b1145f5f9d1217"
+            }
+          ],
+          "root": {
+            "sha256": "f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73",
+            "crtsh": "https://crt.sh/?sha256=f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73"
+          },
+          "example": {
+            "i": 3811041,
+            "precert": true,
+            "leaf": "e51563bd01f6802a8974f698d40363b83109c35b57e0ce4ac86563cc2b518b88",
+            "chain": [
+              "b58ff4f40e5d9e85a328911faa4f58d1b82b4b4f2514842756e4b883e4a41d90",
+              "386ad965da24812016ed3f011f2112dfd591693dabeb3d0e61b1145f5f9d1217",
+              "f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73"
+            ],
+            "pre_issuer": true,
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok"
+              },
+              "sunlight/og_log_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "unlax509/og_log_roots": {
+                "r": "ok"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "ok"
+              }
+            },
+            "root": {
+              "sha256": "f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73",
+              "subject": "CN=SecureTrust CA,O=SecureTrust Corporation,C=US",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=e51563bd01f6802a8974f698d40363b83109c35b57e0ce4ac86563cc2b518b88"
+        },
+        {
+          "count": 10,
+          "intermediates": [
+            {
+              "sha256": "0d62f6d65c6f625b0625949b88be40b4d4a72ae687ddbaf6e5a7e848e93a5044",
+              "crtsh": "https://crt.sh/?sha256=0d62f6d65c6f625b0625949b88be40b4d4a72ae687ddbaf6e5a7e848e93a5044"
+            },
+            {
+              "sha256": "047795785cdcff9e6e0ae122492e5b7bf08a9e5c49762e2bcb52747c69031561",
+              "crtsh": "https://crt.sh/?sha256=047795785cdcff9e6e0ae122492e5b7bf08a9e5c49762e2bcb52747c69031561"
+            }
+          ],
+          "root": {
+            "sha256": "6c61dac3a2def031506be036d2a6fe401994fbd13df9c8d466599274c446ec98",
+            "crtsh": "https://crt.sh/?sha256=6c61dac3a2def031506be036d2a6fe401994fbd13df9c8d466599274c446ec98"
+          },
+          "example": {
+            "i": 8264338,
+            "precert": true,
+            "leaf": "60d6f73650639251881f27b87e25ac88d57d6ac9ab7962b4e2b9127dbccb5ef7",
+            "chain": [
+              "0d62f6d65c6f625b0625949b88be40b4d4a72ae687ddbaf6e5a7e848e93a5044",
+              "047795785cdcff9e6e0ae122492e5b7bf08a9e5c49762e2bcb52747c69031561",
+              "6c61dac3a2def031506be036d2a6fe401994fbd13df9c8d466599274c446ec98"
+            ],
+            "pre_issuer": true,
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok"
+              },
+              "sunlight/og_log_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "unlax509/og_log_roots": {
+                "r": "ok"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "ok"
+              }
+            },
+            "root": {
+              "sha256": "6c61dac3a2def031506be036d2a6fe401994fbd13df9c8d466599274c446ec98",
+              "subject": "CN=NetLock Arany (Class Gold) Főtanúsítvány,OU=Tanúsítványkiadók (Certification Services),O=NetLock Kft.,L=Budapest,C=HU",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=60d6f73650639251881f27b87e25ac88d57d6ac9ab7962b4e2b9127dbccb5ef7"
+        },
+        {
+          "count": 3,
+          "intermediates": [
+            {
+              "sha256": "5fbb29d5a34b3b3d5649cb62cb682a2837d7ed7ab27589d7cc910ef2522f3b58",
+              "crtsh": "https://crt.sh/?sha256=5fbb29d5a34b3b3d5649cb62cb682a2837d7ed7ab27589d7cc910ef2522f3b58"
+            },
+            {
+              "sha256": "10b608e53e0f3f44432a32b906cd753001736ac8bfe90ed3a0847df285e2d977",
+              "crtsh": "https://crt.sh/?sha256=10b608e53e0f3f44432a32b906cd753001736ac8bfe90ed3a0847df285e2d977"
+            }
+          ],
+          "root": {
+            "sha256": "f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73",
+            "crtsh": "https://crt.sh/?sha256=f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73"
+          },
+          "example": {
+            "i": 690919,
+            "precert": true,
+            "leaf": "37a6cf6b2b9db7827c2f407c73b675f07b6cf0ad5f12fc9f5b6e36f0ec1df390",
+            "chain": [
+              "5fbb29d5a34b3b3d5649cb62cb682a2837d7ed7ab27589d7cc910ef2522f3b58",
+              "10b608e53e0f3f44432a32b906cd753001736ac8bfe90ed3a0847df285e2d977",
+              "f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73"
+            ],
+            "pre_issuer": true,
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok"
+              },
+              "sunlight/og_log_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "unlax509/og_log_roots": {
+                "r": "ok"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "ok"
+              }
+            },
+            "root": {
+              "sha256": "f1c1b50ae5a20dd8030ec9f6bc24823dd367b5255759b4e71b61fce9f7375d73",
+              "subject": "CN=SecureTrust CA,O=SecureTrust Corporation,C=US",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=37a6cf6b2b9db7827c2f407c73b675f07b6cf0ad5f12fc9f5b6e36f0ec1df390"
+        },
+        {
+          "count": 1,
+          "intermediates": [
+            {
+              "sha256": "0b7e47c1a2d4a594b622c15570d846ba4fa0e0049847266ef1f039627046d070",
+              "crtsh": "https://crt.sh/?sha256=0b7e47c1a2d4a594b622c15570d846ba4fa0e0049847266ef1f039627046d070"
+            },
+            {
+              "sha256": "f91606d1bc52c610136caa856ab500c48c3b993bac4808cd82bc4b78abf24156",
+              "crtsh": "https://crt.sh/?sha256=f91606d1bc52c610136caa856ab500c48c3b993bac4808cd82bc4b78abf24156"
+            }
+          ],
+          "root": {
+            "sha256": "6c61dac3a2def031506be036d2a6fe401994fbd13df9c8d466599274c446ec98",
+            "crtsh": "https://crt.sh/?sha256=6c61dac3a2def031506be036d2a6fe401994fbd13df9c8d466599274c446ec98"
+          },
+          "example": {
+            "i": 6904241,
+            "precert": true,
+            "leaf": "cbd8e2e01d1e3b97e7006bab1892f7a11ff0bed05a4574d575fad601ed6334c3",
+            "chain": [
+              "0b7e47c1a2d4a594b622c15570d846ba4fa0e0049847266ef1f039627046d070",
+              "f91606d1bc52c610136caa856ab500c48c3b993bac4808cd82bc4b78abf24156",
+              "6c61dac3a2def031506be036d2a6fe401994fbd13df9c8d466599274c446ec98"
+            ],
+            "pre_issuer": true,
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok"
+              },
+              "sunlight/og_log_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "fail_preissuer",
+                "err": "chain: certificate 1: Precertificate Signing Certificates are not supported"
+              },
+              "unlax509/og_log_roots": {
+                "r": "ok"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "ok"
+              }
+            },
+            "root": {
+              "sha256": "6c61dac3a2def031506be036d2a6fe401994fbd13df9c8d466599274c446ec98",
+              "subject": "CN=NetLock Arany (Class Gold) Főtanúsítvány,OU=Tanúsítványkiadók (Certification Services),O=NetLock Kft.,L=Budapest,C=HU",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=cbd8e2e01d1e3b97e7006bab1892f7a11ff0bed05a4574d575fad601ed6334c3"
+        }
+      ]
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=ok sunlight/og_log_roots=ok sunlight/tesseract_roots=ok unlax509/og_log_roots=fail_chain_invalid:fail_with_other_chain unlax509/tesseract_roots=fail_chain_invalid:fail_without_root+fail_with_other_chain": {
+      "count": 13729,
+      "errors": {
+        "unlax509/og_log_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Monitor Root\")": 13729,
+        "unlax509/tesseract_roots: x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Monitor Root\")": 13729
+      },
+      "distinct_chains": 1,
+      "chains": [
+        {
+          "count": 13729,
+          "intermediates": [
+            {
+              "sha256": "adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925",
+              "crtsh": "https://crt.sh/?sha256=adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925"
+            }
+          ],
+          "root": {
+            "sha256": "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134",
+            "crtsh": "https://crt.sh/?sha256=86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134"
+          },
+          "example": {
+            "i": 0,
+            "leaf": "2b3dab3205a9e9d9c9dbbccaa1b7388bf7b8d0c05dd027688f9a483274a2a9b5",
+            "chain": [
+              "adb4a7e96552b132901fa13917b030bb8e0f9afe391416c4abd6598a63d09925",
+              "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134"
+            ],
+            "results": {
+              "ctgo/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/og_log_roots": {
+                "r": "ok"
+              },
+              "lax509/tesseract_roots": {
+                "r": "ok"
+              },
+              "sunlight/og_log_roots": {
+                "r": "ok"
+              },
+              "sunlight/tesseract_roots": {
+                "r": "ok"
+              },
+              "unlax509/og_log_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Monitor Root\")"
+              },
+              "unlax509/tesseract_roots": {
+                "r": "fail_chain_invalid",
+                "err": "x509: certificate signed by unknown authority (possibly because of \"x509: cannot verify signature: insecure algorithm SHA1-RSA\" while trying to verify candidate authority certificate \"Merge Delay Monitor Root\")"
+              }
+            },
+            "root": {
+              "sha256": "86d8219c7e2b6009e37eb14356268489b81379e076e8f372e3dde8c162a34134",
+              "subject": "CN=Merge Delay Monitor Root,OU=Certificate Transparency,O=Google UK Ltd.,ST=London,C=GB",
+              "self_signed": true,
+              "in_og_log_get_roots": true,
+              "in_tesseract": true
+            }
+          },
+          "example_crtsh": "https://crt.sh/?sha256=2b3dab3205a9e9d9c9dbbccaa1b7388bf7b8d0c05dd027688f9a483274a2a9b5"
+        }
+      ]
+    },
+    "ctgo/og_log_roots=ok lax509/og_log_roots=ok lax509/tesseract_roots=ok sunlight/og_log_roots=ok sunlight/tesseract_roots=ok unlax509/og_log_roots=ok unlax509/tesseract_roots=ok": {
+      "count": 16759897
+    }
+  }
+}

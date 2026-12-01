@@ -13,33 +13,49 @@ This is a one-off analysis tool. It is not product code.
 
 ## Results
 
-`results/no-sunlight/` holds the output of the replay of three logs, every
-entry of each, made before the tool had the `sunlight` validator:
+`results/` holds the output of the runs:
+
+| Directory | Validators | What was read |
+|---|---|---|
+| [`results/with-sunlight/archives/`](#archives-with-sunlight) | `ctgo`, `lax509`, `unlax509`, `sunlight` | The archive of `argon2026h1`, every entry |
+| [`results/with-sunlight/live/`](#live-logs-with-sunlight) | `lax509`, `unlax509`, `sunlight` | A week of the entries of 45 logs that are still served |
+| [`results/no-sunlight/`](#archives-without-sunlight) | `ctgo`, `lax509`, `unlax509` | The archives of three logs, every entry, before the tool had the `sunlight` validator |
+
+Each log has a directory. Start with its `summary.txt`: it counts the entries
+by combination of outcomes. `summary.json` has the errors, the issuer chains
+and an example for the combinations on which the validators disagree, and the
+`NNN.jsonl.gz` files have one record per such entry. [Outcomes](#outcomes)
+explains the names, and [Output](#output) the files.
+
+There is no written analysis of them here yet.
+
+### Archives, with sunlight
 
 | Log | Operator | Entries | Accepted by every validator, with both root sets |
 |---|---|---|---|
-| [`argon2026h1`](results/no-sunlight/argon2026h1/summary.txt) | Google | 2,807,501,296 | 92.2642% |
-| [`xenon2025h2`](results/no-sunlight/xenon2025h2/summary.txt) | Google | 2,623,434,829 | 89.6918% |
-| [`tiger2026h1`](results/no-sunlight/tiger2026h1/summary.txt) | Sectigo | 2,002,576,673 | 99.6918% |
+| [`argon2026h1`](results/with-sunlight/archives/argon2026h1/summary.txt) | Google | 2,807,501,296 | 92.2641% |
 
-Start with `summary.txt`: it counts the entries by combination of outcomes.
-`summary.json` has the errors, the issuer chains and an example for the
-combinations on which the validators disagree, and the `NNN.jsonl.gz` files
-have one record per such entry. [Outcomes](#outcomes) explains the names, and
-[Output](#output) the files.
+How it was made:
 
-### Live logs
+- With `scripts/start.sh` and its defaults, started on 30 November 2026, with
+  go1.26.10: `run.json` has the settings.
+- From the same archive, and with the same `og_log_roots` and
+  `tesseract_roots`, as the replay of `argon2026h1` without `sunlight`, see
+  below. Without the outcomes of `sunlight`, the counts are the ones of that
+  replay.
 
-`results/live/` holds the output for the entries that 45 logs took in during
-the week before 26 November 2026: 1,758,795,759 entries, of which 94.2851% are
-accepted by every validator with both root sets. Each directory has the name
-of the log in the log list, and the same files as above, plus `window.json`,
-which tells the entries it covers. See [Reading a live
-log](#reading-a-live-log).
+### Live logs, with sunlight
 
-[`results/live/summary.txt`](results/live/summary.txt) has a line per log, and
-the combinations of outcomes of all the logs together. It is the output of
-`scripts/global-summary.py results/live`.
+`results/with-sunlight/live/` holds the output for the entries that 45 logs
+took in during the week before 26 November 2026: 1,758,795,759 entries, of
+which 94.2851% are accepted by every validator with both root sets. Each
+directory has the name of the log in the log list, and the same files as
+above, plus `window.json`, which tells the entries it covers. See [Reading a
+live log](#reading-a-live-log).
+
+[`results/with-sunlight/live/summary.txt`](results/with-sunlight/live/summary.txt)
+has a line per log, and the combinations of outcomes of all the logs together.
+It is the output of `scripts/global-summary.py results/with-sunlight/live`.
 
 How they were made:
 
@@ -53,9 +69,15 @@ How they were made:
 - `og_log_roots`: the `get-roots` response of each log that day.
   `tesseract_roots`: the same 226 roots as for the archives.
 
-### Archives
+### Archives, without sunlight
 
-How the results of the three archives were made, in November 2026:
+| Log | Operator | Entries | Accepted by every validator, with both root sets |
+|---|---|---|---|
+| [`argon2026h1`](results/no-sunlight/argon2026h1/summary.txt) | Google | 2,807,501,296 | 92.2642% |
+| [`xenon2025h2`](results/no-sunlight/xenon2025h2/summary.txt) | Google | 2,623,434,829 | 89.6918% |
+| [`tiger2026h1`](results/no-sunlight/tiger2026h1/summary.txt) | Sectigo | 2,002,576,673 | 99.6918% |
+
+How they were made, in November 2026:
 
 - With go1.26.10, `-shortcut`, and the defaults for everything else: `run.json`
   has the settings of each replay.
@@ -80,8 +102,6 @@ How the results of the three archives were made, in November 2026:
   it mentions.
 - Without the `sunlight` validator, which came later. A replay in one of
   these directories has to be given `-sunlight=false`.
-
-There is no written analysis of them here yet.
 
 ## What it checks
 
@@ -306,7 +326,7 @@ than with one process of 384. `scripts/` holds what splits a replay:
 | `total.sh NAME` | Adds up the zips that are done in `runs/NAME`, and prints the summary. It can run while the replay does |
 | `start-tiger.sh` | Starts the replay of Sectigo's `tiger2026h1`, which `start.sh` cannot start: the commands are written out, for a log that is archived elsewhere and in two parts |
 | `start-live.sh [PROCESSES] [WORKERS]` | Starts the analysis of the last week of every usable log of the log list, see [Reading a live log](#reading-a-live-log) |
-| `global-summary.py DIR` | Adds up the results of the logs that have a directory in `DIR`, such as `results/live`, and prints a table with a line per log |
+| `global-summary.py DIR` | Adds up the results of the logs that have a directory in `DIR`, such as `results/with-sunlight/live`, and prints a table with a line per log |
 
 They run from the directory they are in, and expect two files next to them:
 the binary, built with `go build`, and `roots-tesseract.json`, the `get-roots`

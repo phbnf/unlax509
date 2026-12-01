@@ -4,13 +4,15 @@
 Usage: ./global-summary.py DIR
 
 DIR holds a directory per log, with its summary.json: DIR/NAME/summary.json,
-as in results/live, or DIR/NAME/p1/summary.json, as start-live.sh leaves them
-in runs. For a live log, window.json, next to summary.json, tells which
-entries the run was to read. If DIR has a missing.txt, with the name of a log
-that is not there and the reason on each line, the logs it lists are printed
-under the table.
+as in results/with-sunlight/live, or DIR/NAME/p1/summary.json, as
+start-live.sh leaves them in runs. For a live log, window.json, next to
+summary.json, tells which entries the run was to read. If DIR has a
+missing.txt, with the name of a log that is not there and the reason on each
+line, the logs it lists are printed under the table.
 
-Example: ./global-summary.py ../results/live > ../results/live/summary.txt
+Example:
+
+  cd results/with-sunlight/live && ../../../scripts/global-summary.py . > summary.txt
 """
 import collections
 import glob
